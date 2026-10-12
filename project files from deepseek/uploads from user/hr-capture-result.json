@@ -1,0 +1,851 @@
+﻿{
+  "meta": {
+    "url": "https://search.brave.com/ask?q=https%3A%2F%2Fsheets.works%2Fdata-viz%2Fhow-many-cookies%0Adoes+using+rss+for+news+outlet+in+my+rss+reader+preve...&conversation=09ab54a7ca89a08275c9c63e8dcc9a1710b3",
+    "capturedAt": "2026-10-12T00:53:51.394Z"
+  },
+  "headings": [
+    {
+      "answerIndex": 1,
+      "heading": {
+        "tag": "H2",
+        "text": "CFRSS"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": null
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "CFRSSCFRSS (ituff/cfrss) is a single-user, self-hosted RSS r",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identified CF RSS alternatives      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-first is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  https://sheets.works/data-viz/how-many-cookies\ndoes using ",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": []
+    },
+    {
+      "answerIndex": 1,
+      "heading": {
+        "tag": "H2",
+        "text": "Alternatives on Free-Tier Platforms (No "
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "HR",
+            "classes": "",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(228, 228, 229)",
+            "text": "",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "CFRSSCFRSS (ituff/cfrss) is a single-user, self-hosted RSS r",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identified CF RSS alternatives      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-first is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  https://sheets.works/data-viz/how-many-cookies\ndoes using ",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "HR",
+          "classes": "",
+          "classNameStartsWith": null,
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(228, 228, 229)",
+          "text": "",
+          "display": "block"
+        },
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Deployment: One-click \"Deploy to Cloudflare\" button, or manu",
+          "display": "block"
+        },
+        {
+          "tag": "UL",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Four-column desktop reading with feed tree, card list, and r",
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "answerIndex": 3,
+      "heading": {
+        "tag": "H2",
+        "text": "1. What is the Google Reader API?"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": null
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "1. What is the Google Reader API?It's the REST API that powe",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Researched Google Reader API and alternatives      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  Can CFRSS sync with Feedly or other apps?    Checking CFRS",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": []
+    },
+    {
+      "answerIndex": 3,
+      "heading": {
+        "tag": "H2",
+        "text": "2. Google Reader API vs. Fever API"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "HR",
+            "classes": "",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(228, 228, 229)",
+            "text": "",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "1. What is the Google Reader API?It's the REST API that powe",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Researched Google Reader API and alternatives      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  Can CFRSS sync with Feedly or other apps?    Checking CFRS",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "HR",
+          "classes": "",
+          "classNameStartsWith": null,
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(228, 228, 229)",
+          "text": "",
+          "display": "block"
+        },
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "It supports JSON and XML output.",
+          "display": "block"
+        },
+        {
+          "tag": "DIV",
+          "classes": "table-wrapper svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "EndpointPurpose/reader/api/0/subscription/listList all feeds",
+          "display": "flex"
+        }
+      ]
+    },
+    {
+      "answerIndex": 4,
+      "heading": {
+        "tag": "H2",
+        "text": "Docker Compose"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "P",
+            "classes": "svelte-1fz0gqk",
+            "classNameStartsWith": "svelte-1fz0gqk",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identifying FreshRSS deployment methods      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  1. what is google reader api?\n2. how does it compare to al",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "answerIndex": 4,
+      "heading": {
+        "tag": "H2",
+        "text": "Optional: Auto-install (skip web UI)"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "P",
+            "classes": "svelte-1fz0gqk",
+            "classNameStartsWith": "svelte-1fz0gqk",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "Then open http://<server-ip>:8080 and complete the web insta",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identifying FreshRSS deployment methods      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  1. what is google reader api?\n2. how does it compare to al",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Then open http://<server-ip>:8080 and complete the web insta",
+          "display": "block"
+        },
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "# Create data dirs\nmkdir -p data extensions\n\n# Start\ndocker ",
+          "display": "block"
+        },
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "# docker-compose.yml\nservices:\n  freshrss:\n    image: freshr",
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "answerIndex": 4,
+      "heading": {
+        "tag": "H2",
+        "text": "Optional: PostgreSQL instead of SQLite"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "PRE",
+            "classes": "code svelte-1fz0gqk",
+            "classNameStartsWith": "svelte-1fz0gqk",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "    environment:\n      TZ: America/New_York\n      CRON_MIN: ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identifying FreshRSS deployment methods      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  1. what is google reader api?\n2. how does it compare to al",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "    environment:\n      TZ: America/New_York\n      CRON_MIN: ",
+          "display": "block"
+        },
+        {
+          "tag": "H2",
+          "classes": "heading svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(28, 28, 29)",
+          "text": "Optional: Auto-install (skip web UI)",
+          "display": "block"
+        },
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Then open http://<server-ip>:8080 and complete the web insta",
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "answerIndex": 4,
+      "heading": {
+        "tag": "H2",
+        "text": "Exposing to the internet (free, no credi"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "PRE",
+            "classes": "code svelte-1fz0gqk",
+            "classNameStartsWith": "svelte-1fz0gqk",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "services:\n  freshrss:\n    image: freshrss/freshrss:latest\n  ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identifying FreshRSS deployment methods      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  1. what is google reader api?\n2. how does it compare to al",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "services:\n  freshrss:\n    image: freshrss/freshrss:latest\n  ",
+          "display": "block"
+        },
+        {
+          "tag": "H2",
+          "classes": "heading svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(28, 28, 29)",
+          "text": "Optional: PostgreSQL instead of SQLite",
+          "display": "block"
+        },
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "    environment:\n      TZ: America/New_York\n      CRON_MIN: ",
+          "display": "block"
+        }
+      ]
+    },
+    {
+      "answerIndex": 4,
+      "heading": {
+        "tag": "H2",
+        "text": "Connecting a client"
+      },
+      "chain": [
+        {
+          "probe": 1,
+          "node": {
+            "tag": "BLOCKQUOTE",
+            "classes": "svelte-1fz0gqk",
+            "classNameStartsWith": "svelte-1fz0gqk",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "\"\"",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "Tip: If you put FreshRSS behind Cloudflare's proxy (orange c",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 2,
+          "node": {
+            "tag": "DIV",
+            "classes": "message assistant llm-output svelte-t22puq first",
+            "classNameStartsWith": "svelte-t22puq",
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+            "text": "FreshRSS is PHP-based, so it can't run on Cloudflare Workers",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 3,
+          "node": {
+            "tag": "DIV",
+            "classes": "message",
+            "classNameStartsWith": null,
+            "hasHrChildMarkdown": false,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": " Identifying FreshRSS deployment methods      ",
+            "display": "block"
+          }
+        },
+        {
+          "probe": 4,
+          "node": {
+            "tag": "DIV",
+            "classes": "tap-round svelte-10p0d9h is-complete",
+            "classNameStartsWith": "svelte-10p0d9h",
+            "hasHrChildMarkdown": true,
+            "pseudoBeforeContent": "none",
+            "pseudoAfterContent": "none",
+            "pseudoAfterBg": "none",
+            "pseudoAfterBorder": "0px none rgb(0, 0, 0)",
+            "text": "  1. what is google reader api?\n2. how does it compare to al",
+            "display": "flex"
+          }
+        }
+      ],
+      "prevSiblings": [
+        {
+          "tag": "BLOCKQUOTE",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "\"\"",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Tip: If you put FreshRSS behind Cloudflare's proxy (orange c",
+          "display": "block"
+        },
+        {
+          "tag": "P",
+          "classes": "svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "Then in the Cloudflare dashboard, map rss.yourdomain.com → h",
+          "display": "block"
+        },
+        {
+          "tag": "PRE",
+          "classes": "code svelte-1fz0gqk",
+          "classNameStartsWith": "svelte-1fz0gqk",
+          "hasHrChildMarkdown": false,
+          "pseudoBeforeContent": "none",
+          "pseudoAfterContent": "none",
+          "pseudoAfterBg": "none",
+          "pseudoAfterBorder": "0px none rgb(70, 70, 73)",
+          "text": "# Install cloudflared\ncurl -fsSL https://pkg.cloudflare.com/",
+          "display": "block"
+        }
+      ]
+    }
+  ]
+}

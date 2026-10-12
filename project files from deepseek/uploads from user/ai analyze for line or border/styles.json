@@ -1,0 +1,125 @@
+{
+  "headings": [
+    {
+      "tag": "H2",
+      "id": "1-cfrss",
+      "text": "CFRSS",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "0px none rgb(28, 28, 29)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "0px",
+      "paddingTop": "0px",
+      "prevSibling": null
+    },
+    {
+      "tag": "H2",
+      "id": "1-alternatives-on-free-tier-platforms-no-credit-card",
+      "text": "Alternatives on Free-Tier Platforms (No Credit Card)",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "0px none rgb(28, 28, 29)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "0px",
+      "prevSibling": "HR. :: "
+    },
+    {
+      "tag": "H2",
+      "id": "3-1-what-is-the-google-reader-api",
+      "text": "1. What is the Google Reader API?",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "0px none rgb(28, 28, 29)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "0px",
+      "paddingTop": "0px",
+      "prevSibling": null
+    },
+    {
+      "tag": "H2",
+      "id": "3-2-google-reader-api-vs-fever-api",
+      "text": "2. Google Reader API vs. Fever API",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "0px none rgb(28, 28, 29)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "0px",
+      "prevSibling": "HR. :: "
+    },
+    {
+      "tag": "H2",
+      "id": "4-docker-compose",
+      "text": "Docker Compose",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "1px solid rgb(228, 228, 229)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "40px",
+      "prevSibling": "P.svelte-1fz0gqk :: FreshRSS is PHP-based, so it can't run on Cloudfla"
+    },
+    {
+      "tag": "H2",
+      "id": "4-optional-auto-install-skip-web-ui",
+      "text": "Optional: Auto-install (skip web UI)",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "1px solid rgb(228, 228, 229)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "40px",
+      "prevSibling": "P.svelte-1fz0gqk :: Then open http://<server-ip>:8080 and complete the"
+    },
+    {
+      "tag": "H2",
+      "id": "4-optional-postgre-sql-instead-of-sq-lite",
+      "text": "Optional: PostgreSQL instead of SQLite",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "1px solid rgb(228, 228, 229)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "40px",
+      "prevSibling": "PRE.code svelte-1fz0gqk :: environment:\n      TZ: America/New_York\n      CRON"
+    },
+    {
+      "tag": "H2",
+      "id": "4-exposing-to-the-internet-free-no-credit-card",
+      "text": "Exposing to the internet (free, no credit card)",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "1px solid rgb(228, 228, 229)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "40px",
+      "prevSibling": "PRE.code svelte-1fz0gqk :: services:\n  freshrss:\n    image: freshrss/freshrss"
+    },
+    {
+      "tag": "H2",
+      "id": "4-connecting-a-client",
+      "text": "Connecting a client",
+      "cls": "heading svelte-1fz0gqk",
+      "borderTop": "1px solid rgb(228, 228, 229)",
+      "borderBottom": "0px none rgb(28, 28, 29)",
+      "marginTop": "40px",
+      "paddingTop": "40px",
+      "prevSibling": "BLOCKQUOTE.svelte-1fz0gqk :: Tip: If you put FreshRSS behind Cloudflare's proxy"
+    }
+  ],
+  "hrs": [
+    {
+      "cls": "",
+      "border": "0px none rgb(228, 228, 229)",
+      "height": "1px",
+      "margin": "40px / 40px",
+      "parent": "DIV.message assistant llm-output svelte-t22puq first",
+      "prev": "P:Deployment: One-click \"Deploy to Cloudfl",
+      "next": "H2:Alternatives on Free-Tier Platforms (No "
+    },
+    {
+      "cls": "",
+      "border": "0px none rgb(228, 228, 229)",
+      "height": "1px",
+      "margin": "40px / 40px",
+      "parent": "DIV.message assistant llm-output svelte-t22puq first",
+      "prev": "P:It supports JSON and XML output.",
+      "next": "H2:2. Google Reader API vs. Fever API"
+    }
+  ],
+  "cssRules": [],
+  "prevSiblings": []
+}

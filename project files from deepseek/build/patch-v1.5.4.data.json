@@ -1,0 +1,97 @@
+[
+  {
+    "label": "list-scope",
+    "find": "ol, ul { padding-inline-start: 1.5em; }",
+    "replace": ".answer ol, .answer ul { padding-inline-start: 1.5em; }"
+  },
+  {
+    "label": "owl-spacing",
+    "find": "p { margin-bottom: 1.5rem; }",
+    "replace": "p { margin-bottom: 0; }\n.answer > * + * { margin-top: 1.5rem; }"
+  },
+  {
+    "label": "question-margin",
+    "find": ".question { position: relative; margin: 3rem 0 1.5rem; }",
+    "replace": ".question { position: relative; margin: 2rem 0 1rem; }"
+  },
+  {
+    "label": "h2-sizing",
+    "find": "h2 { font-size: var(--text-scale-h2); margin: 2.5rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color); }",
+    "replace": "h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color); }"
+  },
+  {
+    "label": "h3-sizing",
+    "find": "h3 { font-size: var(--text-scale-h3); margin: 2rem 0 1rem; color: var(--text-secondary); }",
+    "replace": "h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }"
+  },
+  {
+    "label": "inline-code",
+    "find": "  padding: 0.2em 0.4em; border-radius: 6px;",
+    "replace": "  padding: 0.15em 0.3em; border-radius: 4px;"
+  },
+  {
+    "label": "td-padding",
+    "find": "tbody td { padding: 0.75rem 1rem; color: var(--text-primary); }",
+    "replace": "tbody td { padding: 0.5rem 0.75rem; color: var(--text-primary); }"
+  },
+  {
+    "label": "table-radius",
+    "find": ".table-wrapper { overflow-x: auto; border-radius: var(--radius-md);",
+    "replace": ".table-wrapper { overflow-x: auto; border-radius: 16px;"
+  },
+  {
+    "label": "sidebar-container",
+    "find": "  height: 100vh; position: sticky; top: 0; padding: 2rem; overflow-y: auto;",
+    "replace": "  height: 100vh; position: sticky; top: 0;\n  padding: 1.25rem 1rem;\n  overflow-y: auto; overflow-x: hidden;\n  scrollbar-width: thin;\n  scrollbar-color: var(--border-color) transparent;\n  transition: padding 0.25s cubic-bezier(0.4,0,0.2,1), border-color 0.25s ease;"
+  },
+  {
+    "label": "sidebar-link",
+    "find": "  font-size: 0.95rem; padding: 0.5rem 0.75rem;",
+    "replace": "  font-size: 0.9rem; padding: 0.45rem 0.7rem;\n  overflow-wrap: anywhere; word-break: break-word; line-height: 1.35;"
+  },
+  {
+    "label": "sidebar-h2",
+    "find": ".toc-sidebar h2 { font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--primary); }",
+    "replace": ".toc-sidebar h2 { font-size: 1.1rem; margin: 0; color: var(--primary); letter-spacing: -0.01em; }"
+  },
+  {
+    "label": "sidebar-autoscroll",
+    "find": "        var al = document.querySelector('.toc-sidebar a[href=\"#' + entry.target.id + '\"]');\n        if (al) al.classList.add('active');",
+    "replace": "        var al = document.querySelector('.toc-sidebar a[href=\"#' + entry.target.id + '\"]');\n        if (al) {\n          al.classList.add('active');\n          var sb = document.querySelector('.toc-sidebar');\n          if (sb) {\n            var sr = sb.getBoundingClientRect();\n            var ar = al.getBoundingClientRect();\n            var headroom = 60;\n            if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {\n              sb.scrollTop += (ar.top - sr.top - headroom);\n            }\n          }\n        }"
+  },
+  {
+    "label": "entity-asterisk",
+    "find": "        case 'inline_entity':\n            if (typeof evt.name === 'string') {\n                turn.answerMd += evt.name;\n                turn.sawText = true;\n            }\n            break;",
+    "replace": "        case 'inline_entity':\n            if (typeof evt.name === 'string') {\n                var tail = turn.answerMd;\n                if (tail.length >= 2 && tail.slice(-2) === '**') {\n                    turn.answerMd = tail.slice(0, -2);\n                }\n                turn.answerMd += evt.name;\n                turn.sawText = true;\n            }\n            break;"
+  },
+  {
+    "label": "gm-banner",
+    "find": "        + ' For full features install Tampermonkey or Violentmonkey.');\n})();",
+    "replace": "        + ' For full features install Tampermonkey or Violentmonkey.');\n    function showBanner() {\n        var el = document.createElement('div');\n        el.setAttribute('role', 'alert');\n        el.style.position = 'fixed';\n        el.style.top = '16px';\n        el.style.left = '50%';\n        el.style.transform = 'translateX(-50%)';\n        el.style.maxWidth = '560px';\n        el.style.width = 'calc(100% - 32px)';\n        el.style.padding = '12px 40px 12px 16px';\n        el.style.background = '#dc2626';\n        el.style.color = '#fff';\n        el.style.borderRadius = '8px';\n        el.style.font = '14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif';\n        el.style.boxShadow = '0 8px 24px rgba(0,0,0,0.35)';\n        el.style.zIndex = '2147483647';\n        el.innerHTML = '<strong>Greasemonkey: limited mode.</strong> '\n            + 'API capture is disabled - clipboard/DOM fallback active. '\n            + 'Install <b>Tampermonkey</b> or <b>Violentmonkey</b> for full features.';\n        var closeBtn = document.createElement('button');\n        closeBtn.textContent = 'X';\n        closeBtn.setAttribute('aria-label', 'Dismiss');\n        closeBtn.style.position = 'absolute';\n        closeBtn.style.top = '6px';\n        closeBtn.style.right = '8px';\n        closeBtn.style.background = 'transparent';\n        closeBtn.style.border = '0';\n        closeBtn.style.color = '#fff';\n        closeBtn.style.fontSize = '18px';\n        closeBtn.style.cursor = 'pointer';\n        closeBtn.addEventListener('click', function () { el.remove(); });\n        el.appendChild(closeBtn);\n        document.body.appendChild(el);\n        setTimeout(function () { if (el.parentNode) el.remove(); }, 12000);\n    }\n    if (document.body) showBanner();\n    else document.addEventListener('DOMContentLoaded', showBanner, { once: true });\n})();"
+  },
+  {
+    "label": "sidebar-html-open",
+    "find": "<div class=\"toc-sidebar\">\n    <h2>",
+    "replace": "<div class=\"toc-sidebar\">\n    <div class=\"toc-header\">\n      <h2>"
+  },
+  {
+    "label": "sidebar-html-close",
+    "find": "</h2>\n    ${tocHTML}",
+    "replace": "</h2>\n      <button class=\"toc-toggle\" aria-label=\"Collapse sidebar\" title=\"Collapse sidebar\" aria-expanded=\"true\">&#8249;</button>\n    </div>\n    ${tocHTML}"
+  },
+  {
+    "label": "float-btn",
+    "find": "</div>\n\n<div class=\"print-tip\">",
+    "replace": "</div>\n\n<button class=\"toc-toggle--floating\" aria-label=\"Expand sidebar\" title=\"Expand sidebar\" aria-expanded=\"false\">&#8250;</button>\n\n<div class=\"print-tip\">"
+  },
+  {
+    "label": "sidebar-css",
+    "find": ".mobile-menu-btn { display: none; }\n</style>",
+    "replace": ".mobile-menu-btn { display: none; }\n\n/* Sidebar collapse toggle (added in 1.5.4) */\n.container { transition: grid-template-columns 0.25s cubic-bezier(0.4,0,0.2,1); }\n.container.sidebar-collapsed { grid-template-columns: 0px 1fr; }\n.container.sidebar-collapsed .toc-sidebar {\n  padding-left: 0; padding-right: 0;\n  border-right-color: transparent; overflow: hidden;\n}\n.toc-header {\n  display: flex; align-items: center; justify-content: space-between;\n  gap: 0.5rem; margin-bottom: 1rem;\n}\n.toc-toggle, .toc-toggle--floating {\n  background: transparent; color: var(--text-secondary);\n  border: 1px solid var(--border-color); border-radius: 6px;\n  width: 28px; height: 28px; padding: 0;\n  display: flex; align-items: center; justify-content: center;\n  cursor: pointer; font-size: 15px; line-height: 1;\n  transition: all 0.15s ease;\n}\n.toc-toggle:hover, .toc-toggle--floating:hover {\n  background: var(--bg-blockquote-q); color: var(--primary); border-color: var(--primary);\n}\n.toc-toggle--floating {\n  position: fixed; top: 16px; left: 16px; z-index: 100;\n  width: 34px; height: 34px;\n  background: var(--bg-surface); box-shadow: var(--shadow-md);\n  border-radius: 8px;\n  opacity: 0; pointer-events: none;\n  transition: opacity 0.2s ease, background 0.15s ease;\n}\n.container.sidebar-collapsed ~ .toc-toggle--floating {\n  opacity: 1; pointer-events: auto;\n}\n@media (max-width: 1024px) {\n  .container.sidebar-collapsed { grid-template-columns: 0px 1fr; }\n  .toc-toggle--floating { display: none; }\n}\n</style>"
+  },
+  {
+    "label": "sidebar-js",
+    "find": "</script>\n</body>\n</html>",
+    "replace": "</script>\n\n<script>\n(function () {\n  var KEY = 'abx-sidebar-collapsed';\n  var container = document.querySelector('.container');\n  var toggleBtn = document.querySelector('.toc-toggle');\n  var floatingBtn = document.querySelector('.toc-toggle--floating');\n  if (!container || !toggleBtn) return;\n  function apply(collapsed) {\n    container.classList.toggle('sidebar-collapsed', collapsed);\n    toggleBtn.setAttribute('aria-expanded', String(!collapsed));\n    if (floatingBtn) floatingBtn.setAttribute('aria-expanded', String(!collapsed));\n  }\n  var stored = false;\n  try { stored = localStorage.getItem(KEY) === '1'; } catch (e) {}\n  apply(stored);\n  function setCollapsed(v) {\n    apply(v);\n    try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}\n  }\n  toggleBtn.addEventListener('click', function () {\n    setCollapsed(!container.classList.contains('sidebar-collapsed'));\n  });\n  if (floatingBtn) floatingBtn.addEventListener('click', function () { setCollapsed(false); });\n})();\n</script>\n</body>\n</html>"
+  }
+]

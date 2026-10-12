@@ -1,0 +1,1057 @@
+{
+  "meta": {
+    "url": "https://search.brave.com/ask?q=https%3A%2F%2Fsheets.works%2Fdata-viz%2Fhow-many-cookies%0Adoes+using+rss+for+news+outlet+in+my+rss+reader+preve...&conversation=09ab54a7ca89a08275c9c63e8dcc9a1710b3",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:150.0) Gecko/20100101 Firefox/150.0",
+    "capturedAt": "2026-10-11T21:54:10.888Z",
+    "viewport": {
+      "w": 1316,
+      "h": 400
+    }
+  },
+  "dom": {
+    "turnSelector": ".tap-round",
+    "answerSelector": ".message.assistant",
+    "questionSelector": ".message.user",
+    "questionBubbleSelector": ".user-bubble",
+    "tapRoundCount": 5,
+    "assistantCount": 5,
+    "userCount": 5,
+    "inlineEntityCount": 21
+  },
+  "elements": {
+    "turn": {
+      "selector": ".tap-round",
+      "index": 0,
+      "tag": "div",
+      "classes": "tap-round svelte-10p0d9h is-first is-complete",
+      "textSample": "https://sheets.works/data-viz/how-many-cookies\ndoes using rs",
+      "rect": {
+        "x": 483,
+        "y": -5415,
+        "w": 664,
+        "h": 737
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(0, 0, 0)",
+        "border-right": "0px rgb(0, 0, 0)",
+        "border-bottom": "0px rgb(0, 0, 0)",
+        "border-left": "0px rgb(0, 0, 0)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "664px",
+        "gap": "24px"
+      }
+    },
+    "question_msg": {
+      "selector": ".message.user",
+      "index": 0,
+      "tag": "div",
+      "classes": "message user svelte-1dww5j4",
+      "textSample": "https://sheets.works/data-viz/how-many-cookies\ndoes using rs",
+      "rect": {
+        "x": 483,
+        "y": -5415,
+        "w": 664,
+        "h": 112
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(0, 0, 0)",
+        "border-right": "0px rgb(0, 0, 0)",
+        "border-bottom": "0px rgb(0, 0, 0)",
+        "border-left": "0px rgb(0, 0, 0)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "664px",
+        "gap": "8px"
+      }
+    },
+    "question_bubble": {
+      "selector": ".user-bubble",
+      "index": 0,
+      "tag": "div",
+      "classes": "user-bubble svelte-1dww5j4",
+      "textSample": "https://sheets.works/data-viz/how-many-cookies\ndoes using rs",
+      "rect": {
+        "x": 667,
+        "y": -5415,
+        "w": 480,
+        "h": 96
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "12px",
+        "padding-right": "16px",
+        "padding-bottom": "12px",
+        "padding-left": "16px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(0, 0, 0)",
+        "background-color": "rgb(250, 250, 251)",
+        "border-top": "0px rgb(0, 0, 0)",
+        "border-right": "0px rgb(0, 0, 0)",
+        "border-bottom": "0px rgb(0, 0, 0)",
+        "border-left": "0px rgb(0, 0, 0)",
+        "border-radius": "24px 24px 2px"
+      },
+      "layout": {
+        "display": "block",
+        "max-width": "480px",
+        "width": "480px"
+      }
+    },
+    "answer_msg": {
+      "selector": ".message.assistant",
+      "index": 0,
+      "tag": "div",
+      "classes": "message assistant llm-output svelte-t22puq first",
+      "textSample": "Yes, mostly. When your RSS reader fetches a news outlet's fe",
+      "rect": {
+        "x": 483,
+        "y": -5225,
+        "w": 664,
+        "h": 312
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "answer_p1": {
+      "selector": ".message.assistant p",
+      "index": 0,
+      "tag": "p",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "Yes, mostly. When your RSS reader fetches a news outlet's fe",
+      "rect": {
+        "x": 483,
+        "y": -5225,
+        "w": 664,
+        "h": 96
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "answer_p2": {
+      "selector": ".message.assistant p",
+      "index": 1,
+      "tag": "p",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "The one caveat: some RSS readers (e.g., RSS Guard) do accept",
+      "rect": {
+        "x": 483,
+        "y": -5105,
+        "w": 664,
+        "h": 120
+      },
+      "spacing": {
+        "margin-top": "24px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "answer_h2": {
+      "selector": ".message.assistant h2",
+      "index": 0,
+      "tag": "h2",
+      "classes": "heading svelte-1fz0gqk",
+      "textSample": "CFRSS",
+      "rect": {
+        "x": 483,
+        "y": -4440,
+        "w": 664,
+        "h": 28
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "16px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "22px",
+        "font-weight": "600",
+        "line-height": "28px",
+        "letter-spacing": "-0.5px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(28, 28, 29)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(28, 28, 29)",
+        "border-right": "0px rgb(28, 28, 29)",
+        "border-bottom": "0px rgb(28, 28, 29)",
+        "border-left": "0px rgb(28, 28, 29)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "answer_ul": {
+      "selector": ".message.assistant ul",
+      "index": 0,
+      "tag": "ul",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "Four-column desktop reading with feed tree, card list, and r",
+      "rect": {
+        "x": 501,
+        "y": -4264,
+        "w": 646,
+        "h": 392
+      },
+      "spacing": {
+        "margin-top": "12px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "18px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "646px"
+      }
+    },
+    "answer_ol": {
+      "selector": ".message.assistant ol",
+      "index": 0,
+      "tag": "ol",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "Export your subscriptions from Feedly (Settings → Organize S",
+      "rect": {
+        "x": 501,
+        "y": -2367,
+        "w": 646,
+        "h": 89
+      },
+      "spacing": {
+        "margin-top": "12px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "18px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "646px"
+      }
+    },
+    "answer_li": {
+      "selector": ".message.assistant li",
+      "index": 0,
+      "tag": "li",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "Four-column desktop reading with feed tree, card list, and r",
+      "rect": {
+        "x": 501,
+        "y": -4264,
+        "w": 646,
+        "h": 56
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "8px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "left"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "list-item",
+        "width": "646px"
+      }
+    },
+    "answer_pre": {
+      "selector": ".message.assistant pre",
+      "index": 0,
+      "tag": "pre",
+      "classes": "code svelte-1fz0gqk",
+      "textSample": "# docker-compose.yml\nservices:\n  freshrss:\n    image: freshr",
+      "rect": {
+        "x": 483,
+        "y": 611,
+        "w": 664,
+        "h": 362
+      },
+      "spacing": {
+        "margin-top": "24px",
+        "margin-right": "0px",
+        "margin-bottom": "16px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "monospace",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "answer_code_inline": {
+      "selector": ".message.assistant :not(pre) > code",
+      "index": 0,
+      "tag": "code",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "wrangler",
+      "rect": {
+        "x": 1014.12,
+        "y": -3845,
+        "w": 73.2,
+        "h": 20
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "2px",
+        "padding-bottom": "0px",
+        "padding-left": "2px"
+      },
+      "font": {
+        "font-family": "DM Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace",
+        "font-size": "14px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(227, 98, 9)",
+        "background-color": "rgb(242, 242, 243)",
+        "border-top": "1px solid rgba(0, 0, 0, 0)",
+        "border-right": "1px solid rgba(0, 0, 0, 0)",
+        "border-bottom": "1px solid rgba(0, 0, 0, 0)",
+        "border-left": "1px solid rgba(0, 0, 0, 0)",
+        "border-radius": "4px"
+      },
+      "layout": {
+        "display": "inline"
+      }
+    },
+    "answer_table": {
+      "selector": ".message.assistant table",
+      "index": 0,
+      "tag": "table",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "ProjectWhat it doesPlatformNotesRSSFlareMinimalist RSSHub al",
+      "rect": {
+        "x": 471,
+        "y": -3642,
+        "w": 808,
+        "h": 567
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "14.4px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "16px"
+      },
+      "layout": {
+        "display": "table",
+        "width": "808px"
+      }
+    },
+    "answer_td": {
+      "selector": ".message.assistant td",
+      "index": 0,
+      "tag": "td",
+      "classes": "short svelte-1fz0gqk",
+      "textSample": "Project",
+      "rect": {
+        "x": 471,
+        "y": -3642,
+        "w": 175.8,
+        "h": 40.5
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "8px",
+        "padding-right": "12px",
+        "padding-bottom": "8px",
+        "padding-left": "12px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "14.4px",
+        "font-weight": "600",
+        "line-height": "24px",
+        "text-align": "left"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "1px solid rgb(242, 242, 243)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "table-cell",
+        "max-width": "300px",
+        "width": "175.8px"
+      }
+    },
+    "answer_blockquote": {
+      "selector": ".message.assistant blockquote",
+      "index": 0,
+      "tag": "blockquote",
+      "classes": "svelte-1fz0gqk",
+      "textSample": "Tip: If you put FreshRSS behind Cloudflare's proxy (orange c",
+      "rect": {
+        "x": 499,
+        "y": 3231,
+        "w": 632,
+        "h": 56
+      },
+      "spacing": {
+        "margin-top": "24px",
+        "margin-right": "16px",
+        "margin-bottom": "0px",
+        "margin-left": "16px",
+        "padding-top": "4px",
+        "padding-right": "8px",
+        "padding-bottom": "4px",
+        "padding-left": "20px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "632px"
+      }
+    },
+    "answer_hr": {
+      "selector": ".message.assistant hr",
+      "index": 0,
+      "tag": "hr",
+      "classes": "",
+      "textSample": "",
+      "rect": {
+        "x": 483,
+        "y": -3735,
+        "w": 664,
+        "h": 1
+      },
+      "spacing": {
+        "margin-top": "40px",
+        "margin-right": "0px",
+        "margin-bottom": "40px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(228, 228, 229)",
+        "background-color": "rgb(228, 228, 229)",
+        "border-top": "0px rgb(228, 228, 229)",
+        "border-right": "0px rgb(228, 228, 229)",
+        "border-bottom": "0px rgb(228, 228, 229)",
+        "border-left": "0px rgb(228, 228, 229)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    "inline_entity": {
+      "selector": ".inline-entity",
+      "index": 0,
+      "tag": "span",
+      "classes": "inline-entity svelte-qcdalo",
+      "textSample": "ituff/cfrss",
+      "rect": {
+        "x": 545.75,
+        "y": -4394,
+        "w": 73.08,
+        "h": 20
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "16px",
+        "font-weight": "400",
+        "line-height": "24px",
+        "text-align": "start"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "0px rgb(70, 70, 73)",
+        "border-right": "0px rgb(70, 70, 73)",
+        "border-bottom": "0px rgb(70, 70, 73)",
+        "border-left": "0px rgb(70, 70, 73)",
+        "border-radius": "0px"
+      },
+      "layout": {
+        "display": "inline"
+      }
+    },
+    "citation_badge": {
+      "selector": "[class*=\"citation\"], [class*=\"source\"]",
+      "index": 0,
+      "tag": "button",
+      "classes": "inline-citation svelte-ixv2oh",
+      "textSample": "",
+      "rect": {
+        "x": 807.2,
+        "y": -5151,
+        "w": 20,
+        "h": 20
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "3px",
+        "padding-right": "3px",
+        "padding-bottom": "3px",
+        "padding-left": "3px"
+      },
+      "font": {
+        "font-family": "Inter Variable, Helvetica, sans-serif",
+        "font-size": "13.3333px",
+        "font-weight": "400",
+        "text-align": "center"
+      },
+      "color": {
+        "color": "rgb(70, 70, 73)",
+        "background-color": "rgba(0, 0, 0, 0)",
+        "border-top": "1px solid rgb(228, 228, 229)",
+        "border-right": "1px solid rgb(228, 228, 229)",
+        "border-bottom": "1px solid rgb(228, 228, 229)",
+        "border-left": "1px solid rgb(228, 228, 229)",
+        "border-radius": "1000px"
+      },
+      "layout": {
+        "display": "inline-flex",
+        "width": "20px"
+      }
+    }
+  },
+  "gaps": {
+    "answer_blocks": [
+      {
+        "from": "p",
+        "to": "p",
+        "fromText": "Yes, mostly. When your RSS reader fetche",
+        "toText": "The one caveat: some RSS readers (e.g., ",
+        "verticalPx": 24
+      },
+      {
+        "from": "p",
+        "to": "p",
+        "fromText": "The one caveat: some RSS readers (e.g., ",
+        "toText": "So RSS is a very effective way to read n",
+        "verticalPx": 24
+      }
+    ],
+    "question_to_answer": {
+      "verticalPx": 78,
+      "horizontalPx": -664,
+      "aBottom": -5303,
+      "bTop": -5225
+    },
+    "para_to_para": {
+      "verticalPx": 24,
+      "horizontalPx": -664,
+      "aBottom": -5129,
+      "bTop": -5105
+    },
+    "para_to_list": {
+      "verticalPx": 865,
+      "horizontalPx": -646,
+      "aBottom": -5129,
+      "bTop": -4264
+    },
+    "list_to_para": {
+      "verticalPx": 24,
+      "horizontalPx": -664,
+      "aBottom": -3872,
+      "bTop": -3848
+    },
+    "para_to_heading": {
+      "verticalPx": 689,
+      "horizontalPx": -664,
+      "aBottom": -5129,
+      "bTop": -4440
+    },
+    "li_to_li": {
+      "verticalPx": 0,
+      "horizontalPx": -646,
+      "aBottom": -4208,
+      "bTop": -4208
+    },
+    "turn_to_turn": {
+      "verticalPx": 24,
+      "horizontalPx": -664,
+      "aBottom": -4678,
+      "bTop": -4654
+    }
+  },
+  "ancestorChain": [
+    {
+      "tag": "div",
+      "classes": "message assistant llm-output svelte-t22puq first",
+      "rect": {
+        "x": 483,
+        "y": -5225,
+        "w": 664,
+        "h": 312
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "664px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "tap-round svelte-10p0d9h is-first is-complete",
+      "rect": {
+        "x": 483,
+        "y": -5415,
+        "w": 664,
+        "h": 737
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "664px",
+        "gap": "24px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "ask-center-content svelte-t22puq",
+      "rect": {
+        "x": 459,
+        "y": -5439,
+        "w": 700,
+        "h": 9346
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "138px",
+        "margin-bottom": "0px",
+        "margin-left": "138px",
+        "padding-top": "24px",
+        "padding-right": "12px",
+        "padding-bottom": "64px",
+        "padding-left": "24px"
+      },
+      "layout": {
+        "display": "flex",
+        "max-width": "700px",
+        "width": "700px",
+        "gap": "24px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "ask-center-body svelte-t22puq left-open",
+      "rect": {
+        "x": 320,
+        "y": -5440,
+        "w": 982,
+        "h": 9443
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "4px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "982px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "ask-center svelte-t22puq",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 996,
+        "h": 400
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "14px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "996px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "ask-center-scroller svelte-t22puq",
+      "rect": {
+        "x": 320,
+        "y": 0,
+        "w": 996,
+        "h": 400
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "block",
+        "width": "996px"
+      }
+    },
+    {
+      "tag": "main",
+      "classes": "svelte-t22puq mounted content-scrolled",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1316,
+        "h": 400
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "1316px"
+      }
+    },
+    {
+      "tag": "div",
+      "classes": "tap",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1316,
+        "h": 400
+      },
+      "spacing": {
+        "margin-top": "0px",
+        "margin-right": "0px",
+        "margin-bottom": "0px",
+        "margin-left": "0px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-bottom": "0px",
+        "padding-left": "0px"
+      },
+      "layout": {
+        "display": "flex",
+        "width": "1316px"
+      }
+    }
+  ]
+}
+debugger eval code:195:13

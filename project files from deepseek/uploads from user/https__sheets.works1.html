@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>https://sheets.works/data-viz/how-many-c...</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css">
+<style>
+:root {
+  --bg-body: #f8fafc; --bg-surface: #ffffff; --bg-sidebar: #ffffff;
+  --bg-blockquote-q: #f1f5f9; --bg-blockquote-note: #f8fafc; --border-note: #cbd5e1;
+  --bg-code-block: #1e293b; --bg-code-inline: #e2e8f0;
+  --text-code-block: #e2e8f0; --text-code-inline: #0f172a;
+  --text-primary: #0f172a; --text-secondary: #475569;
+  --primary: #4f46e5; --primary-hover: #4338ca; --accent: #0ea5e9;
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-float: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --font-base: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-scale-base: clamp(1rem, 1vw + 0.8rem, 1.125rem);
+  --text-scale-h1: clamp(1.8rem, 3.5vw + 0.9rem, 2.7rem);
+  --text-scale-h2: clamp(1.35rem, 2.7vw + 0.9rem, 2rem);
+  --text-scale-h3: clamp(1.1rem, 1.8vw + 0.9rem, 1.55rem);
+  --sidebar-width: 300px;
+  --container-max: 1000px;
+  --radius-md: 12px; --radius-lg: 16px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-body: #0f172a; --bg-surface: #1e293b; --bg-sidebar: #1e293b;
+    --bg-code-inline: #334155; --text-code-inline: #e2e8f0;
+    --bg-code-block: #0B111F; --text-code-block: #f8fafc;
+    --bg-blockquote-q: #334155; --bg-blockquote-note: #334155; --border-note: #475569;
+    --text-primary: #f1f5f9; --text-secondary: #cbd5e1;
+    --primary: #818cf8; --primary-hover: #6366f1;
+    --border-color: #334155;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Restore list indent after the universal reset (list markers live in
+   the padding). See docs/decisions/0006-list-indent-after-reset.md. */
+.answer ol, .answer ul { padding-inline-start: 1.5em; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-base); background-color: var(--bg-body); color: var(--text-primary);
+  line-height: 1.7; font-size: var(--text-scale-base); overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.container { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
+.toc-sidebar {
+  background: var(--bg-sidebar); border-right: 1px solid var(--border-color);
+  height: 100vh; position: sticky; top: 0;
+  padding: 1.25rem 1rem;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+  transition: padding 0.25s cubic-bezier(0.4,0,0.2,1), border-color 0.25s ease;
+}
+.toc-sidebar h2 { font-size: 1.1rem; margin: 0; color: var(--primary); letter-spacing: -0.01em; }
+.toc-sidebar ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.toc-sidebar a {
+  display: block; text-decoration: none; color: var(--text-secondary);
+  font-size: 0.9rem; padding: 0.45rem 0.7rem;
+  overflow-wrap: anywhere; word-break: break-word; line-height: 1.35;
+  border-radius: var(--radius-md); border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+.toc-sidebar a:hover { background: var(--bg-body); color: var(--primary); transform: translateX(4px); }
+.toc-sidebar a.active { background: var(--bg-blockquote-q); color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+.toc-q { font-weight: 700; margin-top: 1rem; }
+.toc-h2 { padding-left: 1rem; font-size: 0.9rem; }
+
+.main-content { padding: 3rem 4rem; width: 100%; max-width: var(--container-max); margin: 0 auto; }
+.header {
+  background: var(--bg-surface); padding: 3rem; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); margin-bottom: 2rem; border: 1px solid var(--border-color);
+  text-align: center;
+}
+.header h1 {
+  font-size: var(--text-scale-h1); line-height: 1.2; margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header .meta { color: var(--text-secondary); font-size: 0.9rem; font-family: var(--font-mono); opacity: 0.8; }
+.content {
+  background: var(--bg-surface); padding: 4rem; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+}
+h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; }
+
+/* The horizontal rule before an h2 comes from the source markdown (Brave
+   separates sections with ---). Only a real <hr> renders the line; the
+   heading itself gets no synthetic border. See ADR 0010. */
+hr { border: 0; height: 1px; background: var(--border-color); margin: 2.5rem 0; }
+h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }
+p { margin-bottom: 0; }
+.answer > * + * { margin-top: 1.5rem; }
+
+.code-wrapper { position: relative; margin: 2rem 0; }
+pre {
+  background: var(--bg-code-block); color: var(--text-code-block);
+  padding: 1.5rem; border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: 0.9rem;
+  /* Wrap instead of horizontal scroll: exported files should read like
+     text, not require side-scrolling. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+pre code { background: none; padding: 0; font-family: inherit; }
+:not(pre) > code {
+  background-color: var(--bg-code-inline); color: var(--text-code-inline);
+  padding: 0.15em 0.3em; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 0.85em; border: 1px solid transparent;
+}
+
+/* Table structure: outer holds the non-scrolling button/dropdown, inner scrolls */
+.table-outer { position: relative; margin: 2rem 0; }
+.table-wrapper { overflow-x: auto; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--bg-surface); border: 1px solid var(--border-color); }
+thead { background: var(--primary); color: white; }
+thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; }
+tbody tr { border-bottom: 1px solid var(--border-color); }
+tbody tr:nth-child(odd)  { background: var(--bg-surface); }
+tbody tr:nth-child(even) { background: var(--bg-body); }
+tbody tr:hover { background: var(--bg-blockquote-q); }
+tbody td { padding: 0.5rem 0.75rem; color: var(--text-primary); }
+
+.copy-btn {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-code-block); padding: 0.25rem 0.5rem;
+  border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+  opacity: 0; transition: var(--transition);
+}
+.code-wrapper:hover .copy-btn,
+.question:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--primary); border-color: var(--primary); color: white; }
+.question .copy-btn {
+  top: 1rem; right: 1rem;
+  background: var(--bg-surface); color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+/* Three-dot table menu — hover-only, positioned outside the scroll container */
+.table-menu-btn {
+  position: absolute; top: 0.75rem; right: 0.75rem;
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 6px; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; color: var(--text-secondary);
+  transition: opacity var(--transition), background var(--transition), border-color var(--transition);
+  z-index: 10; padding: 0;
+  opacity: 0; pointer-events: none;
+}
+.table-outer:hover .table-menu-btn,
+.table-outer.menu-open .table-menu-btn,
+.table-menu-btn:focus-visible { opacity: 1; pointer-events: auto; }
+.table-menu-btn:hover { background: var(--bg-blockquote-q); border-color: var(--primary); color: var(--primary); }
+.table-menu-btn:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.table-dropdown {
+  position: absolute; top: 2.75rem; right: 0.75rem;
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 180px; opacity: 0; visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 100; overflow: hidden;
+}
+.table-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+.table-dropdown-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1rem; cursor: pointer;
+  font-size: 0.875rem; color: var(--text-primary);
+  border: none; background: none; width: 100%;
+  text-align: left; transition: background 0.15s ease;
+}
+.table-dropdown-item:hover { background: var(--bg-blockquote-q); }
+.table-dropdown-item span { font-size: 16px; }
+.table-dropdown-separator { height: 1px; background: var(--border-color); margin: 0.25rem 0; }
+
+blockquote {
+  background: var(--bg-blockquote-note); border-left: 4px solid var(--border-note);
+  padding: 1rem 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1.5rem 0; font-style: italic; color: var(--text-secondary);
+}
+.question { position: relative; margin: 2rem 0 1rem; }
+.question blockquote {
+  background: var(--bg-blockquote-q); border-left: 6px solid var(--primary);
+  padding: 1.25rem 2rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  font-style: normal; color: var(--text-primary);
+}
+.question strong {
+  display: block; color: var(--primary); font-size: 1.1rem;
+  margin-bottom: 0.25rem; line-height: 1.2;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.question pre.question-text {
+  font-family: var(--font-base); white-space: pre-wrap;
+  font-size: var(--text-scale-h3); font-weight: 700;
+  color: var(--text-primary);
+  background: none; padding: 0; margin: 0; border: none; border-radius: 0;
+}
+.separator { display: none; }
+
+.citations-block {
+  margin-top: 1.5rem; padding: 1rem 1.25rem;
+  background: var(--bg-blockquote-note);
+  border: 1px solid var(--border-color); border-radius: var(--radius-md);
+}
+.citations-block h3 { font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.citations-list { list-style: decimal inside; padding-left: 0.5rem; }
+.citations-list li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+.citations-list a { color: var(--primary); text-decoration: none; }
+.citations-list a:hover { text-decoration: underline; }
+@media print {
+  .citations-list a { text-decoration: underline; }
+}
+.cite-favicon { width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+
+.print-tip {
+  max-width: var(--container-max); margin: 1.5rem auto 0;
+  padding: 0.75rem 1rem;
+  background: rgba(79,70,229,0.08);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem; color: var(--text-secondary);
+}
+.print-tip strong { color: var(--primary); }
+
+@media (max-width: 1024px) {
+  .container { grid-template-columns: 1fr; }
+  .toc-sidebar { position: fixed; top: 0; left: 0; width: 280px; z-index: 1000; transform: translateX(-100%); transition: transform var(--transition); box-shadow: var(--shadow-float); }
+  .toc-sidebar.open { transform: translateX(0); }
+  .main-content { padding: 1.5rem; }
+  .header, .content { padding: 1.5rem; }
+  .mobile-menu-btn {
+    display: flex !important; position: fixed; bottom: 20px; right: 20px;
+    background: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%;
+    align-items: center; justify-content: center; box-shadow: var(--shadow-float);
+    z-index: 1100; cursor: pointer; border: none; font-size: 1.5rem;
+  }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+  .overlay.active { opacity: 1; pointer-events: auto; }
+}
+.mobile-menu-btn { display: none; }
+
+/* Sidebar collapse toggle (added in 1.5.4) */
+.container { transition: grid-template-columns 0.25s cubic-bezier(0.4,0,0.2,1); }
+.container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
+.container.sidebar-collapsed .toc-sidebar {
+  padding-left: 0; padding-right: 0;
+  border-right-color: transparent; overflow: hidden;
+}
+.toc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 1rem;
+}
+.toc-toggle, .toc-toggle--floating {
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--border-color); border-radius: 6px;
+  width: 28px; height: 28px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 15px; line-height: 1;
+  transition: all 0.15s ease;
+}
+.toc-toggle:hover, .toc-toggle--floating:hover {
+  background: var(--bg-blockquote-q); color: var(--primary); border-color: var(--primary);
+}
+.toc-toggle--floating {
+  position: fixed; top: 16px; left: 16px; z-index: 100;
+  width: 34px; height: 34px;
+  background: var(--bg-surface); box-shadow: var(--shadow-md);
+  border-radius: 8px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+.container.sidebar-collapsed ~ .toc-toggle--floating {
+  opacity: 1; pointer-events: auto;
+}
+@media (max-width: 1024px) {
+  .container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
+  .toc-toggle--floating { display: none; }
+}
+</style>
+
+
+<style id="print-rules">
+@media print {
+  /* ---- Hard reset to light mode, no custom-property tricks ---- */
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
+  /* Hide interactive-only UI */
+  .toc-sidebar, .mobile-menu-btn, .overlay, .copy-btn,
+  .table-menu-btn, .table-dropdown, .separator, .print-tip { display: none !important; }
+
+  /* Flatten the grid layout */
+  .container { display: block !important; }
+  .main-content { padding: 0 !important; max-width: 100% !important; }
+  .header {
+    padding: 1.5rem 0 !important;
+    margin-bottom: 1rem !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .content {
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Question — direct literal colors so nothing can leak through */
+  .question { page-break-inside: avoid; }
+  .question blockquote {
+    background: #f1f5f9 !important;
+    border-left: 6px solid #4f46e5 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+  .question strong { color: #4f46e5 !important; }
+  .question pre.question-text {
+    background: transparent !important;
+    color: #0f172a !important;
+  }
+
+  /* Answer — keep v1.2 spacing, do not shrink fonts */
+  .answer { page-break-inside: auto; }
+  .answer p { margin-bottom: 1.5rem !important; }
+
+  /* Tables — flow across pages naturally. Rows stay intact; header repeats.
+     (Do NOT use break-inside:avoid on the table itself — a table taller than
+     a page would be pushed to its own page, leaving whitespace behind.) */
+  .table-wrapper {
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  table {
+    width: 100% !important;
+    table-layout: fixed !important;
+  }
+  table th, table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  thead th, tbody td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Don't orphan a heading at the bottom of a page */
+  h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+
+  /* Code blocks keep their dark look in print too */
+  pre {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Links: show target URL after the text, except inside sources lists */
+  a[href]:not([href^="#"]):not(.citations-block a)::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+  }
+}
+</style>
+
+<style id="hide-sources-print">
+@media print { .citations-block { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="toc-sidebar">
+    <div class="toc-header">
+      <h2>📑 Contents</h2>
+      <button class="toc-toggle" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true">&#8249;</button>
+    </div>
+    <ul>
+<li><a href="#Q1" class="toc-q">Q1: https://sheets.works/data-viz/how-many-cookies
+does using rs...</a></li>
+<li><a href="#Q2" class="toc-q">Q2: tell me more about cfrss and are there alternative that coul...</a></li>
+<li><a href="#cfrss" class="toc-h2">CFRSS</a></li>
+<li><a href="#alternatives-on-free-tier-platforms-no-credit-card" class="toc-h2">Alternatives on Free-Tier Platforms (No Credit Card)</a></li>
+<li><a href="#Q3" class="toc-q">Q3: Can CFRSS sync with Feedly or other apps?</a></li>
+<li><a href="#Q4" class="toc-q">Q4: 1. what is google reader api?
+2. how does it compare to alte...</a></li>
+<li><a href="#1-what-is-the-google-reader-api" class="toc-h2">1. What is the Google Reader API?</a></li>
+<li><a href="#2-google-reader-api-vs-fever-api" class="toc-h2">2. Google Reader API vs. Fever API</a></li>
+<li><a href="#Q5" class="toc-q">Q5: write snippet code on how to deploy freshrss</a></li>
+<li><a href="#docker-compose" class="toc-h2">Docker Compose</a></li>
+<li><a href="#optional-auto-install-skip-web-ui" class="toc-h2">Optional: Auto-install (skip web UI)</a></li>
+<li><a href="#optional-postgresql-instead-of-sqlite" class="toc-h2">Optional: PostgreSQL instead of SQLite</a></li>
+<li><a href="#exposing-to-the-internet-free-no-credit-card" class="toc-h2">Exposing to the internet (free, no credit card)</a></li>
+<li><a href="#connecting-a-client" class="toc-h2">Connecting a client</a></li>
+</ul>
+  </div>
+  <div class="main-content">
+    <div class="header">
+      <h1>https://sheets.works/data-viz/how-many-c...</h1>
+      <div class="meta">Exported: Monday 12-10-2026, 03:19 AM · API capture</div>
+    </div>
+    <div class="content">
+      <div id="Q1" class="question">
+<blockquote><strong>Q1:</strong>
+<pre class="question-text">https://sheets.works/data-viz/how-many-cookies
+does using rss for news outlet in my rss reader prevent this cookies?</pre>
+</blockquote>
+</div>
+<div class="answer">
+<p><strong>Yes, mostly.</strong> When your RSS reader fetches a news outlet&#39;s feed, it only requests the XML file — it does <strong>not</strong> render the full webpage, so the tracking scripts, ad pixels, and cookie banners that a browser would encounter are never executed. The majority of RSS feeds work without any cookies at all.</p>
+<p>The one caveat: some RSS readers (e.g., RSS Guard) do accept cookies sent by the feed server by default, so the server <em>can</em> technically set a cookie on your reader. But this is a tiny fraction of what a browser session accumulates, and most readers let you disable cookie acceptance entirely (e.g., RSS Guard → Network → &quot;Do not accept any incoming cookies&quot;).</p>
+<p>So RSS is a very effective way to read news while avoiding the bulk of the cookie/tracking footprint the linked data-viz page illustrates.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><img src="https://imgs.search.brave.com/tK5c3ChKB73eFqXPFPQJ1PuQxSP7a4jIXgHJ8KEFKpg/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvOTJiOTU0NTdm/YzJhNDMyMDQ1OGZj/ZTU3ZTE1MzYzMzUx/MzlmMjE4Y2VkZGY3/OTdkNjVjYTkxNzlj/NWJiMzliZC93d3cu/Z2hhY2tzLm5ldC8" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://www.ghacks.net/2022/09/06/how-to-configure-rss-guard-to-block-all-cookies/" target="_blank" rel="noopener">How to configure RSS Guard to block all cookies - gHacks Tech News</a></li><li><img src="https://imgs.search.brave.com/vO3_gHe-YbDiAWglojwI_nyYqvFHqLK3kX6D2wn9SK8/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNDA5YjEyN2E4/ZDBjY2M4ZTIyOGRl/ZDk2NjVlNDA0Y2Uz/M2IzYTcyMTNmZDk5/ODA1N2JiNWMyMmRm/YzUzOGU4NC9uc2Fu/ZWZvcnVtcy5jb20v" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://nsaneforums.com/news/security-privacy-news/how-to-configure-rss-guard-to-block-all-cookies-r8260/" target="_blank" rel="noopener">How to configure RSS Guard to block all cookies - Security &amp; Privacy News - Nsane Forums</a></li><li><img src="https://imgs.search.brave.com/2c0QqfBNyxw-sj355QOeuV5xza86MajGRPqhpvV19S8/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMGI3MThiNmRl/ZDQ2OWNlNTg5ZDBk/MjI0OTE2NzI2ZmUx/MzU4N2Q5YmFlZTJi/NDJiMzY0ZWExNWJh/ODU2N2I2Zi9kaXNj/b3Vyc2UuZGV2b250/ZWNobm9sb2dpZXMu/Y29tLw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://discourse.devontechnologies.com/t/rss-feeds-cookies-per-feed-css-how/63793" target="_blank" rel="noopener">RSS Feeds + Cookies + Per-Feed CSS: ....How? - DEVONthink - DEVONtechnologies Community</a></li><li><img src="https://imgs.search.brave.com/U-eHNCapRHVNWWCVPPMTIvOofZULh0_A_FQKe8xTE4I/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvN2ZiNTU0M2Nj/MTFhZjRiYWViZDlk/MjJiMjBjMzFjMDRk/Y2IzYWI0MGI0MjVk/OGY5NzQzOGQ5NzQ5/NWJhMWI0NC93d3cu/cmVkZGl0LmNvbS8" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://www.reddit.com/r/rss/comments/1ajbqb4/why_is_there_such_variability_in_the_way_rss_apps/" target="_blank" rel="noopener">r/rss on Reddit: Why is there such variability in the way RSS apps parse thumbnails/favicons/feeds and/or recognize feed addresses?</a></li></ol></div></div>
+<div class="separator">───────</div>
+<div id="Q2" class="question">
+<blockquote><strong>Q2:</strong>
+<pre class="question-text">tell me more about cfrss and are there alternative that could be deployed to cloudflare workers or other free tier platforms that doesnt' requires credit card</pre>
+</blockquote>
+</div>
+<div class="answer">
+<h2 id="cfrss">CFRSS</h2><p><strong>CFRSS</strong> (ituff/cfrss) is a <strong>single-user, self-hosted RSS reader</strong> built with Hono + D1 (Cloudflare&#39;s serverless SQLite) that runs entirely on <strong>Cloudflare&#39;s free tier</strong> — no credit card, no subscription.</p>
+<p>Key features:</p>
+<ul>
+<li><strong>Four-column desktop reading</strong> with feed tree, card list, and reader pane; collapses to single-column mobile</li>
+<li><strong>Hourly background refresh</strong> of all feeds (batched to stay under free-tier CPU limits)</li>
+<li><strong>AI summaries</strong> — one click per article, results cached</li>
+<li><strong>Full-text translation</strong> — 10 target languages, three display modes (line-by-line, side-by-side, translation only)</li>
+<li><strong>Read-aloud</strong> — 19 neural voices, paragraph-by-paragraph with highlighting</li>
+<li><strong>Offline PWA</strong> — install on phone, last 25 articles readable with no network</li>
+<li><strong>Four themes</strong> — Light, Dark, OLED, E-Ink</li>
+<li><strong>Article archiving</strong> — full text written to a GitHub repo you own (optional but unlocks full-text reading)</li>
+<li><strong>OPML import/export</strong>, bookmarks, daily digest, categories &amp; folders</li>
+<li><strong>Bilingual UI</strong> — English and Chinese</li>
+</ul>
+<p><strong>Deployment:</strong> One-click &quot;Deploy to Cloudflare&quot; button, or manually via <code>wrangler</code>. You need only a free Cloudflare account. Optional: a GitHub token (for full-text archiving) and any OpenAI-compatible endpoint (for AI features).</p>
+<hr>
+<h2 id="alternatives-on-free-tier-platforms-no-credit-card-">Alternatives on Free-Tier Platforms (No Credit Card)</h2><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>What it does</th>
+<th>Platform</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RSSFlare</td>
+<td>Minimalist RSSHub alternative</td>
+<td>Cloudflare Workers</td>
+<td>Fully free, zero maintenance, designed to bypass CF free-tier limits</td>
+</tr>
+<tr>
+<td>rsshub-never-die</td>
+<td>RSSHub proxy with load balancing &amp; failover</td>
+<td>Cloudflare Workers, Vercel, Docker</td>
+<td>One-click CF deploy; proxies to public RSSHub instances</td>
+</tr>
+<tr>
+<td>ProfessorManhattan/rss-worker</td>
+<td>CSS selectors → RSS feed generator</td>
+<td>Cloudflare Workers</td>
+<td>One-click deploy; turn any website into a feed via URL params</td>
+</tr>
+<tr>
+<td>WorkersRSS (faiwongyip)</td>
+<td>Lightweight RSS generation tool</td>
+<td>Cloudflare Workers</td>
+<td>100k requests/day free; RSSHub alternative for personal use</td>
+</tr>
+<tr>
+<td>RSS-proxy (damoeb)</td>
+<td>Create RSS/Atom/JSON from static HTML</td>
+<td>Docker / self-hosted</td>
+<td>Needs a VPS or container host; not CF-native</td>
+</tr>
+<tr>
+<td>FreshRSS</td>
+<td>Full-featured self-hosted RSS reader</td>
+<td>PHP / Docker / any web host</td>
+<td>Heavier; needs a real server (VPS, Pi, etc.)</td>
+</tr>
+<tr>
+<td>Miniflux</td>
+<td>Minimalist RSS reader</td>
+<td>Go binary + PostgreSQL</td>
+<td>Single binary, ~100 MB RAM; needs a server</td>
+</tr>
+</tbody></table>
+<p><strong>Cloudflare Workers free tier</strong> (no credit card required): 100,000 requests/day, 10 ms CPU per request, free <code>workers.dev</code> subdomain. More than enough for personal RSS use.</p>
+<p><strong>Vercel free tier</strong> (no credit card): 100 GB bandwidth/month, 100 builds/month — also viable for the Node.js-based options.</p>
+<p>If your goal is closest to CFRSS (a full reading experience on CF free tier), <strong>RSSFlare</strong> is the most comparable lightweight alternative. If you just need to generate feeds from websites that lack them, <strong>ProfessorManhattan/rss-worker</strong> is the simplest one-click option.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><img src="https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://github.com/ituff/cfrss" target="_blank" rel="noopener">GitHub - ituff/cfrss: A self-hosted RSS reader on Cloudflare Workers — Hono + D1, PWA offline reading, LLM summaries and translation, read-aloud, four themes, EN/中文 UI.</a></li><li><img src="https://imgs.search.brave.com/fP5Yu0aNz2V1yOFRQLiaxh3OIGym5P9V3t6d4f04QYU/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvM2RjNDYwMDVk/MGNkMTVlMTZmZjEw/MmNiZTA4ZDY1OTI2/Y2RmOWI5NGVkOWRj/MjA2YTRkZWViNDZj/ZDc3NDM0Yi9mcmVl/c3R1ZmYuZGV2Lw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://freestuff.dev/alternative/cloudflare-workers/" target="_blank" rel="noopener">Find free alternative to Cloudflare Workers for developers - 2026</a></li></ol></div></div>
+<div class="separator">───────</div>
+<div id="Q3" class="question">
+<blockquote><strong>Q3:</strong>
+<pre class="question-text">Can CFRSS sync with Feedly or other apps?</pre>
+</blockquote>
+</div>
+<div class="answer">
+<p><strong>No, CFRSS does not sync with Feedly or any other reader.</strong> It&#39;s a standalone, self-contained reader — all your data (feeds, read state, bookmarks) lives in its own Cloudflare D1 database. It doesn&#39;t expose a Google Reader API, Fever API, or any other protocol that third-party clients would connect to.</p>
+<p><strong>What it does support is OPML import/export.</strong> You can:</p>
+<ol>
+<li>Export your subscriptions from Feedly (Settings → Organize Sources → Export OPML)</li>
+<li>Import that <code>.opml</code> file into CFRSS with one click</li>
+</ol>
+<p>This is a <strong>one-time migration</strong> of your feed list only — not a live sync. Read/unread state, bookmarks, and categories don&#39;t transfer.</p>
+<p><strong>If cross-device or cross-app sync matters to you</strong>, CFRSS is the wrong tool. The sync-capable alternatives from the earlier table are:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Sync protocol</th>
+<th>Clients that connect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FreshRSS</td>
+<td>Google Reader API + native</td>
+<td>NetNewsWire, Reeder, FeedFlow, Unread, RSS Guard, most mobile apps</td>
+</tr>
+<tr>
+<td>Miniflux</td>
+<td>Fever API + REST</td>
+<td>FeedMe, Reeder, Unread, most mobile apps</td>
+</tr>
+<tr>
+<td>Feedbin</td>
+<td>Google Reader API</td>
+<td>Nearly everything (NetNewsWire, Reeder, Unread, etc.)</td>
+</tr>
+</tbody></table>
+<p>These all require a real server (VPS, Pi, Docker) and don&#39;t fit on Cloudflare Workers&#39; free tier.</p>
+<p><strong>TL;DR:</strong> CFRSS is a &quot;your data, your server, one person&quot; reader. OPML gets you in, but there&#39;s no two-way sync with anything else.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><img src="https://imgs.search.brave.com/s8RMNc2acwvK95Fo2KRBnZ-jzppJmZ-y9trSAumY6JI/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYzBhZDU3NDcw/NDE0YWFkYzYwMzNm/ZjVkOWRmNTcyZmE0/N2JhYzAxZWYwN2Y3/YTlhYTMyMmYzZWYz/ZDdiYmMwMi9jb3Jy/ZWN0ZmVlZC5jb20v" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://correctfeed.com/help/opml-reading-workflow-guide/" target="_blank" rel="noopener">OPML Reading Workflow Guide: Export, Import, Sync</a></li><li><img src="https://imgs.search.brave.com/s8RMNc2acwvK95Fo2KRBnZ-jzppJmZ-y9trSAumY6JI/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYzBhZDU3NDcw/NDE0YWFkYzYwMzNm/ZjVkOWRmNTcyZmE0/N2JhYzAxZWYwN2Y3/YTlhYTMyMmYzZWYz/ZDdiYmMwMi9jb3Jy/ZWN0ZmVlZC5jb20v" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://correctfeed.com/help/export-opml-from-feedly/" target="_blank" rel="noopener">Export OPML from Feedly: Feedly OPML Export Guide</a></li><li><img src="https://imgs.search.brave.com/rUnpoLu5DfS-QakqnhSngX2XdXgncYahdOlqsqMhpO0/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMGQ5Mzg2ZjM0/OWU3NGJmZmM4OWQ5/ZGU1OGIyOGNkZjli/MzI0ODg1OWNjZWQ3/OTVkZTczNTk2YzM1/NTQ3MTQ2Mi96YXBp/ZXIuY29tLw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://zapier.com/blog/feedly-export-opml/" target="_blank" rel="noopener">How to Export Feedly Subscriptions in OPML</a></li><li><img src="https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://github.com/ituff/cfrss" target="_blank" rel="noopener">GitHub - ituff/cfrss: A self-hosted RSS reader on Cloudflare Workers — Hono + D1, PWA offline reading, LLM summaries and translation, read-aloud, four themes, EN/中文 UI.</a></li></ol></div></div>
+<div class="separator">───────</div>
+<div id="Q4" class="question">
+<blockquote><strong>Q4:</strong>
+<pre class="question-text">1. what is google reader api?
+2. how does it compare to alternatives?</pre>
+</blockquote>
+</div>
+<div class="answer">
+<h2 id="1-what-is-the-google-reader-api-">1. What is the Google Reader API?</h2><p>It&#39;s the REST API that powered <strong>Google Reader</strong> (Google&#39;s RSS reader, shut down in 2013). After the service died, the API spec survived as a <strong>de facto sync standard</strong> between a server-side aggregator and client apps. Self-hosted readers like FreshRSS and Miniflux implement it so that third-party clients (Reeder, NetNewsWire, FeedMe, Unread, etc.) can connect.</p>
+<p><strong>Core concepts:</strong></p>
+<ul>
+<li><strong>Streams</strong> — logical views of your articles: <code>reading-list</code> (everything), <code>read</code>, <code>starred</code>, <code>annotated</code>, <code>broadcast</code></li>
+<li><strong>Subscriptions</strong> — your feed list, organized into <strong>tags</strong> (folders/labels)</li>
+<li><strong>Auth flow</strong> — <code>ClientLogin</code> → session token → CSRF token for mutations</li>
+<li><strong>Key endpoints:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/reader/api/0/subscription/list</code></td>
+<td>List all feeds</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/subscription/edit</code></td>
+<td>Subscribe / unsubscribe / move to folder</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/stream/contents/:id</code></td>
+<td>Fetch article bodies</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/stream/items/ids</code></td>
+<td>Fetch article IDs (lightweight)</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/edit-tag</code></td>
+<td>Mark read/unread, star, annotate (supports batch)</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/tag/list</code></td>
+<td>List folders/labels</td>
+</tr>
+<tr>
+<td><code>/reader/api/0/unread-count</code></td>
+<td>Unread counts per feed</td>
+</tr>
+</tbody></table>
+<p>It supports JSON and XML output.</p>
+<hr>
+<h2 id="2-google-reader-api-vs-fever-api">2. Google Reader API vs. Fever API</h2><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Google Reader API</strong></th>
+<th><strong>Fever API</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Origin</strong></td>
+<td>Google (2007–2013)</td>
+<td>Fever (2009, discontinued)</td>
+</tr>
+<tr>
+<td><strong>Subscription management</strong></td>
+<td>✅ Add, remove, rename, move to folders</td>
+<td>❌ Read-only — can&#39;t subscribe/unsubscribe</td>
+</tr>
+<tr>
+<td><strong>Batch mark-as-read</strong></td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Star / annotate</strong></td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Tags / folders</strong></td>
+<td>✅</td>
+<td>Partial (groups only, no labels)</td>
+</tr>
+<tr>
+<td><strong>Auth</strong></td>
+<td>ClientLogin + CSRF token</td>
+<td>HTTP Basic Auth (or MD5 key)</td>
+</tr>
+<tr>
+<td><strong>Complexity</strong></td>
+<td>Higher (more endpoints, more state)</td>
+<td>Simpler (fewer endpoints)</td>
+</tr>
+<tr>
+<td><strong>Client support</strong></td>
+<td>Reeder, NetNewsWire, FeedMe, Unread, Fluent Reader, ReadYou, Capy Reader, most modern clients</td>
+<td>Reeder (legacy), FeedMe, some older clients</td>
+</tr>
+<tr>
+<td><strong>Server implementations</strong></td>
+<td>FreshRSS, Miniflux, Tiny Tiny RSS (plugin), Bazqux Reader, The Old Reader</td>
+<td>FreshRSS, Miniflux, Tiny Tiny RSS (plugin)</td>
+</tr>
+</tbody></table>
+<p><strong>Bottom line:</strong> FreshRSS&#39;s own docs call the Google Reader API &quot;best&quot; and Fever &quot;limited features and less efficient.&quot; The Fever API can&#39;t manage subscriptions from the client, so you&#39;re locked into the web UI to add/remove feeds. The Google Reader API is the more capable and more widely adopted protocol today. If you&#39;re choosing a self-hosted server, pick one that implements GReader (FreshRSS or Miniflux) and you&#39;ll have the widest client compatibility.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><img src="https://imgs.search.brave.com/pBRFRLSk_W1Z-_o7qbFoAObjl47V6jdV38BJTdcjph0/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvZmY0NjE0MTQ5/YWZlM2MzNDlmODFl/ODBjZjQ1YThhNDdi/ODUwNmUwYThjMzMw/YzQ3OTQ3ZmQ2MzU1/Y2QwY2NlMi9raW5s/YW5lLmNvbS8" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://kinlane.com/2011/09/13/google-reader-api/" target="_blank" rel="noopener">Google Reader API</a></li><li><img src="https://imgs.search.brave.com/c8SbG5OmnjlqsyrPJGFkjoKYYQyJVM-0bsUNvWkUuss/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWViMjVjYzNh/N2Y4M2Q5NDM1NmNi/ZjM3N2ViMTUwOWI2/ZDNjMmMyOTlkNGFh/MmQwODFmOTBkZjlj/ZjRhZDZhZC9mcmVz/aHJzcy5naXRodWIu/aW8v" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://freshrss.github.io/FreshRSS/en/users/06_Mobile_access.html" target="_blank" rel="noopener">FreshRSS · FreshRSS</a></li></ol></div></div>
+<div class="separator">───────</div>
+<div id="Q5" class="question">
+<blockquote><strong>Q5:</strong>
+<pre class="question-text">write snippet code on how to deploy freshrss</pre>
+</blockquote>
+</div>
+<div class="answer">
+<p>FreshRSS is PHP-based, so it <strong>can&#39;t run on Cloudflare Workers</strong> — it needs a real server (VPS, Raspberry Pi, Docker host, etc.). The standard deployment is Docker Compose:</p>
+<h2 id="docker-compose">Docker Compose</h2><pre><code class="language-yaml"># docker-compose.yml
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    ports:
+      - &quot;8080:80&quot;
+    volumes:
+      - ./data:/var/www/FreshRSS/data
+      - ./extensions:/var/www/FreshRSS/extensions
+    environment:
+      TZ: America/New_York
+      CRON_MIN: &quot;1,31&quot;
+</code></pre>
+<pre><code class="language-bash"># Create data dirs
+mkdir -p data extensions
+
+# Start
+docker compose up -d
+
+# Check logs
+docker compose logs -f
+</code></pre>
+<p>Then open <code>http://&lt;server-ip&gt;:8080</code> and complete the web installer (language → DB → base URL → admin account).</p>
+<h2 id="optional-auto-install-skip-web-ui-">Optional: Auto-install (skip web UI)</h2><pre><code class="language-yaml">    environment:
+      TZ: America/New_York
+      CRON_MIN: &quot;1,31&quot;
+      FRESHRSS_INSTALL: |
+        --api_enabled
+        --base_url https://rss.example.com
+        --db-type sqlite
+        --default_user admin
+        --language en
+      FRESHRSS_USER: |
+        --user admin
+        --password ${ADMIN_PASSWORD}
+        --api_password ${API_PASSWORD}
+        --email you@example.com
+</code></pre>
+<h2 id="optional-postgresql-instead-of-sqlite">Optional: PostgreSQL instead of SQLite</h2><pre><code class="language-yaml">services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    volumes:
+      - ./data:/var/www/FreshRSS/data
+    environment:
+      TZ: America/New_York
+      CRON_MIN: &quot;1,31&quot;
+      FRESHRSS_INSTALL: |
+        --api_enabled
+        --base_url https://rss.example.com
+        --db-type pgsql
+        --db-host db
+        --db-user freshrss
+        --db-password ${DB_PASSWORD}
+        --db-base freshrss
+        --default_user admin
+        --language en
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    container_name: freshrss-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: freshrss
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: freshrss
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+</code></pre>
+<h2 id="exposing-to-the-internet-free-no-credit-card-">Exposing to the internet (free, no credit card)</h2><p><strong>Cloudflare Tunnel</strong> (free, no public IP needed):</p>
+<pre><code class="language-bash"># Install cloudflared
+curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg
+echo &#39;deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main&#39; | sudo tee /etc/apt/sources.list.d/cloudflared.list
+sudo apt update &amp;&amp; sudo apt install -y cloudflared
+
+# Create tunnel (command comes from Cloudflare dashboard)
+sudo cloudflared service install &lt;TUNNEL_TOKEN&gt;
+sudo systemctl enable --now cloudflared
+</code></pre>
+<p>Then in the Cloudflare dashboard, map <code>rss.yourdomain.com</code> → <code>http://localhost:8080</code>.</p>
+<blockquote>
+<p><strong>Tip:</strong> If you put FreshRSS behind Cloudflare&#39;s proxy (orange cloud), disable <strong>Rocket Loader</strong> in the Cloudflare dashboard or the UI&#39;s JavaScript will break.</p>
+</blockquote>
+<h2 id="connecting-a-client">Connecting a client</h2><p>Once running, point your reader app at:</p>
+<pre><code>https://rss.yourdomain.com/api/greader.php
+</code></pre>
+<p>Use your <strong>API password</strong> (set during install or under Administration → Authentication), not your web login password.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><img src="https://imgs.search.brave.com/kMfDpdKG4xEXmW7zGCVizi0uhAFUzEQjAFTpLCJYZMQ/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMGI4ZGU2Yjkw/ODExNTViZGUxNDA3/YjBmMTQyODU0Mzkz/ZWUwN2M2ZWQ5MzAx/MGZkOTc0NzE0MzY3/OTg5ZGZiMy9saW51/eGp1bmtpZXMub3Jn/Lw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://linuxjunkies.org/guides/self-host-freshrss" target="_blank" rel="noopener">Self-Host FreshRSS · Linux Junkies</a></li><li><img src="https://imgs.search.brave.com/xxsA4YxzaR0cl-DBsH9-lpv2gsif3KMYgM87p26bs_o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYWQyNWM1NjA5/ZjZmZjNlYzI2MDNk/N2VkNmJhYjE2MzZl/MDY5ZTMxMDUzZmY1/NmU3NWIzNWVmMjk0/NTBjMjJjZi9naXRo/dWIuY29tLw" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://github.com/FreshRSS/FreshRSS/blob/edge/Docker/freshrss/docker-compose.yml" target="_blank" rel="noopener">FreshRSS/Docker/freshrss/docker-compose.yml at edge · FreshRSS/FreshRSS</a></li><li><img src="https://imgs.search.brave.com/Fl9lMQX1ghX8sY4pV2w1rmiK5hwcoJrekIMefaHagkE/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvMjkwMDI2OGI2/MjM5MmYxY2MwZWRh/YmI2YWMwZWNhZmFh/ZTFjM2YyYTdmOWRj/YTZjNjljZDViMTQw/YTM3NDU4Yi9kZWVw/YWtuZXNzLmNvbS8" alt="" class="cite-favicon" onerror="this.style.display='none'"><a href="https://deepakness.com/blog/freshrss-on-pi/" target="_blank" rel="noopener">Self-hosting FreshRSS on a Raspberry Pi device</a></li></ol></div></div>
+
+    </div>
+  </div>
+</div>
+
+<button class="toc-toggle--floating" aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false">&#8250;</button>
+
+<div class="print-tip">
+  <strong>💡 Print tip:</strong> before saving as PDF (Ctrl+P), tick the
+  <em>"Background graphics"</em> checkbox in the browser print dialog so the
+  question backgrounds, table headers, and code blocks keep their colours.
+</div>
+
+<button class="mobile-menu-btn" aria-label="Toggle Table of Contents">☰</button>
+<div class="overlay"></div>
+
+<script>
+(function () {
+  var btn = document.querySelector('.mobile-menu-btn');
+  var overlay = document.querySelector('.overlay');
+  var sidebar = document.querySelector('.toc-sidebar');
+  function toggle() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+    btn.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+  }
+  btn.addEventListener('click', toggle);
+  overlay.addEventListener('click', toggle);
+  sidebar.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.innerWidth < 1024) toggle(); });
+  });
+
+  var tocLinks = document.querySelectorAll('.toc-sidebar a');
+  var sections = Array.prototype.map.call(tocLinks, function (link) {
+    return document.getElementById(link.getAttribute('href').replace('#', ''));
+  }).filter(function (el) { return el; });
+  /* Scroll-position highlighting instead of IntersectionObserver.
+     The IO approach (1.5.4) could skip headings whose section was taller
+     than the observation band; a scroll handler measures real heading
+     positions every scroll frame, so every section gets its turn.
+     rAF-throttled so the cost is one layout read per frame at most. */
+  var scrollSpyTicking = false;
+  function updateActiveTOC() {
+    var target = null;
+    var docTop = (document.documentElement.scrollTop || document.body.scrollTop) + 90;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= docTop) target = sections[i];
+      else break;
+    }
+    if (!target) target = sections[0];
+    tocLinks.forEach(function (l) {
+      l.classList.toggle('active', target ? l.getAttribute('href') === '#' + target.id : false);
+    });
+    var al = null;
+    if (target) {
+      al = document.querySelector('.toc-sidebar a[href="#' + target.id + '"]');
+      if (al) {
+        var sb = document.querySelector('.toc-sidebar');
+        if (sb) {
+          var sr = sb.getBoundingClientRect();
+          var ar = al.getBoundingClientRect();
+          var headroom = 60;
+          if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {
+            sb.scrollTop += (ar.top - sr.top - headroom);
+          }
+        }
+      }
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (scrollSpyTicking) return;
+    scrollSpyTicking = true;
+    requestAnimationFrame(function () { updateActiveTOC(); scrollSpyTicking = false; });
+  }, { passive: true });
+  updateActiveTOC();
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.classList.contains('question-text')) return;
+    var w = document.createElement('div');
+    w.className = 'code-wrapper';
+    pre.parentNode.insertBefore(w, pre);
+    w.appendChild(pre);
+    addCopyButton(w, pre.innerText);
+  });
+
+  document.querySelectorAll('.question').forEach(function (q) {
+    var txt = (q.querySelector('.question-text') && q.querySelector('.question-text').innerText) || q.innerText;
+    addCopyButton(q, txt);
+  });
+
+  document.querySelectorAll('table').forEach(function (table) {
+    var outer = document.createElement('div');
+    outer.className = 'table-outer';
+    var inner = document.createElement('div');
+    inner.className = 'table-wrapper';
+    table.parentNode.insertBefore(outer, table);
+    outer.appendChild(inner);
+    inner.appendChild(table);
+    addTableMenu(outer, table);
+  });
+
+  function addCopyButton(parent, textToCopy) {
+    var b = document.createElement('button');
+    b.className = 'copy-btn';
+    b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(textToCopy).then(function () {
+        b.textContent = 'Copied!';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }).catch(function () {});
+    });
+    parent.appendChild(b);
+  }
+
+  function addTableMenu(outer, table) {
+    var menuBtn = document.createElement('button');
+    menuBtn.className = 'table-menu-btn';
+    menuBtn.textContent = '⋮';
+    menuBtn.setAttribute('aria-label', 'Table options');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-haspopup', 'true');
+
+    var dropdown = document.createElement('div');
+    dropdown.className = 'table-dropdown';
+    dropdown.setAttribute('role', 'menu');
+
+    var plainText = extractPlainText(table);
+    var csvText = extractTSV(table);
+    var mdText = extractMarkdown(table);
+
+    var items = [
+      { icon: '📊', text: 'Copy for Excel', action: function () { copy(csvText); } },
+      { icon: '📋', text: 'Copy as Text', action: function () { copy(plainText); } },
+      { sep: true },
+      { icon: '📝', text: 'Copy Markdown', action: function () { copy(mdText); } }
+    ];
+
+    items.forEach(function (item) {
+      if (item.sep) {
+        var s = document.createElement('div');
+        s.className = 'table-dropdown-separator';
+        dropdown.appendChild(s);
+      } else {
+        var mi = document.createElement('button');
+        mi.className = 'table-dropdown-item';
+        mi.setAttribute('role', 'menuitem');
+        mi.setAttribute('tabindex', '-1');
+        mi.innerHTML = '<span>' + item.icon + '</span>' + item.text;
+        mi.addEventListener('click', function (e) { e.stopPropagation(); item.action(); closeMenu(); });
+        dropdown.appendChild(mi);
+      }
+    });
+
+    function openMenu() {
+      closeAllOtherMenus(dropdown);
+      dropdown.classList.add('active');
+      outer.classList.add('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      dropdown.classList.remove('active');
+      outer.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    function closeAllOtherMenus(except) {
+      document.querySelectorAll('.table-dropdown.active').forEach(function (d) {
+        if (d !== except) {
+          d.classList.remove('active');
+          var o = d.closest('.table-outer');
+          if (o) o.classList.remove('menu-open');
+        }
+      });
+    }
+    function copy(text) {
+      navigator.clipboard.writeText(text).then(function () {
+        var orig = menuBtn.textContent;
+        menuBtn.textContent = '✓';
+        menuBtn.style.color = 'var(--primary)';
+        setTimeout(function () { menuBtn.textContent = orig; menuBtn.style.color = ''; }, 1500);
+      }).catch(function () {});
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (dropdown.classList.contains('active')) closeMenu(); else openMenu();
+    });
+
+    /* Close when clicking anywhere except the dropdown itself.
+       (Clicks on the menu button are handled above and don't reach here.) */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.classList.contains('active')) return;
+      if (dropdown.contains(e.target)) return;
+      if (menuBtn.contains(e.target)) return;
+      closeMenu();
+    });
+
+    /* Escape closes from anywhere on the page */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dropdown.classList.contains('active')) {
+        e.preventDefault();
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+
+    /* Keyboard nav inside the open dropdown */
+    dropdown.addEventListener('keydown', function (e) {
+      var list = Array.prototype.slice.call(dropdown.querySelectorAll('.table-dropdown-item'));
+      var idx = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(idx + 1) % list.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); list[idx <= 0 ? list.length - 1 : idx - 1].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (document.activeElement.classList.contains('table-dropdown-item')) document.activeElement.click();
+      }
+    });
+
+    outer.appendChild(menuBtn);
+    outer.appendChild(dropdown);
+  }
+
+  function extractPlainText(table) {
+    var text = '', NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) {
+      text += headers.join('  ') + NL;
+      text += headers.map(function () { return '---'; }).join('  ') + NL;
+    }
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      text += Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join('  ') + NL;
+    });
+    return text;
+  }
+  function extractMarkdown(table) {
+    var md = '', NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) {
+      md += '| ' + headers.join(' | ') + ' |' + NL;
+      md += '|' + headers.map(function () { return '---'; }).join('|') + '|' + NL;
+    }
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      md += '| ' + Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join(' | ') + ' |' + NL;
+    });
+    return md;
+  }
+  function extractTSV(table) {
+    var tsv = '', TAB = String.fromCharCode(9), NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) tsv += headers.join(TAB) + NL;
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      tsv += Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join(TAB) + NL;
+    });
+    return tsv;
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'abx-sidebar-collapsed';
+  var container = document.querySelector('.container');
+  var toggleBtn = document.querySelector('.toc-toggle');
+  var floatingBtn = document.querySelector('.toc-toggle--floating');
+  if (!container || !toggleBtn) return;
+  function apply(collapsed) {
+    container.classList.toggle('sidebar-collapsed', collapsed);
+    toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    if (floatingBtn) floatingBtn.setAttribute('aria-expanded', String(!collapsed));
+  }
+  var stored = false;
+  try { stored = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(stored);
+  function setCollapsed(v) {
+    apply(v);
+    try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+  }
+  toggleBtn.addEventListener('click', function () {
+    setCollapsed(!container.classList.contains('sidebar-collapsed'));
+  });
+  if (floatingBtn) floatingBtn.addEventListener('click', function () { setCollapsed(false); });
+})();
+</script>
+</body>
+</html>

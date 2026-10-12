@@ -1,0 +1,47 @@
+[
+  {
+    "label": "entity-asterisk-remove",
+    "find": "        case 'inline_entity':\n            if (typeof evt.name === 'string') {\n                var tail = turn.answerMd;\n                if (tail.length >= 2 && tail.slice(-2) === '**') {\n                    turn.answerMd = tail.slice(0, -2);\n                }\n                turn.answerMd += evt.name;\n                turn.sawText = true;\n            }\n            break;",
+    "replace": "        case 'inline_entity':\n            if (typeof evt.name === 'string') {\n                turn.answerMd += evt.name;\n                turn.sawText = true;\n            }\n            break;"
+  },
+  {
+    "label": "td-bold-remove",
+    "find": "tbody td:first-child { font-weight: 600; }\n",
+    "replace": ""
+  },
+  {
+    "label": "th-uppercase-remove",
+    "find": "thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }",
+    "replace": "thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; }"
+  },
+  {
+    "label": "pre-wrap-code",
+    "find": "pre {\n  background: var(--bg-code-block); color: var(--text-code-block);\n  padding: 1.5rem; border-radius: var(--radius-md); overflow-x: auto;\n  font-family: var(--font-mono); font-size: 0.9rem;\n}",
+    "replace": "pre {\n  background: var(--bg-code-block); color: var(--text-code-block);\n  padding: 1.5rem; border-radius: var(--radius-md);\n  font-family: var(--font-mono); font-size: 0.9rem;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  word-break: break-word;\n  overflow-x: hidden;\n}"
+  },
+  {
+    "label": "h2-border-remove",
+    "find": "h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color); }",
+    "replace": "/* Divider model mirrors Brave's own (ADR 0013). Default: every heading\n   in an answer gets a 1px top border. Exceptions - exactly Brave's\n   three: FIRST heading of an answer, a heading directly after another\n   heading (any level mix), and a heading directly after a real <hr>\n   (the model's own ---; the hr itself is then the line, so no\n   doubling). Marked.js emits plain h1-h4 elements, so :is() is used\n   instead of Brave's .heading class. */\n.answer > h1, .answer > h2, .answer > h3, .answer > h4 {\n  border-top: 1px solid var(--border-color);\n  margin-top: 2.5rem;\n  padding-top: 2.5rem;\n}\n.answer > :is(h1,h2,h3,h4):first-child,\n.answer > :is(h1,h2,h3,h4) + :is(h1,h2,h3,h4) {\n  border-top: none; padding-top: 0; margin-top: 1.2rem;\n}\n.answer > hr + h1, .answer > hr + h2,\n.answer > hr + h3, .answer > hr + h4 {\n  border-top: none !important; padding-top: 0 !important;\n}\nh2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; }\nhr { border: 0; height: 1px; background: var(--border-color); margin: 2.5rem 0; }"
+  },
+  {
+    "label": "scroll-spy-replace",
+    "find": "  var tocLinks = document.querySelectorAll('.toc-sidebar a');\n  var sections = Array.prototype.map.call(tocLinks, function (link) {\n    return document.getElementById(link.getAttribute('href').replace('#', ''));\n  }).filter(function (el) { return el; });\n  var observer = new IntersectionObserver(function (entries) {\n    entries.forEach(function (entry) {\n      if (entry.isIntersecting) {\n        tocLinks.forEach(function (l) { l.classList.remove('active'); });\n        var al = document.querySelector('.toc-sidebar a[href=\"#' + entry.target.id + '\"]');\n        if (al) {\n          al.classList.add('active');\n          var sb = document.querySelector('.toc-sidebar');\n          if (sb) {\n            var sr = sb.getBoundingClientRect();\n            var ar = al.getBoundingClientRect();\n            var headroom = 60;\n            if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {\n              sb.scrollTop += (ar.top - sr.top - headroom);\n            }\n          }\n        }\n      }\n    });\n  }, { rootMargin: '-20% 0px -70% 0px' });\n  sections.forEach(function (s) { observer.observe(s); });",
+    "replace": "  var tocLinks = document.querySelectorAll('.toc-sidebar a');\n  var sections = Array.prototype.map.call(tocLinks, function (link) {\n    return document.getElementById(link.getAttribute('href').replace('#', ''));\n  }).filter(function (el) { return el; });\n  var scrollSpyTicking = false;\n  function updateActiveTOC() {\n    var target = null;\n    var docTop = (document.documentElement.scrollTop || document.body.scrollTop) + 90;\n    for (var i = 0; i < sections.length; i++) {\n      if (sections[i].offsetTop <= docTop) target = sections[i];\n      else break;\n    }\n    if (!target) target = sections[0];\n    tocLinks.forEach(function (l) {\n      l.classList.toggle('active', target ? l.getAttribute('href') === '#' + target.id : false);\n    });\n    var al = null;\n    if (target) {\n      al = document.querySelector('.toc-sidebar a[href=\"#' + target.id + '\"]');\n      if (al) {\n        var sb = document.querySelector('.toc-sidebar');\n        if (sb) {\n          var sr = sb.getBoundingClientRect();\n          var ar = al.getBoundingClientRect();\n          var headroom = 60;\n          if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {\n            sb.scrollTop += (ar.top - sr.top - headroom);\n          }\n        }\n      }\n    }\n  }\n  window.addEventListener('scroll', function () {\n    if (scrollSpyTicking) return;\n    scrollSpyTicking = true;\n    requestAnimationFrame(function () { updateActiveTOC(); scrollSpyTicking = false; });\n  }, { passive: true });\n  updateActiveTOC();"
+  },
+  {
+    "label": "auto-partial-fallback",
+    "find": "        if (mode === 'api' || mode === 'auto') {\n            updateOverlay('Reading captured conversation data...');\n            conversation = buildConversationFromApiState();\n            if (!conversation && mode === 'api') {\n                alert('API mode selected, but no captured data is available for this conversation. Switch to Auto or Clipboard.');\n                hideOverlay();\n                return;\n            }\n        }",
+    "replace": "        if (mode === 'api' || mode === 'auto') {\n            updateOverlay('Reading captured conversation data...');\n            conversation = buildConversationFromApiState();\n            if (!conversation && mode === 'api') {\n                alert('API mode selected, but no captured data is available for this conversation. Switch to Auto or Clipboard.');\n                hideOverlay();\n                return;\n            }\n            if (conversation && mode === 'auto') {\n                const domQCount = extractDomQuestions().length;\n                const fullCoverage = conversation.apiTurnCount >= domQCount;\n                if (!fullCoverage) {\n                    console.log('[ABX] Auto: API coverage partial (' + conversation.apiTurnCount + '/' + domQCount + ' turns with API answers) - re-capturing via clipboard');\n                    updateOverlay('API coverage partial - re-capturing via clipboard...');\n                    conversation = null;\n                }\n            }\n        }"
+  },
+  {
+    "label": "api-turn-count-report",
+    "find": "    if (conversation.length === 0) return null;\n    if (sourcesByTurn.length) conversation.sourcesByTurn = sourcesByTurn;\n    return conversation;\n}",
+    "replace": "    if (conversation.length === 0) return null;\n    if (sourcesByTurn.length) conversation.sourcesByTurn = sourcesByTurn;\n    conversation.apiTurnCount = apiTurns.length;\n    return conversation;\n}"
+  },
+  {
+    "label": "dialog-status-sync",
+    "find": "    const cid = getCurrentConversationId();\n    const convData = cid ? __ABX.convs[cid] : null;\n    let sourceStatus;\n    if (CONFIG.EXPORT_MODE === 'clipboard') {\n        sourceStatus = '📋 Mode: clipboard only';\n    } else if (convData && convData.turns.some(t => t.answerMd && t.answerMd.trim())) {\n        const n = convData.turns.filter(t => t.answerMd && t.answerMd.trim()).length;\n        sourceStatus = '✅ API data ready (' + n + ' turn' + (n === 1 ? '' : 's') + ' captured this session) — questions from DOM';\n    } else {\n        sourceStatus = '⚠️ No API data captured yet — questions from DOM, answers via clipboard-write capture.';\n    }\n\n    const fs = getDisplayFontSettings();",
+    "replace": "    const relevant = abxRelevantConversations();\n    let coveredTurns = 0;\n    try {\n        coveredTurns = relevant.reduce((sum, c) => sum + (c.turns || []).filter(t => t.answerMd && t.answerMd.trim()).length, 0);\n    } catch (e) { coveredTurns = 0; }\n    let sourceStatus;\n    if (CONFIG.EXPORT_MODE === 'clipboard') {\n        sourceStatus = '📋 Mode: clipboard only';\n    } else if (coveredTurns > 0) {\n        sourceStatus = '✅ API data available (' + coveredTurns + ' turn' + (coveredTurns === 1 ? '' : 's') + ' captured this session) — Auto uses it when coverage is full';\n    } else {\n        sourceStatus = '⚠️ No API data captured yet — answers via clipboard-write capture.';\n    }\n\n    const fs = getDisplayFontSettings();"
+  }
+]
