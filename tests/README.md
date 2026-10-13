@@ -31,6 +31,7 @@ Adjust that path in the test files if your layout differs.
 python3 tests/test_button_injection.py  "releases/Ask Brave Chat Exporter-1.5.6.user.js"
 python3 tests/test_export_integrity.py  "releases/Ask Brave Chat Exporter-1.5.6.user.js"
 python3 tests/test_font_sliders.py      "releases/Ask Brave Chat Exporter-1.5.6.user.js"
+python3 tests/test_h3_color.py          "releases/Ask Brave Chat Exporter-1.5.6.user.js"
 ```
 
 Each exits non-zero on failure, so they can gate a release.
@@ -40,6 +41,7 @@ Each exits non-zero on failure, so they can gate a release.
 | `test_button_injection.py` | Button exists, is visible, has CSS, and opens the dialog — 3× at document-start plus once at idle | ADR 0014 |
 | `test_export_integrity.py` | Every TOC `href="#x"` resolves to an `id="x"`; no duplicate ids; no page errors; no alerts | ADR 0016 |
 | `test_font_sliders.py` | Each dialog font control measurably changes what it claims to | ADR 0017 |
+| `test_h3_color.py` | `.answer h3` matches `.answer h2` in light **and** dark; `.citations-block h3` stays muted | The `h3` muted-grey regression (patch 21) |
 
 `ABX_LATE=1` injects after load instead of at document-start. Use it to run the *older*
 builds, which cannot reach the export dialog at document-start at all — that failure is

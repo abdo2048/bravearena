@@ -100,9 +100,10 @@ diagnostic-first path.
 python3 tests/test_button_injection.py  "releases/Ask Brave Chat Exporter-<ver>.user.js"
 python3 tests/test_export_integrity.py  "releases/Ask Brave Chat Exporter-<ver>.user.js"
 python3 tests/test_font_sliders.py      "releases/Ask Brave Chat Exporter-<ver>.user.js"
+python3 tests/test_h3_color.py          "releases/Ask Brave Chat Exporter-<ver>.user.js"
 ```
 
-All three exit non-zero on failure. Setup: `tests/README.md`. If a test cannot be run, say so
+All four exit non-zero on failure. Setup: `tests/README.md`. If a test cannot be run, say so
 in the handoff note — do not ship on the strength of a syntax check.
 
 ### Doc link check

@@ -98,5 +98,10 @@
     "label": "20-remove-dead-extractH2Headers",
     "find": "function extractH2Headers(md) {\n    const out = [];\n    const lines = md.split('\\n');\n    let inCode = false;\n    for (const raw of lines) {\n        const t = raw.trim();\n        if (t.startsWith('```')) { inCode = !inCode; continue; }\n        if (inCode) continue;\n        if (t.startsWith('>')) continue;\n        if (t.startsWith('## ')) out.push(t.slice(3).trim());\n    }\n    return out;\n}\n",
     "replace": "/* extractH2Headers() removed in v1.5.6 — the TOC now reuses the ids the\n   heading renderer recorded, so nothing re-parses the markdown for headings.\n   That second parse was the other half of the drift: see ADR 0016. */\n"
+  },
+  {
+    "label": "21-h3-inherits-heading-color",
+    "find": "font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }",
+    "replace": "font-weight: 600; margin: 1.5rem 0 0.75rem; }"
   }
 ]

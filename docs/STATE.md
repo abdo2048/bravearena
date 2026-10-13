@@ -30,7 +30,7 @@ fetched, and taps the page's own clipboard writes.
 
 ## Where v1.5.6 stands
 
-Built from 1.5.5 by `patcher/patch-v1.5.6.js` (20 patch entries). **Every fix in it was
+Built from 1.5.5 by `patcher/patch-v1.5.6.js` (21 patch entries). **Every fix in it was
 reproduced before being fixed, and verified after.** Nothing here is a guess.
 
 | # | Patch group | Fixes | ADR |
@@ -39,6 +39,7 @@ reproduced before being fixed, and verified after.** Nothing here is a guess.
 | 06–08 | Shared question normaliser + API-sourced questions | Public issue #11, and the #9×#11 data-loss interaction | 0015 |
 | 09–14, 20 | One slug function; TOC reuses the renderer's ids | Dead TOC anchors and the "highlighter skips headings" report | 0016 |
 | 15–19 | Type tokens become the single source of heading sizes | Two of the four font sliders were dead | 0017 |
+| 21 | `h3` inherits the heading colour the way `h2` does | `h3` rendered muted grey; Brave's own page uses one colour for both | — |
 
 ### Verification actually run
 
@@ -48,7 +49,9 @@ tests/test_export_integrity.py   1.5.5: 6 dead TOC links, 1 duplicate id
                                  1.5.6: 0 dead, 0 duplicates
 tests/test_font_sliders.py       1.5.5: h2 22→22px, h3 18→18px (dead), question hijacked
                                  1.5.6: h1/h2/h3 all move, question left alone, defaults unchanged
-patcher/patch-v1.5.6.js          20/20 markers unique, syntax check passed
+tests/test_h3_color.py           1.5.6: .answer h3 == .answer h2 in light AND dark;
+                                 .citations-block h3 stays --text-secondary
+patcher/patch-v1.5.6.js          21/21 markers unique, syntax check passed
 ```
 
 ### Not verified

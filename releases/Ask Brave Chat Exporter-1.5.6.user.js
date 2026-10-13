@@ -1571,7 +1571,7 @@ body {
 }
 h2 { font-size: var(--text-scale-h2); font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; }
 hr { border: 0; height: 1px; background: var(--border-color); margin: 2.5rem 0; }
-h3 { font-size: var(--text-scale-h3); font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }
+h3 { font-size: var(--text-scale-h3); font-weight: 600; margin: 1.5rem 0 0.75rem; }
 p { margin-bottom: 0; }
 .answer > * + * { margin-top: 1.5rem; }
 

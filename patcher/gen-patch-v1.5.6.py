@@ -373,5 +373,21 @@ add("20-remove-dead-extractH2Headers",
     "   heading renderer recorded, so nothing re-parses the markdown for headings.\n"
     "   That second parse was the other half of the drift: see ADR 0016. */\n")
 
+# ── 21 — h3 inherits the heading colour like h2 does ────────────────────────
+# h3 was the only content heading carrying its own `color`, filing it under
+# --text-secondary (muted grey) while h2 inherits --text-primary from body.
+# On the live Brave page both are the same colour, so the export invented a
+# hierarchy the source does not have. Present since 1.5.2. Fix: drop the
+# override so h3 inherits exactly the way h2 does. .citations-block h3 keeps
+# its muted colour on purpose -- that one is an uppercase label, not a
+# content heading.
+#
+# Marker deliberately excludes the `font-size:` field: entries 16/17 rewrite
+# that field earlier in this same plan, so the full rule line does not exist
+# in the 1.5.5 source that `add()` asserts uniqueness against.
+add("21-h3-inherits-heading-color",
+    "font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }",
+    "font-weight: 600; margin: 1.5rem 0 0.75rem; }")
+
 json.dump(plan, open(OUT, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print(f"\nWrote {len(plan)} patches -> {OUT}")
