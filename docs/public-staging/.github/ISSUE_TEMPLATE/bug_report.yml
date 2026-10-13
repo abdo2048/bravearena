@@ -1,0 +1,122 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. The fields below are not bureaucratic —
+        each one has previously been the thing that took several rounds of back-and-forth to
+        establish.
+
+  - type: input
+    id: version
+    attributes:
+      label: Script version
+      description: Shown in the title bar of the Export dialog, e.g. "1.5.6".
+    validations:
+      required: true
+
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Userscript manager
+      options:
+        - Tampermonkey
+        - Violentmonkey
+        - Greasemonkey
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: manager-version
+    attributes:
+      label: Manager version
+      description: Found on the manager's settings page, e.g. "5.3.3".
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Brave
+        - Chrome
+        - Edge
+        - Firefox
+        - Firefox Mobile
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: >
+        Numbered steps. If it only happens on a specific conversation, paste the Ask Brave
+        URL — that is often enough to reproduce it directly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: >
+        F12 → Console, then repeat the steps. Paste everything, including anything in red.
+        Empty is a useful answer too — say "nothing in the console".
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Anything that could interfere
+      description: >
+        Other userscripts, ad blockers, Brave Shields level for search.brave.com, VPN or
+        corporate proxy, dark mode. These change how the page's Content Security Policy
+        behaves, which directly affects what this script is allowed to do.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am using the latest version of the script.
+          required: true
+        - label: I searched existing issues and did not find this one.
+          required: true

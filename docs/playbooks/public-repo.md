@@ -32,11 +32,21 @@ patcher, the evidence, the diagnostic logs, the ADR trail — stays private.
 | `tests/` | Playwright, a Chromium download, `LD_LIBRARY_PATH` hacks and a hand-built userscript host. Too much setup for a public contributor to run, and a failing-looking test suite is worse than none. **Revisit if a real contributor appears.** |
 | `docs/TECHNICAL.md` | Borderline. It is genuinely useful and already written. **Recommend including it**, trimmed of anything that references private paths — it answers "how does this actually work" for anyone curious, and that is a reasonable public question. |
 
+## Decisions taken (2026-10-13)
+
+- **License: CC0-1.0, already set in the GitHub repo settings.** Do not add a `LICENSE` file
+  — a file and a settings declaration that disagree is worse than either alone.
+- **`TECHNICAL.md` goes public**, trimmed of private paths (`evidence/…`, `patcher/…`,
+  `docs/decisions/…`). It answers "how does this actually work", which is a fair public
+  question.
+- **`tests/` stays private.**
+- **Typography redesign: deferred.** The owner declined both the line-length fix and the full
+  round. v1.5.6 is a zero-visual-change release and stays that way. Re-propose only with a
+  plan. The draft remains in `docs/NOTES.md`.
+
 ## Open questions for the owner
 
-1. **License.** Without one, nobody can legally contribute. MIT is the low-friction choice.
-2. **Is `TECHNICAL.md` going public?** Recommended yes, trimmed.
-3. **Versioned filenames on the public repo** would break auto-update for every existing
+1. **Versioned filenames on the public repo** would break auto-update for every existing
    user. If a versioned copy is wanted for reference, put it in GitHub Releases as an
    attachment, not as a tracked file.
 
