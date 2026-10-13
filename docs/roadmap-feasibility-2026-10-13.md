@@ -142,10 +142,40 @@ not code — it is three product decisions and one unknown.
 | (a) User pastes/imports share URLs | **Works today** | Each URL carries its own `id`+`key`. No auth, no HMAC. This is the MVP. |
 | (b) Scrape `.sidebar-history` after hydration | Medium | Needs the user logged in and on the page; ids appear only client-side; DOM is Svelte-styled and may change. |
 | (c) Find the real history endpoint | Unknown | Not in the obvious shapes. Would need a logged-in capture of the page's own history request. **I cannot do this without the user's logged-in session.** |
+| (d) **Drive the sidebar with simulated clicks** | Medium | Owner's own idea. The script walks `.sidebar-history` and clicks each entry, waits for the page to load, exports, repeats. Needs no history endpoint and no login capture — it uses the UI that already exists. |
 
-(a) is the only one I can build and verify entirely on my own. (b) and (c) need
-either a live logged-in capture from the user, or his agreement to ship (a) and
-leave (b)/(c) as a later phase.
+### On option (d) — automated sidebar clicking
+
+Worth recording properly, even though the owner says it is not preferred now.
+
+**What it has going for it:** it needs no discovery at all. The sidebar is
+already on the page, already lists the conversations, and each click loads a
+conversation the normal way — so the existing capture path (§1–§5) just works
+with no new API knowledge.
+
+**The real costs:**
+- It is inherently **sequential and slow** — one click plus a page load plus a
+  rate-limited fetch per conversation. Combined with §4's pacing this could be
+  tens of minutes for a large history.
+- It **hijacks the user's tab and attention**. The owner's own framing — "show
+  a screen telling the user not to interact until the script finishes" — is a
+  direct consequence. Any modal that must block input for minutes is a design
+  smell and a support burden.
+- It **fragile-ly depends on the sidebar DOM** (`.sidebar-history`,
+  `svelte-*` classes that will change).
+- The sidebar appears to be **scroll/pagination-limited** — likely recent
+  conversations only.
+
+**A better hybrid worth considering:** use (d) only to *harvest the list*
+(scroll + read each entry's conversation id as it is clicked), then fetch the
+content via `get_current_state` at the script's own pace. That turns the
+blocking UI into a short collection phase, then exports in the background. This
+combines (d)'s zero-discovery advantage with (a)'s clean fetch model.
+
+**Recommendation unchanged:** ship (a) first — paste/import share URLs, sequential
+paced fetch, one HTML per conversation plus a small `manifest.json` of what
+succeeded and failed. (d) or the hybrid becomes an optional later phase once (a)
+has proven the fetch and pacing behaviour.
 
 **The three decisions only the owner can make:**
 
@@ -164,9 +194,14 @@ leave (b)/(c) as a later phase.
 - The owner's answer to the three decisions above.
 - For option (c): a network capture from his logged-in browser (the history
   request URL + response shape), or permission to ship (a) first.
-- Confirmation that **rate limits are per-client and not per-account** — if they
-  are per-account, bulk export could throttle his normal browsing. I can test
-  this but it risks annoying his IP; better to know his appetite first.
+- Confirmation on **how the rate limit is scoped**. Correction after the owner's
+  question: **Ask Brave has no account system at all** — it works logged out, so
+  "per-account" is meaningless here and was a mistake in the original wording.
+  The realistic scopes are **per-IP** or **per-client/session** (per
+  `symmetric_key`, or per some cookie). This matters because a bulk run of 50
+  fetches from one IP might throttle that user's normal Brave Search browsing,
+  not just the export. Testing it means deliberately provoking 429s from the
+  owner's own address, so his appetite matters before I do.
 - A decision on whether bulk export should use the same `generateHTML` path
   (so every conversation gets the full styled export) — I would assume yes.
 

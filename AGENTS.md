@@ -21,6 +21,8 @@ This file is a router. It deliberately does not restate what the files it points
 6. **`docs/handoff/`** — most recent file = where the last session stopped, including what it
    did *not* verify.
 7. **`docs/NOTES.md`** — known bugs, deferred work, and ideas not yet promoted to issues.
+8. **`docs/plans/`** — proposals awaiting owner review. **Nothing in there is implemented.**
+   Do not build from a plan without checking `docs/STATE.md` for whether it was approved.
 
 ## Layout
 
@@ -28,6 +30,7 @@ This file is a router. It deliberately does not restate what the files it points
 |---|---|
 | `releases/` | Built `.user.js` artifacts. `1.5.6` is current. |
 | `patcher/` | The build. `patch-vX.js` + `patch-vX.data.json`; `gen-patch-*.py` regenerates the data. |
+| `docs/plans/` | Proposals awaiting owner review — type system, dialog UX, print/PDF. Not implemented. |
 | `tests/` | Playwright harnesses. See `tests/README.md`. **Run these before claiming a fix.** |
 | `tools/` | One-off capture/probe scripts run against the live page. |
 | `evidence/` | Saved DOM dumps, API payloads, stylesheets. Cited by ADRs — do not delete. |
