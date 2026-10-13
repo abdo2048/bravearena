@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Ask Brave Chat Exporter
 // @namespace    http://tampermonkey.net/
-// @version      1.5.4
+// @version      1.5.6
 // @description  Export Ask Brave conversations to Markdown / styled HTML / PDF (API + clipboard-write capture; font-size settings; print-optimised)
 // @author       abdo2048
 // @match        https://search.brave.com/ask*
@@ -179,16 +179,28 @@ function abxRelevantConversations() {
     }
     if (hasData(direct)) return [direct];
     var firstQ = document.querySelector('.message.user .user-bubble');
-    function norm(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
-    var firstDomQ = norm(firstQ && firstQ.textContent);
+    var firstDomQ = abxNormQuestion(firstQ && firstQ.textContent);
     if (!firstDomQ) return [];
-    return values.filter(function (conv) {
+    var matched = values.filter(function (conv) {
         if (!hasData(conv)) return false;
-        var fq = conv.turns
-            .map(function (turn) { return norm(turn && turn.question); })
-            .find(Boolean);
-        return fq === firstDomQ;
+        var fq = abxNormQuestion(conv.turns
+            .map(function (turn) { return turn && turn.question; })
+            .find(Boolean));
+        // Prefix-tolerant: a future Brave UI label inside the bubble must not
+        // be able to invalidate the whole match again.
+        return !!fq && (fq === firstDomQ ||
+            firstDomQ.indexOf(fq) === 0 || fq.indexOf(firstDomQ) === 0);
     });
+    // Never discard captured data silently. Turns stored under __unknown__
+    // have no question to match on, so they can never be selected.
+    if (!matched.length) {
+        var stranded = values.filter(hasData).length;
+        if (stranded) {
+            console.warn('[ABX] ' + stranded + ' captured conversation(s) not matched to '
+                + 'this page (conversation id unknown?) — falling back to clipboard capture.');
+        }
+    }
+    return matched;
 }
 
 
@@ -376,10 +388,6 @@ function abxHandleEvent(evt, ctx) {
            table cells lose their labels entirely. */
         case 'inline_entity':
             if (typeof evt.name === 'string') {
-                var tail = turn.answerMd;
-                if (tail.length >= 2 && tail.slice(-2) === '**') {
-                    turn.answerMd = tail.slice(0, -2);
-                }
                 turn.answerMd += evt.name;
                 turn.sawText = true;
             }
@@ -562,13 +570,11 @@ function getCurrentConversationId() {
 
 function extractDomQuestions() {
     return Array.from(document.querySelectorAll('.message.user .user-bubble'))
-        .map(function (e) {
-            var t = (e.textContent || '').trim();
-            // Brave appends "Show more" to a truncated question bubble.
-            // Strip it — it is a UI affordance, not part of the question.
-            t = t.replace(/\s+Show more\s*$/i, '').trim();
-            return t;
-        })
+        // abxNormQuestion strips Brave's "Show more" affordance. It is a UI
+        // control, not part of the question. Truncation itself is only
+        // visual (.user-bubble-text is line-clamped), so textContent already
+        // holds the full question.
+        .map(function (e) { return abxNormQuestion(e.textContent); })
         .filter(function (t) { return t; });
 }
 function extractDomAnswers() {
@@ -641,7 +647,10 @@ function buildConversationFromApiState() {
             answerText = domAs[i];
         }
 
-        conversation.push({ type: 'user', content: domQs[i], index: i + 1 });
+        // Prefer the API question: it is the complete, authoritative text.
+        // The DOM bubble is only a rendering of it (issue #11).
+        var apiQ = (apiIdx >= 0 && apiTurns[apiIdx] && apiTurns[apiIdx].question) || null;
+        conversation.push({ type: 'user', content: apiQ || domQs[i], index: i + 1 });
         if (answerText) {
             conversation.push({ type: 'assistant', content: answerText, index: i + 1 });
         }
@@ -652,6 +661,7 @@ function buildConversationFromApiState() {
 
     if (conversation.length === 0) return null;
     if (sourcesByTurn.length) conversation.sourcesByTurn = sourcesByTurn;
+    conversation.apiTurnCount = apiTurns.length;
     return conversation;
 }
     /* Attach API-captured sources (citations / augmentations / ragUrls) to a
@@ -707,6 +717,84 @@ function attachApiSources(conversation) {
 }
 
 /* =========================================================================
+ * SHARED HELPERS (v1.5.6)
+ * ========================================================================= */
+
+/* Append a node to <head>/<body>, falling back to <html>, and retrying once
+   the document grows one. At @run-at document-start NONE of them may exist
+   yet, and an unguarded document.head.appendChild() used to throw and abort
+   init() — which is why the Export button sometimes never appeared (issue
+   #10; see ADR 0014). appendChild on an already-attached node moves it, so
+   retries can never duplicate. */
+function abxAppendToDoc(node, preferHead) {
+    function attempt() {
+        var parent = preferHead ? (document.head || document.documentElement)
+                                : (document.body || document.documentElement);
+        if (!parent) return false;
+        parent.appendChild(node);
+        return true;
+    }
+    if (attempt()) return;
+    var done = false;
+    function retry() { if (!done && attempt()) done = true; }
+    document.addEventListener('readystatechange', retry);
+    document.addEventListener('DOMContentLoaded', function () { retry(); }, { once: true });
+}
+
+/* The ONE question normaliser. extractDomQuestions() used to strip Brave's
+   "Show more" affordance while abxRelevantConversations() did not, so the two
+   disagreed and the exact-equality match against the API question failed —
+   silently discarding every captured answer. See ADR 0015. */
+function abxNormQuestion(v) {
+    return String(v == null ? '' : v)
+        .replace(/\s+Show more\s*$/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+/* Rendered inline HTML -> plain text. Must run BEFORE entity decoding so a
+   decoded '&lt;' cannot be mistaken for a tag. */
+function abxHtmlToText(html) {
+    return String(html == null ? '' : html)
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"').replace(/&#0*39;/g, "'").replace(/&#x0*27;/gi, "'")
+        .replace(/&nbsp;/g, ' ');
+}
+
+/* The ONE slug function. The heading renderer and the TOC used to run two
+   different algorithms, so any heading ending in ) ? : . — or containing
+   `code`/`**bold**` — got an id the TOC could not link to, and the scrollspy
+   silently dropped it. See ADR 0016. */
+function abxSlug(text) {
+    var s = String(text == null ? '' : text).toLowerCase()
+        .replace(/[^\w\s-]/g, ' ')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    return s || 'section';
+}
+
+/* Heading ids recorded while marked renders, so the TOC reuses the very same
+   ids instead of recomputing them. Populated by the heading renderer and
+   consumed by generateTOCHTML(); reset at the top of generateHTML(). */
+var __abxTocHeadings = [];
+var __abxSlugSeen = Object.create(null);
+var __abxCurMsgIdx = -1;
+
+function abxResetSlugs() {
+    __abxTocHeadings = [];
+    __abxSlugSeen = Object.create(null);
+    __abxCurMsgIdx = -1;
+}
+
+function abxUniqueSlug(text) {
+    var base = abxSlug(text), s = base, n = 2;
+    while (__abxSlugSeen[s]) { s = base + '-' + n; n++; }
+    __abxSlugSeen[s] = true;
+    return s;
+}
+
+/* =========================================================================
  * MAIN EXPORT BUTTON
  * ========================================================================= */
 function createExportButton() {
@@ -724,7 +812,7 @@ function createExportButton() {
     btn.onmouseover = function () { this.style.transform = 'translateY(-2px)'; };
     btn.onmouseout  = function () { this.style.transform = 'translateY(0)'; };
     btn.onclick = showExportDialog;
-    document.body.appendChild(btn);
+    abxAppendToDoc(btn, false);
 }
 
 /* =========================================================================
@@ -755,16 +843,18 @@ function showExportDialog() {
         CONFIG.MAX_TITLE_LENGTH
     );
 
-    const cid = getCurrentConversationId();
-    const convData = cid ? __ABX.convs[cid] : null;
+    const relevant = abxRelevantConversations();
+    let coveredTurns = 0;
+    try {
+        coveredTurns = relevant.reduce((sum, c) => sum + (c.turns || []).filter(t => t.answerMd && t.answerMd.trim()).length, 0);
+    } catch (e) { coveredTurns = 0; }
     let sourceStatus;
     if (CONFIG.EXPORT_MODE === 'clipboard') {
         sourceStatus = '📋 Mode: clipboard only';
-    } else if (convData && convData.turns.some(t => t.answerMd && t.answerMd.trim())) {
-        const n = convData.turns.filter(t => t.answerMd && t.answerMd.trim()).length;
-        sourceStatus = '✅ API data ready (' + n + ' turn' + (n === 1 ? '' : 's') + ' captured this session) — questions from DOM';
+    } else if (coveredTurns > 0) {
+        sourceStatus = '✅ API data available (' + coveredTurns + ' turn' + (coveredTurns === 1 ? '' : 's') + ' captured this session) — Auto uses it when coverage is full';
     } else {
-        sourceStatus = '⚠️ No API data captured yet — questions from DOM, answers via clipboard-write capture.';
+        sourceStatus = '⚠️ No API data captured yet — answers via clipboard-write capture.';
     }
 
     const fs = getDisplayFontSettings();
@@ -943,6 +1033,15 @@ async function startExport(title, exportMd, exportHtml, modeOverride, sourcesInP
                 alert('API mode selected, but no captured data is available for this conversation. Switch to Auto or Clipboard.');
                 hideOverlay();
                 return;
+            }
+            if (conversation && mode === 'auto') {
+                const domQCount = extractDomQuestions().length;
+                const fullCoverage = conversation.apiTurnCount >= domQCount;
+                if (!fullCoverage) {
+                    console.log('[ABX] Auto: API coverage partial (' + conversation.apiTurnCount + '/' + domQCount + ' turns with API answers) - re-capturing via clipboard');
+                    updateOverlay('API coverage partial - re-capturing via clipboard...');
+                    conversation = null;
+                }
             }
         }
 
@@ -1252,10 +1351,14 @@ function buildFontOverridesCSS(userFs) {
         rules.push(':root { --text-scale-base: ' + (baseline * userFs.answerScale).toFixed(2) + 'px !important; }');
     }
     if (hSet) {
+        /* rem, not px: the Base slider owns the root font-size, so heading
+           sizes must scale with it rather than fight it. Multipliers match
+           the design sizes above (h1 2.7rem, h2 1.375rem, h3 1.125rem). */
+        const hs = userFs.headingScale;
         rules.push(':root {\n' +
-            '  --text-scale-h1: ' + (baseline * userFs.headingScale * 2.2).toFixed(2) + 'px !important;\n' +
-            '  --text-scale-h2: ' + (baseline * userFs.headingScale * 1.75).toFixed(2) + 'px !important;\n' +
-            '  --text-scale-h3: ' + (baseline * userFs.headingScale * 1.35).toFixed(2) + 'px !important;\n' +
+            '  --text-scale-h1: ' + (2.7 * hs).toFixed(3) + 'rem !important;\n' +
+            '  --text-scale-h2: ' + (1.375 * hs).toFixed(3) + 'rem !important;\n' +
+            '  --text-scale-h3: ' + (1.125 * hs).toFixed(3) + 'rem !important;\n' +
             '}');
     }
     if (qSet) {
@@ -1291,7 +1394,13 @@ function generateHTML(title, conversation, usedMode, sourcesInPrint) {
     const renderer = {
         heading({ tokens, depth }) {
             const text = this.parser.parseInline(tokens);
-            const slug = text.toLowerCase().replace(/[^\w]+/g, '-');
+            /* Slug the PLAIN TEXT, with the same function the TOC uses.
+               Slugging the rendered HTML is what produced ids like
+               "the-code-code-code-heading". Only h2 ids are recorded for
+               the TOC, because that is the only level it links. */
+            const plain = abxHtmlToText(text);
+            const slug = (depth === 2) ? abxUniqueSlug(plain) : abxSlug(plain);
+            if (depth === 2) __abxTocHeadings.push({ msg: __abxCurMsgIdx, text: plain, id: slug });
             return '<h' + depth + ' id="' + slug + '">' + text + '</h' + depth + '>';
         }
     };
@@ -1309,6 +1418,7 @@ function generateHTML(title, conversation, usedMode, sourcesInPrint) {
         conversation.sourcesByTurn.forEach(s => { sourcesByTurn[s.index] = s; });
     }
 
+    abxResetSlugs();
     let contentHTML = '';
     let q = 0;
 
@@ -1323,6 +1433,7 @@ function generateHTML(title, conversation, usedMode, sourcesInPrint) {
             contentHTML += '</blockquote>\n</div>\n';
         } else {
             contentHTML += '<div class="answer">\n';
+            __abxCurMsgIdx = i;
             contentHTML += marked.parse(m.content);
             if (CONFIG.INCLUDE_RESOURCES !== 'none') {
                 const src = sourcesByTurn[m.index];
@@ -1359,10 +1470,18 @@ function generateHTML(title, conversation, usedMode, sourcesInPrint) {
   --shadow-float: 0 10px 15px -3px rgba(0,0,0,0.1);
   --font-base: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  /* Type scale. h2/h3 were hardcoded by ADR 0013, which orphaned these two
+     tokens and left the dialog's "Heading size" slider writing a variable
+     nothing read. Values below reproduce the previous rendering exactly;
+     the redesign itself is ADR 0017. */
   --text-scale-base: clamp(1rem, 1vw + 0.8rem, 1.125rem);
   --text-scale-h1: clamp(1.8rem, 3.5vw + 0.9rem, 2.7rem);
-  --text-scale-h2: clamp(1.35rem, 2.7vw + 0.9rem, 2rem);
-  --text-scale-h3: clamp(1.1rem, 1.8vw + 0.9rem, 1.55rem);
+  --text-scale-h2: 1.375rem;
+  --text-scale-h3: 1.125rem;
+  /* The quoted question is not a heading. It used to borrow --text-scale-h3,
+     which made it render LARGER AND BOLDER than h2 (24.8px/700 vs 22px/600
+     at 1400px). It now has its own token so it can be tuned on its own. */
+  --text-scale-question: clamp(1.1rem, 1.8vw + 0.9rem, 1.55rem);
   --sidebar-width: 300px;
   --container-max: 1000px;
   --radius-md: 12px; --radius-lg: 16px;
@@ -1430,16 +1549,41 @@ body {
   background: var(--bg-surface); padding: 4rem; border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
 }
-h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border-color); }
-h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }
+/* Divider model mirrors Brave's own (ADR 0013). Default: every heading
+   in an answer gets a 1px top border. Exceptions - exactly Brave's
+   three: FIRST heading of an answer, a heading directly after another
+   heading (any level mix), and a heading directly after a real <hr>
+   (the model's own ---; the hr itself is then the line, so no
+   doubling). Marked.js emits plain h1-h4 elements, so :is() is used
+   instead of Brave's .heading class. */
+.answer > h1, .answer > h2, .answer > h3, .answer > h4 {
+  border-top: 1px solid var(--border-color);
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+}
+.answer > :is(h1,h2,h3,h4):first-child,
+.answer > :is(h1,h2,h3,h4) + :is(h1,h2,h3,h4) {
+  border-top: none; padding-top: 0; margin-top: 1.2rem;
+}
+.answer > hr + h1, .answer > hr + h2,
+.answer > hr + h3, .answer > hr + h4 {
+  border-top: none !important; padding-top: 0 !important;
+}
+h2 { font-size: var(--text-scale-h2); font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; }
+hr { border: 0; height: 1px; background: var(--border-color); margin: 2.5rem 0; }
+h3 { font-size: var(--text-scale-h3); font-weight: 600; margin: 1.5rem 0 0.75rem; color: var(--text-secondary); }
 p { margin-bottom: 0; }
 .answer > * + * { margin-top: 1.5rem; }
 
 .code-wrapper { position: relative; margin: 2rem 0; }
 pre {
   background: var(--bg-code-block); color: var(--text-code-block);
-  padding: 1.5rem; border-radius: var(--radius-md); overflow-x: auto;
+  padding: 1.5rem; border-radius: var(--radius-md);
   font-family: var(--font-mono); font-size: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
 }
 pre code { background: none; padding: 0; font-family: inherit; }
 :not(pre) > code {
@@ -1453,13 +1597,12 @@ pre code { background: none; padding: 0; font-family: inherit; }
 .table-wrapper { overflow-x: auto; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--bg-surface); border: 1px solid var(--border-color); }
 thead { background: var(--primary); color: white; }
-thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; }
 tbody tr { border-bottom: 1px solid var(--border-color); }
 tbody tr:nth-child(odd)  { background: var(--bg-surface); }
 tbody tr:nth-child(even) { background: var(--bg-body); }
 tbody tr:hover { background: var(--bg-blockquote-q); }
 tbody td { padding: 0.5rem 0.75rem; color: var(--text-primary); }
-tbody td:first-child { font-weight: 600; }
 
 .copy-btn {
   position: absolute; top: 0.5rem; right: 0.5rem;
@@ -1533,7 +1676,7 @@ blockquote {
 }
 .question pre.question-text {
   font-family: var(--font-base); white-space: pre-wrap;
-  font-size: var(--text-scale-h3); font-weight: 700;
+  font-size: var(--text-scale-question); font-weight: 700;
   color: var(--text-primary);
   background: none; padding: 0; margin: 0; border: none; border-radius: 0;
 }
@@ -1674,27 +1817,40 @@ ${hideSourcesPrintCSS}
   var sections = Array.prototype.map.call(tocLinks, function (link) {
     return document.getElementById(link.getAttribute('href').replace('#', ''));
   }).filter(function (el) { return el; });
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        tocLinks.forEach(function (l) { l.classList.remove('active'); });
-        var al = document.querySelector('.toc-sidebar a[href="#' + entry.target.id + '"]');
-        if (al) {
-          al.classList.add('active');
-          var sb = document.querySelector('.toc-sidebar');
-          if (sb) {
-            var sr = sb.getBoundingClientRect();
-            var ar = al.getBoundingClientRect();
-            var headroom = 60;
-            if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {
-              sb.scrollTop += (ar.top - sr.top - headroom);
-            }
+  var scrollSpyTicking = false;
+  function updateActiveTOC() {
+    var target = null;
+    var docTop = (document.documentElement.scrollTop || document.body.scrollTop) + 90;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= docTop) target = sections[i];
+      else break;
+    }
+    if (!target) target = sections[0];
+    tocLinks.forEach(function (l) {
+      l.classList.toggle('active', target ? l.getAttribute('href') === '#' + target.id : false);
+    });
+    var al = null;
+    if (target) {
+      al = document.querySelector('.toc-sidebar a[href="#' + target.id + '"]');
+      if (al) {
+        var sb = document.querySelector('.toc-sidebar');
+        if (sb) {
+          var sr = sb.getBoundingClientRect();
+          var ar = al.getBoundingClientRect();
+          var headroom = 60;
+          if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {
+            sb.scrollTop += (ar.top - sr.top - headroom);
           }
         }
       }
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  sections.forEach(function (s) { observer.observe(s); });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (scrollSpyTicking) return;
+    scrollSpyTicking = true;
+    requestAnimationFrame(function () { updateActiveTOC(); scrollSpyTicking = false; });
+  }, { passive: true });
+  updateActiveTOC();
 
   document.querySelectorAll('pre').forEach(function (pre) {
     if (pre.classList.contains('question-text')) return;
@@ -1918,36 +2074,28 @@ function generateTOCHTML(conversation) {
         q++;
         const truncated = truncateTitle(m.content, 60);
         html += '<li><a href="#Q' + q + '" class="toc-q">Q' + q + ': ' + escapeHtml(truncated) + '</a></li>\n';
-        let nextA = null;
+        let nextA = null, nextAIdx = -1;
         for (let k = i + 1; k < conversation.length; k++) {
-            if (conversation[k].type === 'assistant') { nextA = conversation[k]; break; }
+            if (conversation[k].type === 'assistant') { nextA = conversation[k]; nextAIdx = k; break; }
         }
         if (nextA) {
-            const headers = extractH2Headers(nextA.content);
-            headers.forEach(h => {
-                html += '<li><a href="#' + slugify(h) + '" class="toc-h2">' + escapeHtml(h) + '</a></li>\n';
-            });
+            /* Reuse the ids the heading renderer actually assigned, instead of
+               recomputing them. Recomputing is how the two drifted apart. */
+            __abxTocHeadings
+                .filter(h => h.msg === nextAIdx)
+                .forEach(h => {
+                    html += '<li><a href="#' + h.id + '" class="toc-h2">' + escapeHtml(h.text) + '</a></li>\n';
+                });
         }
     }
     html += '</ul>';
     return html;
 }
-function extractH2Headers(md) {
-    const out = [];
-    const lines = md.split('\n');
-    let inCode = false;
-    for (const raw of lines) {
-        const t = raw.trim();
-        if (t.startsWith('```')) { inCode = !inCode; continue; }
-        if (inCode) continue;
-        if (t.startsWith('>')) continue;
-        if (t.startsWith('## ')) out.push(t.slice(3).trim());
-    }
-    return out;
-}
-function slugify(text) {
-    return text.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
-}
+/* extractH2Headers() removed in v1.5.6 — the TOC now reuses the ids the
+   heading renderer recorded, so nothing re-parses the markdown for headings.
+   That second parse was the other half of the drift: see ADR 0016. */
+/* slugify() removed in v1.5.6 — abxSlug() is the single slug function.
+   Keeping two was the bug: see ADR 0016. */
 
 /* =========================================================================
  * OVERLAY
@@ -2026,7 +2174,9 @@ function escapeForMarkdownQuote(text) {
  * DIALOG CSS (into the Brave page)
  * ========================================================================= */
 function injectDialogCSS() {
+    if (document.getElementById('abx-dialog-css')) return;
     const style = document.createElement('style');
+    style.id = 'abx-dialog-css';
     style.textContent = `
 .export-dialog-wrapper {
   position: fixed; inset: 0; background: rgba(0,0,0,0.7);
@@ -2087,16 +2237,23 @@ details#font-settings-block[open] > summary { margin-bottom: 14px; }
   .font-row span { color: #f1f5f9; }
 }
 `;
-    document.head.appendChild(style);
+    abxAppendToDoc(style, true);
 }
 
 /* =========================================================================
  * INIT
  * ========================================================================= */
 function init() {
-    injectDialogCSS();
+    /* Dialog CSS and the Export button are independent. A failure in one
+       must never take the other down with it — that coupling, not an SPA
+       re-render, is what made the button vanish (ADR 0014). */
+    try { injectDialogCSS(); }
+    catch (e) { console.warn('[ABX] dialog CSS injection failed:', e); }
+
+    if (document.getElementById('brave-export-btn')) return;
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', createExportButton);
+        document.addEventListener('DOMContentLoaded', createExportButton, { once: true });
     } else {
         createExportButton();
     }
