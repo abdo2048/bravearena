@@ -1,174 +1,150 @@
 # Ask Brave Chat Exporter — State
 
-**Snapshot:** 2026-10-12
-**Current version:** v1.5.5
+**Snapshot:** 2026-10-13
+**Current build:** v1.5.6 (`releases/Ask Brave Chat Exporter-1.5.6.user.js`)
 **Last shipped release:** v1.5.4
-**Previous shipped release:** v1.5.3
+**Built, not shipped:** v1.5.5, v1.5.6
 
-This file orients a fresh session. Where it points at another file, read
-that target — this document deliberately does not restate it.
+This file orients a fresh session. Where it points at another file, read that target — this
+document deliberately does not restate it.
 
 ---
 
 ## Read these first
 
-1. **`build/Ask Brave Chat Exporter-1.5.5.user.js`** — canonical source
-   (built by `build/patch-v1.5.5.js` from the 1.5.4 base; `build/old/`
-   holds the backup).
-2. **`docs/TECHNICAL.md`** — how the capture pipeline works.
-3. **`GLOSSARY.md`** — domain vocabulary.
-4. **`docs/diagnostics.md`** — user-run snippets.
-5. **`README.md`** — user-facing docs.
-
----
+1. **`AGENTS.md`** — router, layout, rules of engagement.
+2. **`docs/INVARIANTS.md`** — what every change must preserve.
+3. **`docs/TECHNICAL.md`** — how the capture pipeline works.
+4. **`GLOSSARY.md`** — vocabulary.
+5. **`docs/decisions/`** — newest first: 0017, 0016, 0015, 0014.
+6. **`docs/handoff/2026-10-13.md`** — where the last session stopped, and what it did not verify.
+7. **`docs/NOTES.md`** — open bugs, deferred work, ideas.
 
 ## Mission
 
-A userscript that captures Ask Brave conversations and exports them to
-Markdown and HTML. It runs **passively** — never forges requests, only reads
-responses the page already fetched, and taps the page's own clipboard writes.
+A userscript that captures Ask Brave conversations and exports them to Markdown and HTML. It
+runs **passively** — it never forges a request, only reads responses the page already
+fetched, and taps the page's own clipboard writes.
 
 ---
 
-## What v1.5.3 shipped
+## Where v1.5.6 stands
 
-| Change | Reason |
+Built from 1.5.5 by `patcher/patch-v1.5.6.js` (20 patch entries). **Every fix in it was
+reproduced before being fixed, and verified after.** Nothing here is a guess.
+
+| # | Patch group | Fixes | ADR |
+|---|---|---|---|
+| 01–05 | Tolerant DOM append + `init()` decoupling | Public issue #10 — Export button never created | 0014 |
+| 06–08 | Shared question normaliser + API-sourced questions | Public issue #11, and the #9×#11 data-loss interaction | 0015 |
+| 09–14, 20 | One slug function; TOC reuses the renderer's ids | Dead TOC anchors and the "highlighter skips headings" report | 0016 |
+| 15–19 | Type tokens become the single source of heading sizes | Two of the four font sliders were dead | 0017 |
+
+### Verification actually run
+
+```
+tests/test_button_injection.py   3/3 at document-start, 1/1 at idle, 0 page errors
+tests/test_export_integrity.py   1.5.5: 6 dead TOC links, 1 duplicate id
+                                 1.5.6: 0 dead, 0 duplicates
+tests/test_font_sliders.py       1.5.5: h2 22→22px, h3 18→18px (dead), question hijacked
+                                 1.5.6: h1/h2/h3 all move, question left alone, defaults unchanged
+patcher/patch-v1.5.6.js          20/20 markers unique, syntax check passed
+```
+
+### Not verified
+
+- **Real Firefox + Violentmonkey.** The reproduction was Chromium-based. The mechanism is
+  manager-independent (`document.head` is null at `document-start` per spec), but the issue
+  reporter must confirm on his own setup before public issue #10 is closed.
+- **The `Show more` regex against a live toggle** in the *DOM fallback* path. The API path
+  sidesteps it entirely, and the toggle was confirmed present and labelled exactly
+  `"Show more"` on a live long question — but the fallback string surgery has not been
+  exercised end to end.
+- **Greasemonkey**, mobile, print preview, and dark mode. No test covers these yet.
+
+---
+
+## What's next
+
+In priority order. Detail and rationale in `docs/NOTES.md`.
+
+1. **Publish v1.5.6** and update the three public issues. #10 needs the reporter's
+   confirmation; #9 and #11 can be closed on the evidence already recorded.
+2. **Find out why the conversation id sometimes fails to parse.** It is the real bug behind
+   the `__unknown__` bucket; v1.5.6 only made it visible.
+3. **Typography redesign.** Needs an ADR and the owner's sign-off — it is a visible design
+   change. Draft in `docs/NOTES.md` § Ideas. The question text still renders at 24.8px/700
+   against h2's 22px/600.
+4. **Screenshot-diff test** for the exported HTML at 375px and 1400px in both colour schemes.
+   This is what mechanically enforces the light/dark and mobile invariants; nothing does today.
+5. **Test fixtures from captured API payloads**, so the export pipeline can be tested offline.
+
+## Deferred, with reasons
+
+| Item | Why deferred |
 |---|---|
-| Delayed `URL.revokeObjectURL` (60 s) | Firefox's Save dialog needs the blob alive after `a.click()` (Issue #8) |
-| `abxRelevantConversations()` | Prevents cross-thread turn mixing (Issue #9) |
-| Button survival guard + font fix | SPA re-renders were wiping the button; `<button>` doesn't inherit `font-family` from `<html>` (Issue #10) |
-| Greasemonkey detection | Honest warning instead of a broken bridge; GM is partial support |
-| "Show more" strip on questions | Brave's truncation affordance was leaking into exports |
-| List-indent CSS fix | Universal reset zeroed `<ol>`/`<ul>` padding; markers collapsed left (ADR 0006) |
-| Callout question format | `> [!question] Q1` replaced the emoji divider (ADR 0003) |
-| YAML front-matter blank line | Reader compatibility |
+| TOC lists h3 as well as h2 | Visible change; needs the owner's call |
+| `.answer { max-width: 70ch }` | Visibly narrows the page; one line, high value, needs sign-off |
+| Remove or debounce the ADR 0005 button guard | ADR 0014 means the button no longer needs it, but removing it is a behaviour change needing its own test |
+| h1/h3/h4 anchor dedup | Not user-visible until the TOC grows h3 support |
+| Greasemonkey bridge | Three approaches tried, all fail. ADR 0004 |
 
 ## Userscript manager support
 
 | Manager | Support | Reason |
 |---|---|---|
 | Tampermonkey | ✅ Full | Runs in page context under `@grant none` |
-| Violentmonkey | ✅ Full | Same as Tampermonkey |
-| Greasemonkey 4+ | ⚠️ Partial | Sandbox + Brave CSP blocks the bridge; clipboard/DOM fallback only |
+| Violentmonkey | ✅ Full | Same |
+| Greasemonkey 4+ | ⚠️ Partial | Sandbox + Brave CSP blocks the bridge; clipboard/DOM fallback only. ADR 0004 |
 
-See `docs/decisions/0004-greasemonkey-partial-support.md`.
+## Building
 
----
-
-## What's next — field observations (2026-10-12, v1.5.5 on TM + Firefox)
-
-1. **Cross-conversation export works** — exporting a second conversation from the sidebar without a page refresh captured correctly, no dropped questions, no Auto warning. Keep in the regression checklist.
-2. **Scroll-position TOC highlighter still skips headings.** POSTPONED — do not iterate CSS/JS on this without diagnosing why (the replacement spy was rAF-throttled and measures `offsetTop`, so a skip means our model of the page is wrong: likely headings inside non-direct children of `.answer`, or ids regenerated after render). Route: write a `tools/` capture script for heading positions + link ids on the exported file, diagnose, then fix once with evidence. **Note after the ADR 0013 finding:** the new `divider-mirror-css` adds `padding-top: 2.5rem` to h2/h3/h4, so headings are ~40px taller than the current spy assumes — the fix round must account for this.
-3. **Missing `---` before some h2s in exports** — **RESOLVED (ADR 0013, supersedes 0012).** The line is NOT from `<hr>` — Brave styles `.llm-output .heading` with `border-top: 1px solid #e4e4e5` by default, and switches it *off* only for first-heading / heading-after-heading / `hr`-immediately-before cases. The page has 9 headings and only 2 `<hr>`s. The export now mirrors this exactly (the `h2-border-remove` patch entry): h1–h4 inside `.answer` get the 1px border + 40px rhythm except in the same three exception cases, using `:is(h1,h2,h3,h4)` — i.e. `:first-child`, `+ h*` sibling, and `hr + h*`. Source evidence: `uploads from user/ai analyze for line or border/`. `hr-capture.js` had a blind spot (didn't check the heading's own computed border-top); it needs that field added (backlog).
-
-## What's next (v1.5.5 — built, not yet shipped)
-
-Built via `node build/patch-v1.5.5.js`, not yet published. Changes and
-the issues they map to:
-
-| Change | Reason |
-|---|---|
-| Remove the orphan-`**` strip in `inline_entity` | The strip itself damaged legitimate bold (ADR 0009; supersedes 0008) |
-| Remove synthetic first-column bold in tables | Double-bold on tables that were already bold; fidelity (ADR 0010) |
-| Remove header capitalization | Headers export as written (ADR 0010) |
-| Remove synthetic h2 border; style real `<hr>` | The line belonged to the markdown, not the heading (ADR 0010) |
-| Code blocks wrap, no horizontal scroll | Item 7 — exports read like text, no side-scrolling |
-| Scroll-position TOC highlighter | IntersectionObserver skipped headings when sections were tall (item 5) |
-| Auto mode: full clipboard re-capture on partial API coverage | Partial API coverage used to silently use DOM textContent for missing turns — the "mess" export of 2026-10-11 (ADR 0011). Coverage is judged by `conversation.apiTurnCount`, which `buildConversationFromApiState()` now reports, not by message count — a DOM-filled conversation would otherwise look complete |
-| Dialog status line uses the same conversation view as export | Pre-flight message and actual path must agree (item 8 follow-up) |
-
-### Testing checklist for v1.5.5
-
-- [ ] Re-run the original "mess" scenario: new conversation, 3 questions, Auto → exports cleanly (clipboard path, `Method: Clipboard-write capture (sources from API)` header) with a `[ABX] Auto: API coverage partial` console line
-- [ ] `node build/verify-1.5.5.js` passes (replays the scenario headlessly)
-- [ ] API-only export on a fully-captured conversation still uses the API path (no console partial line, no extra seconds)
-- [ ] Dialog status line agrees with the export log in both API-captured and non-captured states
-- [ ] Tables: previously-bold first columns still bold; previously-plain ones plain; headers keep original case
-- [ ] No synthetic border under any h2; real markdown `---` still renders as a line in Brave's divider color
-- [ ] Long code blocks wrap; no horizontal scrollbar in the code block
-- [ ] Scroll the TOC over a long answer: every heading gets highlighted in turn, including previously-skipped ones
-- [ ] Grep a fresh export for `<span class="inline-entity">` content — orphan `**` may reappear (accepted, ADR 0009), no legitimate bold may be missing
-- [ ] Firefox + Tampermonkey, Chromium + Tampermonkey, Firefox + Greasemonkey (banner still shows; clipboard path still works)
-
----
-
-## How to build v1.5.5 from v1.5.4
-
-```
-node build/patch-v1.5.5.js "build/Ask Brave Chat Exporter-1.5.4.user.js"
+```bash
+python3 patcher/gen-patch-v1.5.6.py "releases/Ask Brave Chat Exporter-1.5.5.user.js"
+node patcher/patch-v1.5.6.js "releases/Ask Brave Chat Exporter-1.5.5.user.js" \
+                             "releases/Ask Brave Chat Exporter-1.5.6.user.js"
 ```
 
-The patcher verifies the input is 1.5.4 and applies eight patches. If it
-fails, it prints the exact marker that didn't match and writes a `.debug.js`
-copy of the patched source. See `docs/playbooks/release.md` for the full
-release process.
+The runner verifies the input version, asserts every marker is present exactly once, and
+syntax-checks the result before writing. See `docs/playbooks/release.md`.
 
----
+## Testing checklist before any ship
 
-## Testing checklist
+Automated:
 
-Before shipping any future version, verify:
+- [ ] `tests/test_button_injection.py` — all four runs pass
+- [ ] `tests/test_export_integrity.py` — 0 dead links, 0 duplicate ids
+- [ ] `tests/test_font_sliders.py` — every slider moves something
+- [ ] `docs/playbooks/release.md` doc link check — no broken links
+
+Manual (no automated coverage yet):
 
 - [ ] Firefox + Tampermonkey — page loads, button visible, font normal
-- [ ] Firefox + Tampermonkey — Export → API capture shows N turns
-- [ ] Firefox + Tampermonkey — Markdown + HTML download with correct names
 - [ ] Firefox + Violentmonkey — same
-- [ ] Firefox + Greasemonkey — page loads (no `Permission denied`), button visible, console warning appears
-- [ ] Firefox + Greasemonkey — clipboard capture works
+- [ ] Firefox + Greasemonkey — page loads, banner shows, clipboard path works
+- [ ] Export → Markdown + HTML download with correct names
 - [ ] Three-thread test — no cross-thread contamination
 - [ ] Reopened old conversation — exports correctly
 - [ ] Live follow-up — exports correctly
-- [ ] Font on Export button matches v1.5.2
-- [ ] HTML export — numbered list is indented
-- [ ] HTML export — no blank pages in print preview
-
----
-
-## Architecture in one paragraph
-
-Three passive interceptors install at `document-start`: a `window.fetch`
-wrapper (taps `/api/tap/v1/stream` and `/get_current_state` via
-`ReadableStream.tee()`), an `XMLHttpRequest` wrapper (backup), and a
-clipboard-write tap. Intercepted data reduces into `window.__ABX`. At export
-time, `buildConversationFromApiState()` merges turns and pairs them with DOM
-questions; `attachApiSources()` attaches API sources to clipboard-sourced
-content. Full details: `docs/TECHNICAL.md`.
-
----
-
-## The rules
-
-1. Verify DOM structure before editing selectors.
-2. Screenshot before editing print CSS.
-3. Key events by `ctx.convId` (stream URL), not `evt.conversation`.
-4. Split the stream on `\n` — NDJSON, not SSE.
-5. Inject `inline_entity` names into the answer.
-6. Save the previous `.user.js` before shipping a new version.
-7. Use `ReadableStream.tee()` — not `res.clone()` — for streaming responses.
-8. Tap the clipboard write side; never read it.
-9. Keep table rows intact — `tr { break-inside: avoid }`, never the table.
-10. Verify the running version via `@version`.
-11. When a patcher replaces a string that appears inside code the patcher
-    itself is inserting, replace before insert.
-12. Any CSS reset must restore `ol, ul` padding (ADR 0006).
-
----
+- [ ] HTML — numbered list indented; no blank pages in print preview
+- [ ] HTML — correct in **both** light and dark mode
+- [ ] HTML — usable at phone width, no horizontal scroll
+- [ ] Markdown — reads correctly in a plain reader **and** in Obsidian
 
 ## Session log
 
-**2026-10-12:** v1.5.5 built (not shipped). Eight patches: ADR 0009
-reversal, table fidelity (ADR 0010), Auto-mode clipboard fallback
-(ADR 0011), wrap code blocks, scroll-position TOC highlighter, dialog
-status sync. Docs synced: playbooks/release.md created; ADR 0008
-recovered with superseded note; STATE.md and README changelog updated.
-Remaining: publish v1.5.5, close the open issues, then the typography
-redesign round (font-scale system + master slider, own ADR to follow).
+**2026-10-13** — v1.5.6 built. Four defects reproduced and fixed (ADR 0014–0017), three
+Playwright tests added, repo reorganised into `releases/ patcher/ tests/ tools/ evidence/
+docs/ archive/`, missing `docs/TECHNICAL.md` and `GLOSSARY.md` written, `docs/INVARIANTS.md`
+and `docs/NOTES.md` created, ADR 0005's wrong Context superseded, ADR 0007's committed
+tool-artifacts cleaned.
 
-**2026-10-10:** v1.5.3 shipped. Migration to full project structure.
-List-indent CSS bug fixed. Greasemonkey documented as partial.
+**2026-10-12** — v1.5.5 built (not shipped). ADR 0009 reversal, table fidelity, Auto-mode
+clipboard fallback, code-block wrapping, scroll-position TOC highlighter, dialog status sync.
 
-**2026-09-25:** Adopted diagnostic-first approach. Callout question format
-decided. Front-matter blank-line fix.
+**2026-10-10** — v1.5.3 shipped. Migration to full project structure. List-indent CSS fixed.
+Greasemonkey documented as partial.
 
-**2026-09-24:** First checkpoint. API + clipboard pipelines verified. Print
-CSS overhauled. Question color and spacing fixed.
+**2026-09-25** — Diagnostic-first approach adopted. Callout question format decided.
+
+**2026-09-24** — First checkpoint. API + clipboard pipelines verified. Print CSS overhauled.

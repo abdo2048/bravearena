@@ -89,3 +89,37 @@ to Greasy Fork and GitHub via a new release (never edit a published
 release in place), and write a STATE.md session-log line naming the
 regression and the rollback. A fix attempt then follows the normal
 diagnostic-first path.
+
+---
+
+## Added 2026-10-13
+
+### Automated tests are now part of the gate
+
+```bash
+python3 tests/test_button_injection.py  "releases/Ask Brave Chat Exporter-<ver>.user.js"
+python3 tests/test_export_integrity.py  "releases/Ask Brave Chat Exporter-<ver>.user.js"
+python3 tests/test_font_sliders.py      "releases/Ask Brave Chat Exporter-<ver>.user.js"
+```
+
+All three exit non-zero on failure. Setup: `tests/README.md`. If a test cannot be run, say so
+in the handoff note — do not ship on the strength of a syntax check.
+
+### Doc link check
+
+`AGENTS.md` and `docs/STATE.md` are routers. A router with dead destinations is worse than no
+router, because the reader trusts it and stops looking. This happened: both listed
+`docs/TECHNICAL.md` and `GLOSSARY.md` while neither existed in the repo.
+
+```bash
+grep -ohE '`[A-Za-z0-9_./-]+\.md`' AGENTS.md docs/STATE.md | tr -d '`' | sort -u |
+  while read -r f; do [ -f "$f" ] || echo "BROKEN LINK: $f"; done
+```
+
+Run it before every release. Add new router files to the `grep` list.
+
+### Handoff note is mandatory
+
+Write `docs/handoff/<today>.md` before ending a session. It must include **what was not
+verified** and **what is blocked** — those two sections are what stop the next session
+re-asserting an unchecked guess as fact.

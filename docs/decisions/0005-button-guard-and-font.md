@@ -1,6 +1,11 @@
 # 0005 — Button guard uses `<html>`, so the font must be set explicitly
 
-**Status:** Accepted (2026-10)
+**Status:** Decision still Accepted. **Context superseded by ADR 0014 (2026-10-13)** — the
+cause recorded below ("SPA navigation replaces `<body>`'s children") is wrong. The button
+was never removed; it was never created, because `document.head` is null at
+`document-start` and the resulting throw aborted `init()`. The Decision below — attach to
+`<html>`, set the font explicitly — remains correct and is still in force. Kept unedited
+because ADRs are append-only.
 
 ## Context
 
