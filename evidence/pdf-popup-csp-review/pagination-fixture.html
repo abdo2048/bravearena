@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How can I keep a multi-page table readab...</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/index.css">
+<style>
+:root {
+  color-scheme: light;
+  --bg-body: #f8fafc; --bg-surface: #ffffff; --bg-sidebar: #ffffff;
+  --bg-blockquote-q: #f1f5f9; --bg-blockquote-note: #f8fafc; --border-note: #cbd5e1;
+  --bg-code-block: #E5E9F0; --bg-code-inline: #E5E9F0;
+  --text-code-block: #2E3440; --text-code-inline: #2E3440;
+  --text-primary: #0f172a; --text-secondary: #475569;
+  --primary: #4f46e5; --primary-hover: #4338ca; --accent: #0C6E7B;
+  --text-accent: #4F46E5; --text-on-primary: #ffffff;
+  --text-table-head: #ffffff; --bg-primary-soft: rgba(79,70,229,0.08);
+  --border-color: #e2e8f0;
+  --code-comment: #586275; --code-keyword: #3B5E85; --code-attribute: #466582;
+  --code-function: #0C6E7B; --code-type: #1C7473; --code-string: #51693C;
+  --code-number: #7E5A79; --code-name: #9D4E58; --code-operator: #8D563F;
+  --code-constant: #7A6012; --code-addition: #51693C; --code-deletion: #9D4E58;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --shadow-float: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --font-base: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-scale-base: 1rem;
+  --text-scale-h1: 1.5rem;
+  --text-scale-h2: 1.375rem;
+  --text-scale-h3: 1.25rem;
+  --text-scale-h4: 1.125rem;
+  --text-scale-question: 1rem;
+  --text-scale-code: 0.78rem;
+  --sidebar-width: 300px;
+  --container-max: 1000px;
+  --radius-md: 12px; --radius-lg: 16px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-body: #0f172a; --bg-surface: #1e293b; --bg-sidebar: #1e293b;
+    --bg-code-inline: #2E3440; --text-code-inline: #D8DEE9;
+    --bg-code-block: #2E3440; --text-code-block: #D8DEE9;
+    --bg-blockquote-q: #334155; --bg-blockquote-note: #334155; --border-note: #475569;
+    --text-primary: #f1f5f9; --text-secondary: #cbd5e1;
+    --primary: #818cf8; --primary-hover: #6366f1; --accent: #88C0D0;
+    --text-accent: #A5B4FC; --text-on-primary: #0F172A;
+    --text-table-head: #0F172A; --bg-primary-soft: rgba(129,140,248,0.12);
+    --border-color: #334155;
+    --code-comment: #9AA6B2; --code-keyword: #8EA6C5; --code-attribute: #81A1C1;
+    --code-function: #88C0D0; --code-type: #8FBCBB; --code-string: #A3BE8C;
+    --code-number: #BC9AB5; --code-name: #D3939A; --code-operator: #D59580;
+    --code-constant: #EBCB8B; --code-addition: #A3BE8C; --code-deletion: #D3939A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-body: #0f172a; --bg-surface: #1e293b; --bg-sidebar: #1e293b;
+  --bg-code-inline: #2E3440; --text-code-inline: #D8DEE9;
+  --bg-code-block: #2E3440; --text-code-block: #D8DEE9;
+  --bg-blockquote-q: #334155; --bg-blockquote-note: #334155; --border-note: #475569;
+  --text-primary: #f1f5f9; --text-secondary: #cbd5e1;
+  --primary: #818cf8; --primary-hover: #6366f1; --accent: #88C0D0;
+  --text-accent: #A5B4FC; --text-on-primary: #0F172A;
+  --text-table-head: #0F172A; --bg-primary-soft: rgba(129,140,248,0.12);
+  --border-color: #334155;
+  --code-comment: #9AA6B2; --code-keyword: #8EA6C5; --code-attribute: #81A1C1;
+  --code-function: #88C0D0; --code-type: #8FBCBB; --code-string: #A3BE8C;
+  --code-number: #BC9AB5; --code-name: #D3939A; --code-operator: #D59580;
+  --code-constant: #EBCB8B; --code-addition: #A3BE8C; --code-deletion: #D3939A;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Restore list indent after the universal reset (list markers live in
+   the padding). See docs/decisions/0006-list-indent-after-reset.md. */
+.answer ol, .answer ul { padding-inline-start: 1.5em; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-base); background-color: var(--bg-body); color: var(--text-primary);
+  line-height: 1.7; font-size: var(--text-scale-base); overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.container { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
+.toc-sidebar {
+  background: var(--bg-sidebar); border-right: 1px solid var(--border-color);
+  height: 100vh; position: sticky; top: 0;
+  padding: 1.25rem 1rem;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+  transition: padding 0.25s cubic-bezier(0.4,0,0.2,1), border-color 0.25s ease;
+}
+.toc-sidebar h2 { font-size: 1.1rem; margin: 0; color: var(--text-accent); letter-spacing: -0.01em; }
+.toc-sidebar ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.toc-sidebar a {
+  display: block; text-decoration: none; color: var(--text-secondary);
+  font-size: 0.9rem; padding: 0.45rem 0.7rem;
+  overflow-wrap: anywhere; word-break: break-word; line-height: 1.35;
+  border-radius: var(--radius-md); border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+.toc-sidebar a:hover { background: var(--bg-body); color: var(--text-accent); transform: translateX(4px); }
+.toc-sidebar a.active { background: var(--bg-blockquote-q); color: var(--text-accent); border-left-color: var(--primary); font-weight: 600; }
+.toc-q { font-weight: 700; margin-top: 1rem; }
+.toc-h2 { padding-left: 1rem; font-size: 0.9rem; }
+
+.main-content { padding: 3rem 4rem; width: 100%; max-width: var(--container-max); margin: 0 auto; }
+.header {
+  background: var(--bg-surface); padding: 3rem; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); margin-bottom: 2rem; border: 1px solid var(--border-color);
+  text-align: center;
+}
+.header h1 {
+  font-size: var(--text-scale-h1); line-height: 1.2; margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header .meta { color: var(--text-secondary); font-size: 0.9rem; font-family: var(--font-mono); opacity: 0.8; }
+.header .chat-url { margin: 0.7rem 0 0; font-size: 0.9rem; }
+.header .chat-url a { color: var(--text-accent); text-decoration: underline; text-underline-offset: 0.12em; overflow-wrap: anywhere; }
+.content {
+  background: var(--bg-surface); padding: 4rem; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); border: 1px solid var(--border-color);
+}
+/* Divider model mirrors Brave's own (ADR 0013). Default: every heading
+   in an answer gets a 1px top border. Exceptions - exactly Brave's
+   three: FIRST heading of an answer, a heading directly after another
+   heading (any level mix), and a heading directly after a real <hr>
+   (the model's own ---; the hr itself is then the line, so no
+   doubling). Marked.js emits plain h1-h4 elements, so :is() is used
+   instead of Brave's .heading class. */
+.answer > h1, .answer > h2, .answer > h3, .answer > h4 {
+  border-top: 1px solid var(--border-color);
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+}
+.answer > :is(h1,h2,h3,h4):first-child,
+.answer > :is(h1,h2,h3,h4) + :is(h1,h2,h3,h4) {
+  border-top: none; padding-top: 0; margin-top: 1.2rem;
+}
+.answer > hr + h1, .answer > hr + h2,
+.answer > hr + h3, .answer > hr + h4 {
+  border-top: none !important; padding-top: 0 !important;
+}
+h1 { font-size: var(--text-scale-h1); font-weight: 700; }
+h2 { font-size: var(--text-scale-h2); font-weight: 600; letter-spacing: -0.5px; margin: 2rem 0 1rem; }
+hr { border: 0; height: 1px; background: var(--border-color); margin: 2.5rem 0; }
+h3 { font-size: var(--text-scale-h3); font-weight: 600; margin: 1.5rem 0 0.75rem; }
+h4 { font-size: var(--text-scale-h4); font-weight: 600; margin: 1.25rem 0 0.75rem; }
+p { margin-bottom: 0; }
+.answer > * + * { margin-top: 1.5rem; }
+
+.code-wrapper { position: relative; margin: 2rem 0; }
+pre {
+  background: var(--bg-code-block); color: var(--text-code-block);
+  padding: 1.5rem; border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: var(--text-scale-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+pre code { background: none; padding: 0; font-family: inherit; }
+pre code.hljs {
+  display: block; background: transparent; color: var(--text-code-block);
+  font: inherit; white-space: inherit; overflow-wrap: inherit; word-break: inherit;
+}
+:not(pre) > code {
+  background-color: var(--bg-code-inline); color: var(--text-code-inline);
+  padding: 0.15em 0.3em; border-radius: 4px;
+  font-family: var(--font-mono); font-size: var(--text-scale-code); border: 1px solid transparent;
+}
+/* Hand-mapped Nord semantic colors; adjusted to >=4.5:1 at 12px on both surfaces. */
+.hljs-comment, .hljs-quote, .hljs-doctag { color: var(--code-comment); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--code-keyword); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable,
+.hljs-params, .hljs-selector-class, .hljs-selector-id, .hljs-selector-attr,
+.hljs-selector-pseudo { color: var(--code-attribute); }
+.hljs-title, .hljs-title.function_, .hljs-title.class_, .hljs-title.class_.inherited__,
+.hljs-section { color: var(--code-function); }
+.hljs-built_in, .hljs-type { color: var(--code-type); }
+.hljs-string, .hljs-regexp, .hljs-link { color: var(--code-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--code-number); }
+.hljs-name, .hljs-tag { color: var(--code-name); }
+.hljs-meta, .hljs-operator, .hljs-punctuation { color: var(--code-operator); }
+.hljs-constant { color: var(--code-constant); }
+.hljs-addition { color: var(--code-addition); }
+.hljs-deletion { color: var(--code-deletion); }
+.hljs-subst { color: inherit; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* Table structure: outer holds the non-scrolling button/dropdown, inner scrolls */
+.table-outer { position: relative; margin: 2rem 0; }
+.table-wrapper { overflow-x: auto; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--bg-surface); border: 1px solid var(--border-color); }
+thead { background: var(--primary); color: var(--text-table-head); }
+thead th { padding: 0.875rem 1rem; text-align: left; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em; }
+thead th strong { font-weight: inherit; }
+tbody tr { border-bottom: 1px solid var(--border-color); }
+tbody tr:nth-child(odd)  { background: var(--bg-surface); }
+tbody tr:nth-child(even) { background: var(--bg-body); }
+tbody tr:hover { background: var(--bg-blockquote-q); }
+tbody td { padding: 0.5rem 0.75rem; color: var(--text-primary); }
+
+.copy-btn {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text-code-block); padding: 0.25rem 0.5rem;
+  border-radius: 6px; cursor: pointer; font-size: 0.8rem;
+  opacity: 0; transition: var(--transition);
+}
+.code-wrapper:hover .copy-btn,
+.question:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--primary); border-color: var(--primary); color: var(--text-on-primary); }
+.question .copy-btn {
+  top: 1rem; right: 1rem;
+  background: var(--bg-surface); color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+/* Three-dot table menu — hover-only, positioned outside the scroll container */
+.table-menu-btn {
+  position: absolute; top: 0.75rem; right: 0.75rem;
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: 6px; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; color: var(--text-secondary);
+  transition: opacity var(--transition), background var(--transition), border-color var(--transition);
+  z-index: 10; padding: 0;
+  opacity: 0; pointer-events: none;
+}
+.table-outer:hover .table-menu-btn,
+.table-outer.menu-open .table-menu-btn,
+.table-menu-btn:focus-visible { opacity: 1; pointer-events: auto; }
+.table-menu-btn:hover { background: var(--bg-blockquote-q); border-color: var(--primary); color: var(--text-accent); }
+.table-menu-btn:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.table-dropdown {
+  position: absolute; top: 2.75rem; right: 0.75rem;
+  background: var(--bg-surface); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 180px; opacity: 0; visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 100; overflow: hidden;
+}
+.table-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0); }
+.table-dropdown-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1rem; cursor: pointer;
+  font-size: 0.875rem; color: var(--text-primary);
+  border: none; background: none; width: 100%;
+  text-align: left; transition: background 0.15s ease;
+}
+.table-dropdown-item:hover { background: var(--bg-blockquote-q); }
+.table-dropdown-item span { font-size: 16px; }
+.table-dropdown-separator { height: 1px; background: var(--border-color); margin: 0.25rem 0; }
+
+blockquote {
+  background: var(--bg-blockquote-note); border-left: 4px solid var(--border-note);
+  padding: 1rem 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 1.5rem 0; font-style: italic; color: var(--text-secondary);
+}
+.question { position: relative; margin: 2rem 0 1rem; }
+.question blockquote {
+  background: var(--bg-blockquote-q); border-left: 6px solid var(--primary);
+  padding: 1.25rem 2rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+  font-style: normal; color: var(--text-primary);
+}
+.question strong {
+  display: block; color: var(--text-accent); font-size: 1.1rem;
+  margin-bottom: 0.25rem; line-height: 1.2;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.question pre.question-text {
+  font-family: var(--font-base); white-space: pre-wrap;
+  font-size: var(--text-scale-question); font-weight: 600;
+  color: var(--text-primary);
+  background: none; padding: 0; margin: 0; border: none; border-radius: 0;
+}
+.separator { display: none; }
+
+.citations-block {
+  margin-top: 1.5rem; padding: 1rem 1.25rem;
+  background: var(--bg-blockquote-note);
+  border: 1px solid var(--border-color); border-radius: var(--radius-md);
+}
+.citations-block h3 { font-size: 0.95rem; margin: 0 0 0.5rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.citations-list { list-style: decimal inside; padding-left: 0.5rem; }
+.citations-list li { margin-bottom: 0.35rem; font-size: 0.9rem; }
+.citations-list a { color: var(--text-accent); text-decoration: none; }
+.citations-list a:hover { text-decoration: underline; }
+@media print {
+  .citations-list a { text-decoration: underline; }
+}
+.cite-favicon { width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+
+.print-tip {
+  max-width: var(--container-max); margin: 1.5rem auto 0;
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary-soft);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem; color: var(--text-secondary);
+}
+.print-tip strong { color: var(--text-accent); }
+
+@media (max-width: 1024px) {
+  .container { grid-template-columns: 1fr; }
+  .toc-sidebar { position: fixed; top: 0; left: 0; width: 280px; z-index: 1000; transform: translateX(-100%); transition: transform var(--transition); box-shadow: var(--shadow-float); }
+  .toc-sidebar.open { transform: translateX(0); }
+  .main-content { padding: 1.5rem; }
+  .header, .content { padding: 1.5rem; }
+  .mobile-menu-btn {
+    display: flex !important; position: fixed; bottom: 20px; right: 20px;
+    background: var(--primary); color: var(--text-on-primary); width: 50px; height: 50px; border-radius: 50%;
+    align-items: center; justify-content: center; box-shadow: var(--shadow-float);
+    z-index: 1100; cursor: pointer; border: none; font-size: 1.5rem;
+  }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+  .overlay.active { opacity: 1; pointer-events: auto; }
+}
+.mobile-menu-btn { display: none; }
+
+/* Sidebar collapse toggle (added in 1.5.4) */
+.container { transition: grid-template-columns 0.25s cubic-bezier(0.4,0,0.2,1); }
+.container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
+.container.sidebar-collapsed .toc-sidebar {
+  padding-left: 0; padding-right: 0;
+  border-right-color: transparent; overflow: hidden;
+}
+.toc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 1rem;
+}
+.toc-toggle, .toc-toggle--floating {
+  background: transparent; color: var(--text-secondary);
+  border: 1px solid var(--border-color); border-radius: 6px;
+  width: 28px; height: 28px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 15px; line-height: 1;
+  transition: all 0.15s ease;
+}
+.toc-toggle:hover, .toc-toggle--floating:hover {
+  background: var(--bg-blockquote-q); color: var(--text-accent); border-color: var(--primary);
+}
+.toc-toggle--floating {
+  position: fixed; top: 16px; left: 16px; z-index: 100;
+  width: 34px; height: 34px;
+  background: var(--bg-surface); box-shadow: var(--shadow-md);
+  border-radius: 8px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, background 0.15s ease;
+}
+.container.sidebar-collapsed ~ .toc-toggle--floating {
+  opacity: 1; pointer-events: auto;
+}
+@media (max-width: 1024px) {
+  .container.sidebar-collapsed { grid-template-columns: 0px 1fr; }
+  .toc-toggle--floating { display: none; }
+}
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 1200;
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-color); border-radius: 10px;
+  background: var(--bg-surface); color: var(--text-primary);
+  box-shadow: var(--shadow-md); cursor: pointer; font-size: 18px; line-height: 1;
+}
+.theme-toggle:hover { border-color: var(--primary); color: var(--text-accent); }
+@media (max-width: 1024px) {
+  .theme-toggle { top: 12px; right: 12px; }
+}
+</style>
+
+
+<style id="print-rules">
+@page { margin: 0.5in; }
+.printed-contents { display: none; }
+@media print {
+  /* Print is always light, independent of the saved reader theme. */
+  :root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
+    color-scheme: light;
+    --bg-body: #ffffff; --bg-surface: #ffffff; --bg-sidebar: #ffffff;
+    --bg-blockquote-q: #f1f5f9; --bg-blockquote-note: #f8fafc; --border-note: #cbd5e1;
+    --bg-code-block: #E5E9F0; --bg-code-inline: #E5E9F0;
+    --text-code-block: #2E3440; --text-code-inline: #2E3440;
+    --text-primary: #0f172a; --text-secondary: #475569;
+    --primary: #4f46e5; --primary-hover: #4338ca; --accent: #0C6E7B;
+    --text-accent: #4F46E5; --text-on-primary: #ffffff;
+    --text-table-head: #ffffff; --bg-primary-soft: rgba(79,70,229,0.08);
+    --border-color: #e2e8f0;
+    --code-comment: #586275; --code-keyword: #3B5E85; --code-attribute: #466582;
+    --code-function: #0C6E7B; --code-type: #1C7473; --code-string: #51693C;
+    --code-number: #7E5A79; --code-name: #9D4E58; --code-operator: #8D563F;
+    --code-constant: #7A6012; --code-addition: #51693C; --code-deletion: #9D4E58;
+  }
+
+  html {
+    font-size: 12.48px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    line-height: 1.38 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide interactive-only UI, including both floating TOC controls. */
+  .toc-sidebar, .toc-toggle, .toc-toggle--floating, .theme-toggle,
+  .mobile-menu-btn, .overlay, .copy-btn, .table-menu-btn,
+  .table-dropdown, .separator, .print-tip { display: none !important; }
+
+  /* A styled, clickable contents page replaces the non-printing sidebar. */
+  .printed-contents {
+    display: block !important;
+    margin: 0 0 1.5rem !important;
+    padding: 1.25rem 1.35rem !important;
+    color: #0f172a !important;
+    background: #ffffff !important;
+    border: 1px solid #dbe3ed !important;
+    border-radius: 10px !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .printed-contents h1 {
+    border: 0 !important; padding: 0 !important; margin: 0 0 0.35rem !important;
+    font-size: 1.35rem !important; line-height: 1.2 !important; color: #0f172a !important;
+  }
+  .printed-contents-intro { margin: 0 0 0.9rem !important; color: #475569 !important; font-size: 0.9em; }
+  .printed-contents-list { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+  .printed-contents-item {
+    margin: 0 0 0.5rem !important; padding: 0.55rem 0.65rem !important;
+    background: #f8fafc !important; border: 1px solid #e2e8f0 !important;
+    border-left: 3px solid #4f46e5 !important; border-radius: 5px !important;
+    overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid;
+  }
+  .printed-contents-question {
+    display: flex; align-items: flex-start; gap: 0.55rem;
+    color: #3730a3 !important; font-weight: 600; text-decoration: underline;
+    text-decoration-color: #a5b4fc; text-underline-offset: 0.12em;
+  }
+  .printed-contents-number {
+    flex: 0 0 auto; min-width: 2.15rem; color: #4f46e5 !important;
+    font-size: 0.84em; font-weight: 700;
+  }
+  .printed-contents-sections {
+    list-style: none !important; margin: 0.35rem 0 0.1rem 0.65rem !important;
+    padding: 0 0 0 0.8rem !important; border-left: 1px solid #cbd5e1;
+    font-size: 0.9em;
+  }
+  .printed-contents-sections li { margin: 0.2rem 0 !important; break-inside: avoid; page-break-inside: avoid; }
+  .printed-contents-sections a { color: #334155 !important; text-decoration: underline; text-decoration-color: #94a3b8; text-underline-offset: 0.12em; }
+
+  /* Flatten the screen grid while preserving the reading profile's surfaces. */
+  .container { display: block !important; }
+  .main-content { padding: 0 !important; max-width: 100% !important; }
+  .header {
+    padding: 1.5rem 0 !important;
+    margin-bottom: 1rem !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+  }
+  .header h1 {
+    background: none !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+  .header .meta { display: none !important; }
+  .content {
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Question text remains semibold; use literal light print colors. */
+  .question { page-break-inside: avoid; }
+  .question blockquote {
+    background: #f1f5f9 !important;
+    border-left: 6px solid #4f46e5 !important;
+    box-shadow: none !important;
+    color: #0f172a !important;
+  }
+  .question strong { color: #4f46e5 !important; }
+  .question pre.question-text {
+    background: transparent !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+  }
+
+  /* Print type follows the saved Base and role multipliers. */
+  .answer { page-break-inside: auto; }
+  .answer p { margin-bottom: 1.5rem !important; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+
+  /* Repeat table headings; keep a table's header and first row together when it fits. */
+  .table-wrapper {
+    overflow: visible !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    /* Also works in the sandboxed PDF frame, where interactive wrappers are absent. */
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table th, table td { overflow-wrap: anywhere; word-break: break-word; }
+  thead {
+    display: table-header-group;
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tbody { break-before: avoid; page-break-before: avoid; }
+  tbody tr:first-child { break-before: avoid; page-break-before: avoid; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  thead th, tbody td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Code is always Nord Light; the paper profile flattens its ground to white. */
+  pre {
+    background: #E5E9F0 !important;
+    border: 1px solid transparent !important;
+    font-size: calc(var(--text-scale-code) * 1.17948718) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  pre code { font-size: inherit !important; }
+  :not(pre) > code {
+    background: #E5E9F0 !important;
+    border-color: transparent !important;
+    font-size: calc(var(--text-scale-code) * 1.17948718) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* URLs after non-citation links; sources already carry their cited title. */
+  a[href]:not([href^="#"]):not(.citations-block a)::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #555;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  
+}
+</style>
+
+</head>
+<body>
+<nav class="printed-contents" aria-labelledby="printed-contents-title"><h1 id="printed-contents-title">Contents</h1><p class="printed-contents-intro">Jump to a question or section.</p><ol class="printed-contents-list"><li class="printed-contents-item"><a class="printed-contents-question" href="#Q1"><span class="printed-contents-number">Q1</span><span>How can I keep a multi-page table readable when exporting?</span></a><ul class="printed-contents-sections"><li><a href="#2-google-reader-api-vs-fever-api">2. Google Reader API vs. Fever API</a></li><li><a href="#section-01">Section 01</a></li><li><a href="#section-02">Section 02</a></li><li><a href="#section-03">Section 03</a></li><li><a href="#section-04">Section 04</a></li><li><a href="#section-05">Section 05</a></li><li><a href="#section-06">Section 06</a></li><li><a href="#section-07">Section 07</a></li><li><a href="#section-08">Section 08</a></li><li><a href="#section-09">Section 09</a></li><li><a href="#section-10">Section 10</a></li><li><a href="#section-11">Section 11</a></li><li><a href="#table-pagination-fixture">Table pagination fixture</a></li></ul></li></ol></nav>
+<div class="container">
+  <div class="toc-sidebar">
+    <div class="toc-header">
+      <h2>📑 Contents</h2>
+      <button class="toc-toggle" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true">&#8249;</button>
+    </div>
+    <ul>
+<li><a href="#Q1" class="toc-q">Q1: How can I keep a multi-page table readable when exporting?</a></li>
+<li><a href="#2-google-reader-api-vs-fever-api" class="toc-h2">2. Google Reader API vs. Fever API</a></li>
+<li><a href="#section-01" class="toc-h2">Section 01</a></li>
+<li><a href="#section-02" class="toc-h2">Section 02</a></li>
+<li><a href="#section-03" class="toc-h2">Section 03</a></li>
+<li><a href="#section-04" class="toc-h2">Section 04</a></li>
+<li><a href="#section-05" class="toc-h2">Section 05</a></li>
+<li><a href="#section-06" class="toc-h2">Section 06</a></li>
+<li><a href="#section-07" class="toc-h2">Section 07</a></li>
+<li><a href="#section-08" class="toc-h2">Section 08</a></li>
+<li><a href="#section-09" class="toc-h2">Section 09</a></li>
+<li><a href="#section-10" class="toc-h2">Section 10</a></li>
+<li><a href="#section-11" class="toc-h2">Section 11</a></li>
+<li><a href="#table-pagination-fixture" class="toc-h2">Table pagination fixture</a></li>
+</ul>
+  </div>
+  <div class="main-content">
+    <div class="header">
+      <h1>How can I keep a multi-page table readab...</h1>
+      <p class="chat-url"><a href="https://search.brave.com/ask?q=pdf%20workflow&amp;conversation=abcdef0123456789abcdef0123456789#symmetric-test-key" target="_blank" rel="noopener noreferrer">Chat URL ↗</a></p>
+      <div class="meta">Exported: Thursday 15-10-2026, 07:42 PM · API capture</div>
+    </div>
+    <div class="content">
+      <div id="Q1" class="question">
+<blockquote><strong>Q1:</strong>
+<pre class="question-text">How can I keep a multi-page table readable when exporting?</pre>
+</blockquote>
+</div>
+<div class="answer">
+<p>Lead-in paragraph 01: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 02: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 03: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 04: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 05: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 06: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Lead-in paragraph 07: This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. This short explanation helps position a wide table in a realistic document. </p>
+<p>Example code:</p>
+<pre><code class="hljs language-python"><span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> rows:
+    <span class="hljs-built_in">print</span>(row)</code></pre>
+<h2 id="2-google-reader-api-vs-fever-api">2. Google Reader API vs. Fever API</h2><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Google Reader API</strong></th>
+<th><strong>Fever API</strong></th>
+<th>Other</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Protocol</td>
+<td>GReader</td>
+<td>Fever</td>
+<td>N/A</td>
+</tr>
+</tbody></table>
+<h2 id="section-01">Section 01</h2><p>Section 01 has a compact explanation for the printed contents list.</p>
+<h2 id="section-02">Section 02</h2><p>Section 02 has a compact explanation for the printed contents list.</p>
+<h2 id="section-03">Section 03</h2><p>Section 03 has a compact explanation for the printed contents list.</p>
+<h2 id="section-04">Section 04</h2><p>Section 04 has a compact explanation for the printed contents list.</p>
+<h2 id="section-05">Section 05</h2><p>Section 05 has a compact explanation for the printed contents list.</p>
+<h2 id="section-06">Section 06</h2><p>Section 06 has a compact explanation for the printed contents list.</p>
+<h2 id="section-07">Section 07</h2><p>Section 07 has a compact explanation for the printed contents list.</p>
+<h2 id="section-08">Section 08</h2><p>Section 08 has a compact explanation for the printed contents list.</p>
+<h2 id="section-09">Section 09</h2><p>Section 09 has a compact explanation for the printed contents list.</p>
+<h2 id="section-10">Section 10</h2><p>Section 10 has a compact explanation for the printed contents list.</p>
+<h2 id="section-11">Section 11</h2><p>Section 11 has a compact explanation for the printed contents list.</p>
+<h2 id="table-pagination-fixture">Table pagination fixture</h2><table>
+<thead>
+<tr>
+<th>Row ID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ROW001</td>
+<td>Table body content for row 001</td>
+</tr>
+<tr>
+<td>ROW002</td>
+<td>Table body content for row 002</td>
+</tr>
+<tr>
+<td>ROW003</td>
+<td>Table body content for row 003</td>
+</tr>
+<tr>
+<td>ROW004</td>
+<td>Table body content for row 004</td>
+</tr>
+<tr>
+<td>ROW005</td>
+<td>Table body content for row 005</td>
+</tr>
+<tr>
+<td>ROW006</td>
+<td>Table body content for row 006</td>
+</tr>
+<tr>
+<td>ROW007</td>
+<td>Table body content for row 007</td>
+</tr>
+<tr>
+<td>ROW008</td>
+<td>Table body content for row 008</td>
+</tr>
+<tr>
+<td>ROW009</td>
+<td>Table body content for row 009</td>
+</tr>
+<tr>
+<td>ROW010</td>
+<td>Table body content for row 010</td>
+</tr>
+<tr>
+<td>ROW011</td>
+<td>Table body content for row 011</td>
+</tr>
+<tr>
+<td>ROW012</td>
+<td>Table body content for row 012</td>
+</tr>
+<tr>
+<td>ROW013</td>
+<td>Table body content for row 013</td>
+</tr>
+<tr>
+<td>ROW014</td>
+<td>Table body content for row 014</td>
+</tr>
+<tr>
+<td>ROW015</td>
+<td>Table body content for row 015</td>
+</tr>
+<tr>
+<td>ROW016</td>
+<td>Table body content for row 016</td>
+</tr>
+<tr>
+<td>ROW017</td>
+<td>Table body content for row 017</td>
+</tr>
+<tr>
+<td>ROW018</td>
+<td>Table body content for row 018</td>
+</tr>
+<tr>
+<td>ROW019</td>
+<td>Table body content for row 019</td>
+</tr>
+<tr>
+<td>ROW020</td>
+<td>Table body content for row 020</td>
+</tr>
+<tr>
+<td>ROW021</td>
+<td>Table body content for row 021</td>
+</tr>
+<tr>
+<td>ROW022</td>
+<td>Table body content for row 022</td>
+</tr>
+<tr>
+<td>ROW023</td>
+<td>Table body content for row 023</td>
+</tr>
+<tr>
+<td>ROW024</td>
+<td>Table body content for row 024</td>
+</tr>
+<tr>
+<td>ROW025</td>
+<td>Table body content for row 025</td>
+</tr>
+<tr>
+<td>ROW026</td>
+<td>Table body content for row 026</td>
+</tr>
+<tr>
+<td>ROW027</td>
+<td>Table body content for row 027</td>
+</tr>
+<tr>
+<td>ROW028</td>
+<td>Table body content for row 028</td>
+</tr>
+<tr>
+<td>ROW029</td>
+<td>Table body content for row 029</td>
+</tr>
+<tr>
+<td>ROW030</td>
+<td>Table body content for row 030</td>
+</tr>
+<tr>
+<td>ROW031</td>
+<td>Table body content for row 031</td>
+</tr>
+<tr>
+<td>ROW032</td>
+<td>Table body content for row 032</td>
+</tr>
+<tr>
+<td>ROW033</td>
+<td>Table body content for row 033</td>
+</tr>
+<tr>
+<td>ROW034</td>
+<td>Table body content for row 034</td>
+</tr>
+<tr>
+<td>ROW035</td>
+<td>Table body content for row 035</td>
+</tr>
+<tr>
+<td>ROW036</td>
+<td>Table body content for row 036</td>
+</tr>
+<tr>
+<td>ROW037</td>
+<td>Table body content for row 037</td>
+</tr>
+<tr>
+<td>ROW038</td>
+<td>Table body content for row 038</td>
+</tr>
+<tr>
+<td>ROW039</td>
+<td>Table body content for row 039</td>
+</tr>
+<tr>
+<td>ROW040</td>
+<td>Table body content for row 040</td>
+</tr>
+<tr>
+<td>ROW041</td>
+<td>Table body content for row 041</td>
+</tr>
+<tr>
+<td>ROW042</td>
+<td>Table body content for row 042</td>
+</tr>
+<tr>
+<td>ROW043</td>
+<td>Table body content for row 043</td>
+</tr>
+<tr>
+<td>ROW044</td>
+<td>Table body content for row 044</td>
+</tr>
+<tr>
+<td>ROW045</td>
+<td>Table body content for row 045</td>
+</tr>
+<tr>
+<td>ROW046</td>
+<td>Table body content for row 046</td>
+</tr>
+<tr>
+<td>ROW047</td>
+<td>Table body content for row 047</td>
+</tr>
+<tr>
+<td>ROW048</td>
+<td>Table body content for row 048</td>
+</tr>
+<tr>
+<td>ROW049</td>
+<td>Table body content for row 049</td>
+</tr>
+<tr>
+<td>ROW050</td>
+<td>Table body content for row 050</td>
+</tr>
+<tr>
+<td>ROW051</td>
+<td>Table body content for row 051</td>
+</tr>
+<tr>
+<td>ROW052</td>
+<td>Table body content for row 052</td>
+</tr>
+<tr>
+<td>ROW053</td>
+<td>Table body content for row 053</td>
+</tr>
+<tr>
+<td>ROW054</td>
+<td>Table body content for row 054</td>
+</tr>
+<tr>
+<td>ROW055</td>
+<td>Table body content for row 055</td>
+</tr>
+<tr>
+<td>ROW056</td>
+<td>Table body content for row 056</td>
+</tr>
+<tr>
+<td>ROW057</td>
+<td>Table body content for row 057</td>
+</tr>
+<tr>
+<td>ROW058</td>
+<td>Table body content for row 058</td>
+</tr>
+<tr>
+<td>ROW059</td>
+<td>Table body content for row 059</td>
+</tr>
+<tr>
+<td>ROW060</td>
+<td>Table body content for row 060</td>
+</tr>
+<tr>
+<td>ROW061</td>
+<td>Table body content for row 061</td>
+</tr>
+<tr>
+<td>ROW062</td>
+<td>Table body content for row 062</td>
+</tr>
+<tr>
+<td>ROW063</td>
+<td>Table body content for row 063</td>
+</tr>
+<tr>
+<td>ROW064</td>
+<td>Table body content for row 064</td>
+</tr>
+<tr>
+<td>ROW065</td>
+<td>Table body content for row 065</td>
+</tr>
+<tr>
+<td>ROW066</td>
+<td>Table body content for row 066</td>
+</tr>
+<tr>
+<td>ROW067</td>
+<td>Table body content for row 067</td>
+</tr>
+<tr>
+<td>ROW068</td>
+<td>Table body content for row 068</td>
+</tr>
+<tr>
+<td>ROW069</td>
+<td>Table body content for row 069</td>
+</tr>
+<tr>
+<td>ROW070</td>
+<td>Table body content for row 070</td>
+</tr>
+<tr>
+<td>ROW071</td>
+<td>Table body content for row 071</td>
+</tr>
+<tr>
+<td>ROW072</td>
+<td>Table body content for row 072</td>
+</tr>
+<tr>
+<td>ROW073</td>
+<td>Table body content for row 073</td>
+</tr>
+<tr>
+<td>ROW074</td>
+<td>Table body content for row 074</td>
+</tr>
+<tr>
+<td>ROW075</td>
+<td>Table body content for row 075</td>
+</tr>
+</tbody></table>
+<p>The table continues beyond this page.</p>
+<div class="citations-block"><h3>Sources for this answer</h3><ol class="citations-list"><li><a href="https://example.com/workflow-source" target="_blank" rel="noopener">Workflow source</a></li></ol></div></div>
+
+    </div>
+  </div>
+</div>
+
+<button class="toc-toggle--floating" aria-label="Expand sidebar" title="Expand sidebar" aria-expanded="false">&#8250;</button>
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">☾</button>
+
+<div class="print-tip">
+  <strong>💡 Print tip:</strong> before saving as PDF (Ctrl+P), tick the
+  <em>"Background graphics"</em> checkbox in the browser print dialog so the
+  question backgrounds, table headers, and code blocks keep their colours.
+</div>
+
+<button class="mobile-menu-btn" aria-label="Toggle Table of Contents">☰</button>
+<div class="overlay"></div>
+
+<script>
+(function () {
+  var btn = document.querySelector('.mobile-menu-btn');
+  var overlay = document.querySelector('.overlay');
+  var sidebar = document.querySelector('.toc-sidebar');
+  var themeButton = document.querySelector('.theme-toggle');
+  var themeKey = 'abx_export_theme_v1';
+  var systemTheme = 'light';
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) systemTheme = 'dark';
+  } catch (e) {}
+  var themeMode = systemTheme;
+  try {
+    var savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme === 'light' || savedTheme === 'dark') themeMode = savedTheme;
+    else if (savedTheme === 'auto') localStorage.removeItem(themeKey);
+  } catch (e) {}
+  function applyThemeMode() {
+    document.documentElement.setAttribute('data-theme', themeMode);
+    themeButton.textContent = themeMode === 'light' ? '☀' : '☾';
+    var nextTheme = themeMode === 'light' ? 'dark' : 'light';
+    themeButton.setAttribute('aria-label', 'Switch to ' + nextTheme + ' theme');
+    themeButton.title = 'Theme: ' + (themeMode === 'light' ? 'Light' : 'Dark') + ' — click to switch to ' + nextTheme;
+  }
+  themeButton.addEventListener('click', function () {
+    themeMode = themeMode === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem(themeKey, themeMode); } catch (e) {}
+    applyThemeMode();
+  });
+  applyThemeMode();
+  function toggle() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+    btn.textContent = sidebar.classList.contains('open') ? '✕' : '☰';
+  }
+  btn.addEventListener('click', toggle);
+  overlay.addEventListener('click', toggle);
+  sidebar.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.innerWidth < 1024) toggle(); });
+  });
+
+  var tocLinks = document.querySelectorAll('.toc-sidebar a');
+  var sections = Array.prototype.map.call(tocLinks, function (link) {
+    return document.getElementById(link.getAttribute('href').replace('#', ''));
+  }).filter(function (el) { return el; });
+  var scrollSpyTicking = false;
+  function updateActiveTOC() {
+    var pageScrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    var atPageTop = pageScrollTop <= 1;
+    var target = null;
+    var docTop = pageScrollTop + 90;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= docTop) target = sections[i];
+      else break;
+    }
+    if (!target) target = sections[0];
+    tocLinks.forEach(function (l) {
+      l.classList.toggle('active', target ? l.getAttribute('href') === '#' + target.id : false);
+    });
+    var al = null;
+    if (target) {
+      al = document.querySelector('.toc-sidebar a[href="#' + target.id + '"]');
+      if (al) {
+        var sb = document.querySelector('.toc-sidebar');
+        if (sb) {
+          if (atPageTop) {
+            sb.scrollTop = 0;
+          } else {
+            var sr = sb.getBoundingClientRect();
+            var ar = al.getBoundingClientRect();
+            var headroom = 60;
+            if (ar.top < sr.top + headroom || ar.bottom > sr.bottom - 12) {
+              sb.scrollTop += (ar.top - sr.top - headroom);
+            }
+          }
+        }
+      }
+    } else if (atPageTop) {
+      var topSidebar = document.querySelector('.toc-sidebar');
+      if (topSidebar) topSidebar.scrollTop = 0;
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (scrollSpyTicking) return;
+    scrollSpyTicking = true;
+    requestAnimationFrame(function () { updateActiveTOC(); scrollSpyTicking = false; });
+  }, { passive: true });
+  updateActiveTOC();
+
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.classList.contains('question-text')) return;
+    var w = document.createElement('div');
+    w.className = 'code-wrapper';
+    pre.parentNode.insertBefore(w, pre);
+    w.appendChild(pre);
+    addCopyButton(w, pre.innerText);
+  });
+
+  document.querySelectorAll('.question').forEach(function (q) {
+    var txt = (q.querySelector('.question-text') && q.querySelector('.question-text').innerText) || q.innerText;
+    addCopyButton(q, txt);
+  });
+
+  document.querySelectorAll('table').forEach(function (table) {
+    var outer = document.createElement('div');
+    outer.className = 'table-outer';
+    var inner = document.createElement('div');
+    inner.className = 'table-wrapper';
+    table.parentNode.insertBefore(outer, table);
+    outer.appendChild(inner);
+    inner.appendChild(table);
+    addTableMenu(outer, table);
+  });
+
+  function addCopyButton(parent, textToCopy) {
+    var b = document.createElement('button');
+    b.className = 'copy-btn';
+    b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(textToCopy).then(function () {
+        b.textContent = 'Copied!';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }).catch(function () {});
+    });
+    parent.appendChild(b);
+  }
+
+  function addTableMenu(outer, table) {
+    var menuBtn = document.createElement('button');
+    menuBtn.className = 'table-menu-btn';
+    menuBtn.textContent = '⋮';
+    menuBtn.setAttribute('aria-label', 'Table options');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.setAttribute('aria-haspopup', 'true');
+
+    var dropdown = document.createElement('div');
+    dropdown.className = 'table-dropdown';
+    dropdown.setAttribute('role', 'menu');
+
+    var plainText = extractPlainText(table);
+    var csvText = extractTSV(table);
+    var mdText = extractMarkdown(table);
+
+    var items = [
+      { icon: '📊', text: 'Copy for Excel', action: function () { copy(csvText); } },
+      { icon: '📋', text: 'Copy as Text', action: function () { copy(plainText); } },
+      { sep: true },
+      { icon: '📝', text: 'Copy Markdown', action: function () { copy(mdText); } }
+    ];
+
+    items.forEach(function (item) {
+      if (item.sep) {
+        var s = document.createElement('div');
+        s.className = 'table-dropdown-separator';
+        dropdown.appendChild(s);
+      } else {
+        var mi = document.createElement('button');
+        mi.className = 'table-dropdown-item';
+        mi.setAttribute('role', 'menuitem');
+        mi.setAttribute('tabindex', '-1');
+        mi.innerHTML = '<span>' + item.icon + '</span>' + item.text;
+        mi.addEventListener('click', function (e) { e.stopPropagation(); item.action(); closeMenu(); });
+        dropdown.appendChild(mi);
+      }
+    });
+
+    function openMenu() {
+      closeAllOtherMenus(dropdown);
+      dropdown.classList.add('active');
+      outer.classList.add('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      dropdown.classList.remove('active');
+      outer.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    function closeAllOtherMenus(except) {
+      document.querySelectorAll('.table-dropdown.active').forEach(function (d) {
+        if (d !== except) {
+          d.classList.remove('active');
+          var o = d.closest('.table-outer');
+          if (o) o.classList.remove('menu-open');
+        }
+      });
+    }
+    function copy(text) {
+      navigator.clipboard.writeText(text).then(function () {
+        var orig = menuBtn.textContent;
+        menuBtn.textContent = '✓';
+        menuBtn.style.color = 'var(--text-accent)';
+        setTimeout(function () { menuBtn.textContent = orig; menuBtn.style.color = ''; }, 1500);
+      }).catch(function () {});
+    }
+
+    menuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (dropdown.classList.contains('active')) closeMenu(); else openMenu();
+    });
+
+    /* Close when clicking anywhere except the dropdown itself.
+       (Clicks on the menu button are handled above and don't reach here.) */
+    document.addEventListener('click', function (e) {
+      if (!dropdown.classList.contains('active')) return;
+      if (dropdown.contains(e.target)) return;
+      if (menuBtn.contains(e.target)) return;
+      closeMenu();
+    });
+
+    /* Escape closes from anywhere on the page */
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dropdown.classList.contains('active')) {
+        e.preventDefault();
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+
+    /* Keyboard nav inside the open dropdown */
+    dropdown.addEventListener('keydown', function (e) {
+      var list = Array.prototype.slice.call(dropdown.querySelectorAll('.table-dropdown-item'));
+      var idx = list.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); list[(idx + 1) % list.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); list[idx <= 0 ? list.length - 1 : idx - 1].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (document.activeElement.classList.contains('table-dropdown-item')) document.activeElement.click();
+      }
+    });
+
+    outer.appendChild(menuBtn);
+    outer.appendChild(dropdown);
+  }
+
+  function extractPlainText(table) {
+    var text = '', NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) {
+      text += headers.join('  ') + NL;
+      text += headers.map(function () { return '---'; }).join('  ') + NL;
+    }
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      text += Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join('  ') + NL;
+    });
+    return text;
+  }
+  function extractMarkdown(table) {
+    var md = '', NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) {
+      md += '| ' + headers.join(' | ') + ' |' + NL;
+      md += '|' + headers.map(function () { return '---'; }).join('|') + '|' + NL;
+    }
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      md += '| ' + Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join(' | ') + ' |' + NL;
+    });
+    return md;
+  }
+  function extractTSV(table) {
+    var tsv = '', TAB = String.fromCharCode(9), NL = String.fromCharCode(10);
+    var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+    if (headers.length) tsv += headers.join(TAB) + NL;
+    table.querySelectorAll('tbody tr').forEach(function (row) {
+      tsv += Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.textContent.trim(); }).join(TAB) + NL;
+    });
+    return tsv;
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = 'abx-sidebar-collapsed';
+  var container = document.querySelector('.container');
+  var toggleBtn = document.querySelector('.toc-toggle');
+  var floatingBtn = document.querySelector('.toc-toggle--floating');
+  if (!container || !toggleBtn) return;
+  function apply(collapsed) {
+    container.classList.toggle('sidebar-collapsed', collapsed);
+    toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    if (floatingBtn) floatingBtn.setAttribute('aria-expanded', String(!collapsed));
+  }
+  var stored = false;
+  try { stored = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  apply(stored);
+  function setCollapsed(v) {
+    apply(v);
+    try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) {}
+  }
+  toggleBtn.addEventListener('click', function () {
+    setCollapsed(!container.classList.contains('sidebar-collapsed'));
+  });
+  if (floatingBtn) floatingBtn.addEventListener('click', function () { setCollapsed(false); });
+})();
+</script>
+</body>
+</html>

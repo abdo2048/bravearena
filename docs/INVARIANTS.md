@@ -21,9 +21,10 @@ how debugging knowledge becomes permanent.
 
 ## Managers and browsers
 
-- [ ] Works in **Tampermonkey** and **Violentmonkey**.
-- [ ] **Greasemonkey** degrades to clipboard/DOM with the warning banner. It must never
-      hard-crash the page. Do not re-attempt the sandbox bridge (ADR 0004).
+- [ ] Tampermonkey and Violentmonkey are the intended manager targets. Claim support only for
+      exact browser/manager/version combinations actually tested and recorded in `docs/STATE.md`.
+- [ ] Greasemonkey is **not supported** (ADR 0022). Do not add a manager-specific bridge or
+      release gate; generic capture fallbacks are not a support promise.
 - [ ] Firefox and Chromium. The reporting base is Firefox on Linux; do not assume a
       Chromium-only API.
 - [ ] Mobile: the exported HTML must work on a phone, and the script should work in Firefox
@@ -41,7 +42,7 @@ how debugging knowledge becomes permanent.
       stylesheet and the evidence is in `evidence/divider-analysis/`.
 - [ ] **Every `href="#x"` in the TOC resolves to an `id="x"`, and no id is duplicated.**
       One slug function only (ADR 0016). `tests/test_export_integrity.py` enforces this.
-- [ ] Table rows stay intact when printing: `tr { break-inside: avoid }` — never the table.
+- [ ] Table rows stay intact when printing: `tr { break-inside: avoid }`; keep long tables fragmentable and preserve repeated `thead` headers. The Reading-only v1.5.11 pagination exception may keep heading/table groups with at most eight body rows together; never apply `break-inside: avoid` to every table.
 - [ ] Any CSS reset must restore `ol, ul` padding (ADR 0006).
 - [ ] No blank pages in print preview.
 
@@ -53,6 +54,8 @@ how debugging knowledge becomes permanent.
 - [ ] Key events by `ctx.convId` (from the stream URL), not `evt.conversation`.
 - [ ] Use `ReadableStream.tee()`, not `res.clone()`, for streaming responses.
 - [ ] Inject `inline_entity` names into the answer text.
+- [ ] **Sources belong to the selected visible answer version.** Match the copied answer to captured API text for the same normalized question; attach citations only when the answer match is unambiguous. Conflicting citation URL sets fail closed.
+- [ ] **Keep raw question content separate from matching keys.** Never run `abxNormQuestion()` on question text placed in exported `conversation[].content`; remove Brave's Show more/Show less controls structurally from a clone, and normalize only at identity/comparison boundaries. ADR 0031; `tests/test_question_text.mjs`.
 - [ ] **Never discard captured data silently.** If a conversation cannot be matched, warn.
 
 ## Type
@@ -65,6 +68,6 @@ how debugging knowledge becomes permanent.
 
 - [ ] **No drastic redesign without an ADR the owner has agreed to.**
 - [ ] Never hand-edit a file in `releases/` — add a patch entry.
-- [ ] Save the previous `.user.js` before shipping a new version.
+- [ ] Save the previous versioned `.js` script before shipping a new version.
 - [ ] Verify the running version via `@version` before diagnosing anything.
 - [ ] ADRs are append-only. Supersede, never edit.

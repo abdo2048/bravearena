@@ -47,8 +47,39 @@ PLANT = """
   const { convId, question, answerMd } = args;
   const host = document.createElement('div');
   host.id = 'abx-fixture';
-  host.innerHTML = '<div class="message user"><div class="user-bubble">' +
-                   '<div class="user-bubble-text">' + question + '</div></div></div>';
+  const round = document.createElement('div');
+  round.className = 'tap-round';
+  const user = document.createElement('div');
+  user.className = 'message user';
+  const bubble = document.createElement('div');
+  bubble.className = 'user-bubble';
+  const questionText = document.createElement('div');
+  questionText.className = 'user-bubble-text';
+  questionText.textContent = question;
+  bubble.appendChild(questionText);
+  user.appendChild(bubble);
+  const assistant = document.createElement('div');
+  assistant.className = 'message assistant';
+  const answer = document.createElement('div');
+  answer.className = 'answer-content';
+  answer.textContent = answerMd;
+  assistant.appendChild(answer);
+  const footer = document.createElement('div');
+  footer.className = 'tap-round-footer-actions';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'tap-round-footer-action';
+  copy.setAttribute('aria-label', 'Copy');
+  copy.textContent = 'Copy';
+  copy.addEventListener('click', () => {
+    const capture = window.__ABX_clipboardCapture;
+    if (capture) { capture.text = answerMd; capture.at = Date.now(); }
+  });
+  footer.appendChild(copy);
+  assistant.appendChild(footer);
+  round.appendChild(user);
+  round.appendChild(assistant);
+  host.appendChild(round);
   document.body.appendChild(host);
   const d = window.__braveExporterData;
   d.convs = {};

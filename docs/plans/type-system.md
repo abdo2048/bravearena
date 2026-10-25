@@ -1,212 +1,107 @@
-# Type system — screen scale, master slider, and a separate print scale
+# Type system — measured screen defaults, sliders, and print scale
 
-Status: **decisions taken, implementation not started.**
+Status (2026-10-22): **Type-size controls and the core print scale originated in the unpublished v1.5.7 build; the v1.5.8 draft refined semibold 600 questions, the selectable PDF workflow, and the owner-updated shared code default of `0.78rem`. Final local v1.5.9 carries these approved settings. The project owner reports the final script works and all tests passed; exact test matrix is not recorded (see `docs/TEST-STATUS.md`). v1.5.9 is prepared for manual review and is not yet public.**
 
-Owner decisions (2026-10-14):
-- **Option A** — adopt the new scale as the real defaults, not plumbing-only.
-- **Inline code = 0.8rem** (not 0.78rem).
-- **Remove `clamp()`** wherever it blocks the master slider.
-- **Add a Code slider.**
-- **Print gets its own type math** — reading from paper is not reading on screen.
-  Screen scale stays as designed; a print-only override is injected for
-  `@media print`.
+## What “don’t invent the default scale” means
 
-Evidence: `tools/measure_type.py` against a real v1.5.6 export at 1400px.
+Use Brave’s measured sizes for the roles that Brave actually has, instead of picking arbitrary starting values. That gives us a grounded default, and a simpler slider model: set the export’s body/master size to **16px**, express the other roles in `rem`, then let the master slider scale them all and the role sliders adjust their own groups. Save those settings for subsequent exports.
 
-## 1. Measured baseline (v1.5.6 defaults, 1400px)
+Brave’s answer content does not supply a complete document-heading ladder. **h1 and h4 are our document choices**, not measurements: the owner chose an even 2px ladder between h1–h4. Matching Brave therefore anchors the defaults; it does not mean every value is copied from a Brave element.
 
-| Element | Computed | vs body | Unit today | Font |
-|---|---|---|---|---|
-| body / paragraph | **18px** | 1.000 | `rem` + `clamp` | Inter |
-| h1 (doc title) | 43.2px | 2.400 | `rem` + `clamp` | Inter |
-| h2 | 22px | 1.222 | `rem` flat | Inter |
-| h3 | 18px | 1.000 | `rem` flat | Inter |
-| h4 | 18px | 1.000 | **no rule** | Inter |
-| question | 24.8px | 1.378 | `rem` + `clamp` | Inter |
-| inline code | 15.3px | 0.850 | **`em`** | JetBrains Mono |
-| code block | 14.4px | 0.800 | `rem` | JetBrains Mono |
-| table / TOC link / meta | 14.4px | 0.800 | `rem` | Inter |
+## Brave measurements and the correction from 2026-10-14
 
-## 2. Defects this fixes
+Measured live at a 1400px viewport (`tools/measure_brave_type.py`; `runtime.getPropertyValue`): Brave’s browser root is 20px, while answer paragraphs render at 16px. For our export, the meaningful parity target is the **16px answer body**, not Brave’s 20px app root.
 
-1. **No working master slider.** `buildFontOverridesCSS()` writes **px** for
-   answers and questions but **rem** for headings. Once the user touches the
-   Questions or Answers slider, those sizes are pinned in px and stop following
-   the Base slider. Everything must be `rem`.
-2. **Inline code vs code block is inverted and unrelated.** Inline is `em`
-   (parent-relative), code block is `rem` (root-relative). Result: inline code
-   is *larger* than the code block. And because JetBrains Mono has a much
-   bigger x-height than Inter, inline code at 15.3px reads *larger* than the
-   18px body beside it — which matches exactly what the owner reported.
-3. **h4 has no rule** — inherits body size, so h3 and h4 are the same size.
-4. **Not a scale.** h3 == body, h2 only 1.22× body.
-5. **`clamp()`** on base/h1/question means those values are partly viewport-
-   derived. The owner has approved removing it so the master slider is
-   authoritative.
+| Brave answer role | Measured size | Details |
+|---|---:|---|
+| body / paragraph | 16px | 24px line-height, weight 400 |
+| h2 | 22px | 28px line-height, weight 600 |
+| h3 | 20px | 26px line-height, weight 600 |
+| question bubble text | 16px | the bubble treatment distinguishes it |
+| inline code | 14px | DM Mono; visible code surface is `#f2f2f3` |
+| code block code | 14px | same computed size as inline code |
+| table header/cell | 14.4px | header weight 600 |
 
-## 3. Screen scale (approved)
+**Correction to the earlier measurement note:** the `pre` itself is transparent, but that did **not** mean the visible code block was transparent. The nested `.llm-output code` receives `--color-neutral-10` → `#f2f2f3`; the visible code block surface is therefore light grey, matching inline code. The uploaded `github`/`github-dark` Highlight.js stylesheets and the live page confirm the syntax palette separately. See `print-and-pdf.md` for the theme decision and contrast results.
 
-All values `rem` at root 16px. Body stays **18px** — the large-type character
-is deliberate and must be kept.
+The owner’s earlier JetBrains Mono comparison selected **12px**. The current v1.5.8 draft supersedes that earlier size: the user explicitly set a shared **`0.78rem`** default for inline and block code, which computes to **12.48px** at the 16px master size. Keep the practical, font-specific sizing approach rather than copying Brave’s 14px number while using a different mono font.
 
-| Category | Today | New | Rem |
-|---|---|---|---|
-| body | 18px | **18px** | 1.125rem |
-| h1 | 43.2px | **38.4px** | 2.4rem |
-| h2 | 22px | **24px** | 1.5rem |
-| h3 | 18px | **20px** | 1.25rem |
-| h4 | 18px | **17px** | 1.0625rem |
-| question | 24.8px | **22.4px** | 1.4rem |
-| code block | 14.4px | **13.6px** | 0.85rem |
-| inline code | 15.3px | **12.8px** | 0.8rem |
-| tables / TOC / meta | 14.4px | **14.4px** | 0.9rem |
+## Approved screen defaults
 
-Ratios to body: h1 2.13, h2 1.33, h3 1.11, h4 0.94, question 1.24, code block
-0.76, inline 0.71. Inline code now sits **below** body and **below** code block,
-which is the correct relationship.
+Root/master default is **16px**. Sizes below are the defaults at that master setting; all values are `rem` so they scale together.
 
-**This changes default output** (h1 43.2→38.4, h2 22→24, h3 18→20, question
-24.8→22.4). The owner chose this deliberately (Option A).
+| role | default | `rem` | decision / source |
+|---|---:|---:|---|
+| body / answer | **16px** | `1rem` | Brave parity |
+| h1 | **24px** | `1.5rem` | owner-approved document ladder |
+| h2 | **22px** | `1.375rem` | measured from Brave |
+| h3 | **20px** | `1.25rem` | measured from Brave |
+| h4 | **18px** | `1.125rem` | owner-approved document ladder |
+| question | **16px, semibold (600)** | `1rem` | Owner-approved size and weight; 700 made long questions harder to read |
+| inline code | **12.48px** | `0.78rem` | current owner-approved default; supersedes the earlier 12px trial |
+| code block | **12.48px** | `0.78rem` | same as inline code; one Code slider controls both |
+| table | **14.4px** | `0.9rem` | measured from Brave |
+| TOC link | **14px** | `0.875rem` | retained plan default |
 
-### 3.1 One correction I want to make to my own proposal
+The h1–h4 values form a consistent 24 / 22 / 20 / 18px ladder. The question is not enlarged: its existing shape, label, border/background, and semibold 600 weight are enough to make it identifiable without the heaviness of 700.
 
-§3 as written **shrink the two most prominent elements** — h1 43.2→38.4px and
-question 24.8→22.4px. That works against a standing constraint: *the owner
-likes large fonts and wants to keep that character.* The defects that actually
-needed fixing were h3 == body, missing h4, and the code sizes. Shrinking h1 and
-the question is not a fix, it is a change of character, and I should not have
-folded it into the same round.
+The **Code slider controls inline and block code together**. Brave uses the same code size for both; one control also fixes our current inline/block mismatch and does not leave inline code without a setting. The current shared default is `0.78rem` (12.48px at the 16px master size); both sizes follow the master and Code controls, and settings persist for future exports.
 
-There is also a knock-on: if h2 rises to 24px while the question falls to
-22.4px, **the question becomes smaller than h2** — but the question is the
-structural spine of the export (Q1, Q2, …) and is currently louder than h2. The
-scale in §3 would quietly invert that.
+## Slider model
 
-**Recommended scale instead** — fixes the defects, keeps the character:
+- **Master** sets the root size (default 16px). All content sizes use `rem`, never a mix of fixed `px`, `em`, and `rem` that can detach a role from the master.
+- Role controls are multipliers with 1.00× defaults: **Questions**, **Answers**, **Headings**, and **Code**. Code covers both inline and block code. The existing type dialog and role grouping stay otherwise unchanged.
+- Save master and role-slider choices for the user’s next export.
+- Remove the `clamp()`/pixel overrides that prevent the master from controlling all roles.
 
-| Category | v1.5.6 | §3 as drafted | **Recommended** | Rem |
-|---|---|---|---|---|
-| body | 18px | 18px | **18px** | 1.125rem |
-| h1 | 43.2px | ~~38.4px~~ | **43.2px** (unchanged) | 2.7rem |
-| question | 24.8px | ~~22.4px~~ | **25.6px** (slightly up) | 1.6rem |
-| h2 | 22px | 24px | **23.2px** | 1.45rem |
-| h3 | 18px | 20px | **20px** | 1.25rem |
-| h4 | (none) 18px | 17px | **17px** | 1.0625rem |
-| code block | 14.4px | 13.6px | **13.6px** | 0.85rem |
-| inline code | 15.3px | 12.8px | **12.8px** | 0.8rem |
+### Measured defects in v1.5.6 (historical baseline)
 
-Ratios to body: h1 2.40, question 1.42, h2 1.29, h3 1.11, h4 0.94, code block
-0.76, inline 0.71 — a clean ladder, question still clearly above h2, and
-nothing the owner cares about got smaller.
+| role | current computed size at 1400px | issue |
+|---|---:|---|
+| body | 18px | does not match the chosen 16px default |
+| h1 | 43.2px | no agreed document ladder |
+| h2 | 22px | already matches Brave |
+| h3 | 18px | too close to body; should be 20px |
+| h4 | 18px | no explicit rule |
+| question | 24.8px | owner chooses 16px semibold (600) with current visual treatment |
+| inline code | 15.3px | `em`-based and visually too large |
+| code block | 14.4px | differs from inline code; currently no shared control |
+| table / TOC | 14.4px | table matches Brave; TOC remains 14px |
 
-**This needs the owner's ruling** — it differs from the Option A scale he
-approved. If he prefers the drafted §3 numbers, they stand.
+In v1.5.6, `buildFontOverridesCSS()` emitted `px` for some answer/question sizes but `rem` for headings. v1.5.7 rebases the overrides on the root and multipliers; the obsolete `keep v1.2 spacing, do not shrink fonts` comment was removed. The actual `letter-spacing:-.33px` rule was retained.
 
-## 4. Slider model
+## Print scale
 
-```
-Master size      [========|=====]  18px     ← sets html font-size, absolute
-  Questions      [=====|========]  1.00×
-  Answers        [=====|========]  1.00×
-  Headings       [=====|========]  1.00×
-  Code           [=====|========]  1.00×    ← NEW
-  [Reset to defaults]
-```
+The owner approved a **12.5px (about 9.4pt) print body default**, adjustable through the master slider, and confirmed the Code slider must affect print. Keep the same hierarchy in print; the print version must not silently ignore the user’s saved sizes.
 
-- Master sets `html { font-size: Npx }` — because content is `rem`, everything
-  scales for free.
-- Every category multiplier emits **`rem`**, never `px`, so it composes with
-  master instead of fighting it.
-- Master never touches multipliers; multipliers never touch master.
-- Code slider moves **both** inline code and code block together (one category).
+Use **`PRINT_FACTOR = 0.78`** for body and ordinary text roles. At the default master size of 16px, body is `16 × .78 = 12.48px`, approximately 9.36pt.
 
-Implementation rule: `buildFontOverridesCSS()` must stop emitting `px`
-entirely, and `baseline = baseSet ? userFs.base : 16` disappears — it cannot
-work once sizes are `rem`.
+| role | screen default | print default | approximate print pt |
+|---|---:|---:|---:|
+| body | 16px | 12.48px | 9.36pt |
+| h1 | 24px | 18.72px | 14.04pt |
+| h2 | 22px | 17.16px | 12.87pt |
+| h3 | 20px | 15.60px | 11.70pt |
+| h4 | 18px | 14.04px | 10.53pt |
+| question | 16px semibold (600) | 12.48px semibold (600) | 9.36pt |
+| table | 14.4px | 11.23px | 8.42pt |
+| inline + block code | 12.48px | **11.48px** (0.92 screen coefficient) | **8.61pt** |
 
-## 5. Print scale (NEW — owner's suggestion, research-backed)
+**Print code decision (v1.5.7):** a two-page PDF produced from the real export pipeline was rendered and visually reviewed at 1.5×. With a 0.5in page margin, body text measured 12.48px and code 11.04px; code remained legible, headings and long code wrapped without clipping, and the light Nord5 surface was preserved. The **0.92 coefficient is selected** for v1.5.7. It remains tied to the shared Code slider and master size; it is not a frozen pixel value, and there is no separate print slider. This is a Chromium fixture-PDF review, not a guarantee across every printer or PDF viewer.
 
-The owner's instinct is correct and it is standard practice: **type is set
-smaller and tighter on paper than on screen.** Sources agree:
+**Current v1.5.8 draft default:** the user explicitly changed both inline and block code to `0.78rem` (12.48px at the 16px base). The selected 0.92 print coefficient is retained, so default print code is 12.48 × 0.92 = **11.4816px** (about 8.61pt), with both Code and Master sliders still applying. The updated theme and PDF regressions measure 12.48px on screen and 11.48px in the print-friendly profile.
 
-- Butterick, *Practical Typography*: "Smaller on paper; bigger on screen."
-  Print body **10–12pt**; web body **15–25px**. Also: "As you reduce point
-  size, also reduce line spacing and line length." [3]
-- Print body **9–11pt** (books), measure **45–75 characters** (~66 ideal),
-  leading **120–145%** [1]. Practical Typography's key rules: 10–12pt print,
-  leading 120–145%, 45–90 chars [2].
-- "Don't judge font size on a screen… review font size on a printed proof." [7]
+Print is CSS-driven (`@media print`); Chromium’s DevTools `page.pdf()` scale is not exposed to a userscript. The master slider remains the print-body adjuster; do not add another control now. The generated print stylesheet requests `@page { margin: 0.5in; }`; the broader two-PDF-mode workflow remains documented in `print-and-pdf.md` and is not part of v1.5.7.
 
-Our current print CSS has a comment: `/* Answer — keep v1.2 spacing, do not
-shrink fonts */`. That is the opposite of best practice and is now wrong.
+## Implementation / regression results — v1.5.7
 
-### 5.1 Why screen type fails on paper
+1. **Implemented:** body and role sizes use the root/rem token system; obsolete fixed-size overrides and the inline-code `em` mismatch are removed.
+2. **Implemented and measured:** 16 / 24 / 22 / 20 / 18 / bold 16 / 12 / 12px defaults; Code controls inline and block code together.
+3. **Verified:** each of the five settings is read on a subsequent export; `test_font_sliders.py` checks the dialog controls independently.
+4. **Verified:** `test_nord_theme.py` checks light and dark desktop output plus both themes at 375px; no horizontal overflow. The visual review screenshots also confirmed the existing page layout is retained.
+5. **Verified for the v1.5.7 print implementation:** Code slider and master affect print; body is 12.48px and code 11.04px at defaults. A real Chromium PDF was visually reviewed; the 0.92 coefficient was selected. See §5.
+6. **Regression checks:** `test_font_sliders.py` and `test_nord_theme.py` pass on v1.5.7. Broader browser/printer interoperability remains a manual release check.
 
-- Screen body 18px ≈ **13.5pt** — above the 10–12pt print range.
-- Screen leading is **1.7** (170%) — print wants **120–145%**. At 170% on paper
-  the text drifts apart and wastes pages.
-- Screen measure is controlled by a wide container; print measure is set by the
-  paper, and A4 with default margins gives roughly 90+ characters at our size —
-  longer than the 45–75 ideal.
+## Current v1.5.8 draft update — 2026-10-15
 
-So printing the screen scale wastes paper *and* reads worse. The owner's
-"inject an override for printing only" is exactly right.
-
-### 5.2 Proposed print scale (`@media print` only)
-
-| Category | Screen | Print | Print pt |
-|---|---|---|---|
-| body | 18px | **12.5px** | ≈9.4pt |
-| h1 | 38.4px | **28px** | ≈21pt |
-| h2 | 24px | **19px** | ≈14.3pt |
-| h3 | 20px | **15.5px** | ≈11.6pt |
-| h4 | 17px | **13px** | ≈9.8pt |
-| question | 22.4px | **15px** | ≈11.3pt |
-| code block | 13.6px | **10.5px** | ≈7.9pt |
-| inline code | 12.8px | **10px** | ≈7.5pt |
-| leading (body) | 1.7 | **1.38** | 138% |
-| measure | container | **`max-width: 68ch`** | ≈66 char ideal |
-
-Notes:
-- Body at ~9.4pt is at the low end of the book range but this is a *technical
-  document with headings and code*, not a novel — and the owner likes large
-  type, so I have biased upward within the print range rather than going to
-  10pt. If a proof looks too small, raise body to 13.5px (≈10.1pt).
-- Leading 1.38 sits mid-range of 120–145%. Wider measure would want more.
-- `max-width: 68ch` on `.answer` in print keeps measure near the 66-char ideal
-  regardless of paper size — this is the single biggest readability win on paper.
-- Code goes smaller than body in print because mono runs wide and paper is
-  narrow. `white-space: pre-wrap` already wraps, so nothing overflows.
-- **Indent or space, not both** [1] — our paragraphs use space only. Keep it.
-
-### 5.3 What the sliders do in print
-
-The master slider should still work, proportionally. Simplest consistent rule:
-**print values derive from screen values by one print factor**, so whatever the
-user sets on screen, print stays in sync but tighter.
-
-```js
-const PRINT_FACTOR = 0.694;   // 12.5 / 18
-// print size = screen size (in rem) * PRINT_FACTOR, emitted inside @media print
-```
-
-Then a user who drags Master to 22px gets print body ≈ 15.3px (≈11.5pt) — still
-inside the print range. That keeps one mental model instead of two independent
-scales that can drift.
-
-## 6. Decisions still needed
-
-1. **Print body target**: 12.5px (≈9.4pt, my default) or 13.5px (≈10.1pt, more
-   conservative)? I can render both to a PDF and compare.
-2. Should the **Code slider** affect print too (via the same factor)? I assume
-   yes for consistency.
-
-## 7. Implementation notes
-
-- Delete every `em` and `px` content size. `rem` only.
-- `--text-scale-*` tokens carry the screen values; `@media print` re-declares
-  the same tokens at print values. No second naming scheme.
-- `clamp()` goes away per the owner's decision. If mobile needs a size
-  adjustment later, it must come from the same tokens (e.g. a `@media
-  (max-width: 640px)` token block), not from a third unit system.
-- Any change here is checked in **light and dark** export, and the tests re-run.
+The user superseded the earlier 12px code trial with a shared `0.78rem` default. Current computed values are 12.48px inline and block code at a 16px Master setting; the Reading profile retains 12.48px and Print-friendly applies the selected 0.92 coefficient for 11.4816px (reported as 11.48px by browser CSS). The Code slider still scales both code forms together and affects print. `test_font_sliders.py`, `test_nord_theme.py`, and `test_pdf_workflow.py` all pass against the current draft.

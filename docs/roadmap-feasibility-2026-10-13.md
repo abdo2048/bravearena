@@ -26,10 +26,11 @@ carry a per-conversation `symmetric_key` and per-request `nonce` + `sig` (HMAC)"
 `evidence/divider-analysis/brave-divider-logic.md` has no `sig`/`nonce` either,
 which corroborates this.
 
-Consequence: the public README's deferral of **Standalone Converter** rests on
-"A standalone tool cannot mint those signatures". For *shared* conversations
-that is wrong — a standalone tool only needs the share URL, because the key is
-in it. The deferral conclusion may still hold for *unshared* conversations.
+At the time of this 2026-10-13 note, the README deferred **Standalone Converter** based on research into retrieving shared conversations. The current converter scope is recorded below.
+
+## Current converter scope — 2026-10-22
+
+The standalone converter accepts any supplied Markdown file, whether produced by this exporter or another source, and renders it as standalone HTML using the Ask Brave Chat Exporter theme. It can include only information present in the Markdown input. Whether it is a separate program or an import feature remains a product and packaging decision.
 
 ## 2. The `symmetric_key` is the `#` fragment of the share URL
 

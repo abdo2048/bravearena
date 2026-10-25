@@ -24,8 +24,7 @@ body:
       options:
         - Tampermonkey
         - Violentmonkey
-        - Greasemonkey
-        - Other
+        - Other / unsupported
     validations:
       required: true
 
@@ -33,7 +32,7 @@ body:
     id: manager-version
     attributes:
       label: Manager version
-      description: Found on the manager's settings page, e.g. "5.3.3".
+      description: Include the exact manager and browser versions.
     validations:
       required: true
 

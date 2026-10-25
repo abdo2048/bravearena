@@ -1,126 +1,52 @@
-# Playbook: the public repo (`abdo2048/Ask-Brave-Chat-Exporter`)
+# Public product repository hand-off — `abdo2048/Ask-Brave-Chat-Exporter`
 
-The development repo (`bravearena`) and the public repo serve different audiences and
-should hold different things.
+This playbook covers the **public product repository only**. It is not the private development repo `abdo2048/bravearena`. Future AI-assisted development belongs in private `bravearena`; see `docs/playbooks/private-development-repo.md` for the private upload map.
 
-**Rule:** the public repo contains what a *user* needs to install the script and report a
-problem, plus what a *contributor* needs to make a small change. Everything else — the
-patcher, the evidence, the diagnostic logs, the ADR trail — stays private.
+## The two local/workspace layers
 
----
+In the Arena workspace, `private_development/` contains the development-tree payload and `public_repo/` is its sibling release-staging package. After syncing, the private repo should contain the project tree at its root and the complete staging package in its root-level `public_repo/` directory.
 
-## Include
+The private repo's root-level `public_repo/` is not a clone of the public repository. Its two folders have different purposes:
 
-| Path | Why |
-|---|---|
-| `Ask Brave Chat Exporter.user.js` | The script. **No version in the filename** — update-in-place is what makes Tampermonkey/Violentmonkey auto-update work. This is ADR 0008. |
-| `README.md` | Install steps, what it does, the three managers' support status, how to report an issue. |
-| `INSTALL.md` | Only if the README's install section grows past ~20 lines. |
-| `CHANGELOG.md` | User-facing only: what changed and what to expect. No patch-entry names, no ADR numbers. |
-| `LICENSE` | Pick one. Right now there is none, which legally means "all rights reserved" — contributors cannot submit anything. |
-| `SECURITY.md` | Only if the script ever handles credentials. It does not today; skip it and say why if asked. |
-| `.github/ISSUE_TEMPLATE/bug_report.yml` | **High value.** Issue #10 took several rounds because the report lacked the manager, version, and console output. A structured form collects those up front. |
-| `screenshots/` | 2–4 images for the README: the button, the export dialog, a light-mode export, a dark-mode export. |
+- `public_repo/Ask-Brave-Chat-Exporter/` — five reviewed files for the **public repository root**.
+- `public_repo/For User Only/` — personal instructions, checksums, the Greasy Fork description draft, and versioned release attachments. This may be stored in private `bravearena`; it must never be copied to or committed in the public repo.
 
-## Exclude
+## Files to copy to the public repository root
 
-| Item | Why |
-|---|---|
-| `patcher/`, `build/`, `releases/` | Internal build tooling. Nobody installing the script needs it, and it advertises that releases are produced by regex surgery on the previous version. |
-| `evidence/`, chat logs, NDJSON captures | Contain **real conversation content** from live sessions. Not the owner's data alone — it includes the AI answers and, in some captures, other users' URLs. |
-| `docs/decisions/`, `docs/handoff/`, `AGENTS.md` | Written for an AI taking over the private repo. They read as internal process notes and will confuse contributors. |
-| `tests/` | Playwright, a Chromium download, `LD_LIBRARY_PATH` hacks and a hand-built userscript host. Too much setup for a public contributor to run, and a failing-looking test suite is worse than none. **Revisit if a real contributor appears.** |
-| `docs/TECHNICAL.md` | Borderline. It is genuinely useful and already written. **Recommend including it**, trimmed of anything that references private paths — it answers "how does this actually work" for anyone curious, and that is a reasonable public question. |
+Open the downloaded public repository `abdo2048/Ask-Brave-Chat-Exporter` in GitHub Desktop. The owner-published README is already current and matches the local copy; do not restore an older README. Sync only public-root files that are not already current, and do not copy the enclosing folder.
 
-## Decisions taken (2026-10-13)
+| Source file | Destination | Handling |
+|---|---|---|
+| `public_repo/Ask-Brave-Chat-Exporter/README.md` | Public root `README.md` | User-facing install, feature, compatibility, safety, and testing information; structured to align with the supplied Greasy Fork description. |
+| `public_repo/Ask-Brave-Chat-Exporter/CHANGELOG.md` | Public root `CHANGELOG.md` | Public release history and v1.5.11 notes. |
+| `public_repo/Ask-Brave-Chat-Exporter/TECHNICAL.md` | Public root `TECHNICAL.md` | Public technical overview; no internal paths or private handoff notes. |
+| `public_repo/Ask-Brave-Chat-Exporter/LICENSE` | Existing public root `LICENSE` | CC0 1.0 copy, byte-identical to the existing public license. |
+| `public_repo/Ask-Brave-Chat-Exporter/Ask-Brave-Chat-Exporter.js` | Public root stable script | Stable raw install/update alias; metadata version 1.5.11. |
 
-- **License: CC0-1.0, already set in the GitHub repo settings.** Do not add a `LICENSE` file
-  — a file and a settings declaration that disagree is worse than either alone.
-- **`TECHNICAL.md` goes public**, trimmed of private paths (`evidence/…`, `patcher/…`,
-  `docs/decisions/…`). It answers "how does this actually work", which is a fair public
-  question.
-- **`tests/` stays private.**
-- **Typography redesign: deferred.** The owner declined both the line-length fix and the full
-  round. v1.5.6 is a zero-visual-change release and stays that way. Re-propose only with a
-  plan. The draft remains in `docs/NOTES.md`.
+The `LICENSE` is unchanged; the other four files update their public-root counterparts.
 
-## Open questions for the owner
+## Keep separate; attach one file to the public release
 
-1. **Versioned filenames on the public repo** would break auto-update for every existing
-   user. If a versioned copy is wanted for reference, put it in GitHub Releases as an
-   attachment, not as a tracked file.
+Do not copy `public_repo/For User Only/` into the public product repository or commit it there. Attach only `Release Assets/Ask Brave Chat Exporter-1.5.11.js` to the new GitHub Release `v1.5.11`, not to the repository tree. Release form values/body and the owner-reported native-verification result are in `public_repo/For User Only/GITHUB-RELEASE-v1.5.11.md`.
 
----
+The Markdown file `public_repo/For User Only/GREASYFORK-DESCRIPTION-v1.5.11.md` is a separate description draft for Greasy Fork. Use it only on the Greasy Fork page; it is not one of the five public GitHub root files. Keep GitHub and Greasy Fork on the same v1.5.11 source/version.
 
-## Bug report template
+The existing v1.2, v1.5.2, v1.5.9, and v1.5.10 releases/assets stay attached to their original GitHub Releases. Do not copy or re-attach them to v1.5.11. The stable alias belongs in the public repository root, not as a separate release attachment.
 
-Save as `.github/ISSUE_TEMPLATE/bug_report.yml`. Fields chosen because these are exactly the
-things that were missing from issue #10 and cost several rounds to establish.
+## Keep out of the public repository
 
-```yaml
-name: Bug report
-description: Something isn't working
-labels: [bug]
-body:
-  - type: input
-    id: version
-    attributes:
-      label: Script version
-      description: Shown in the Export dialog's title bar, e.g. "1.5.6"
-    validations: { required: true }
-  - type: dropdown
-    id: manager
-    attributes:
-      label: Userscript manager
-      options: [Tampermonkey, Violentmonkey, Greasemonkey, Other]
-    validations: { required: true }
-  - type: input
-    id: manager-version
-    attributes:
-      label: Manager version
-      description: Tampermonkey/Violentmonkey settings page
-    validations: { required: true }
-  - type: dropdown
-    id: browser
-    attributes:
-      label: Browser
-      options: [Brave, Chrome, Edge, Firefox, Other]
-    validations: { required: true }
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating system
-      options: [Windows, macOS, Linux, Android, iOS, Other]
-    validations: { required: true }
-  - type: textarea
-    id: expected
-    attributes:
-      label: What did you expect to happen?
-    validations: { required: true }
-  - type: textarea
-    id: actual
-    attributes:
-      label: What happened instead?
-    validations: { required: true }
-  - type: textarea
-    id: steps
-    attributes:
-      label: Steps to reproduce
-      description: Include the Ask Brave URL if it is a specific conversation
-    validations: { required: true }
-  - type: textarea
-    id: console
-    attributes:
-      label: Console output
-      description: F12 -> Console. Paste everything, including anything in red.
-      render: text
-    validations: { required: true }
-  - type: textarea
-    id: extra
-    attributes:
-      label: Anything else
-      description: Other extensions installed, ad blockers, VPN, Brave Shields settings
-```
+Never transfer private `bravearena` development materials: `AGENTS.md`, private docs, candidates, `releases/`, `review/`, `patcher/`, `release-staging/`, tests, tools, evidence, archives, handoffs, issue-reply drafts, or the private `public_repo/For User Only/` folder. Do not transfer user uploads, HAR data, conversation captures, or generated evidence. Do not copy a `.git` directory from the Arena workspace.
 
-That last field matters: Brave Shields and other extensions change CSP behaviour, which is
-directly relevant to how the userscript can run.
+The old `.user.js` stable alias was removed by choice. The public root file and install/update URLs use `.js`.
+
+## Owner-managed public release checklist
+
+1. The owner reports the requested native Firefox 150.0.3 / Tampermonkey 5.5.0 Reading-PDF verification passed on 2026-10-25 and supplied an exported PDF. The exact sub-checks/settings were not itemized. Repeat the checks if the source artifact changes after that report.
+2. The owner has already published the edited README to public `main`; verify that local `public_repo/Ask-Brave-Chat-Exporter/README.md` matches it and do not overwrite it with an older copy. Sync only other public-root files that are not already current.
+3. Review the public files, commit, and push to `main` when ready. Leave the existing `LICENSE` unchanged; the local copy is byte-identical.
+4. Confirm the README's stable raw URL and the script's `@updateURL` / `@downloadURL` use the public stable root alias and the root script reports `@version 1.5.11`.
+5. Create new GitHub Release `v1.5.11` from `main`, with previous tag `v1.5.10`, and attach only `public_repo/For User Only/Release Assets/Ask Brave Chat Exporter-1.5.11.js`. Leave pre-release unchecked and mark it latest after verification.
+6. Update Greasy Fork with the same v1.5.11 source/version, using the prepared description draft. Verify the current GitHub script, release asset, and Greasy Fork source are the intended matching version.
+7. Leave the v1.5.10 tag/release/asset unchanged. Confirm the public history contains no unpublished intermediate versions or private testing notes.
+
+The owner has published the README edit to GitHub `main`. The assistant made no remote write. Versioned v1.5.11 GitHub-release and Greasy Fork updates remain owner-managed.

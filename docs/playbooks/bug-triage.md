@@ -5,10 +5,10 @@ How to respond to a bug report. The project rule is **diagnostic-first**.
 ## Reading order
 
 1. Identify the affected subsystem (capture / export / UI / manager).
-2. Check `docs/STATE.md` — is the bug in a known-constraint area (e.g.
-   Greasemonkey) that's already documented?
+2. Check `docs/STATE.md` — is the report about a known constraint or an unsupported
+   userscript manager? Greasemonkey is outside the supported scope (ADR 0022).
 3. Check `docs/decisions/` — was a related decision already made?
-4. Read the current code path in `Ask Brave Chat Exporter-<version>.user.js`.
+4. Read the current code path in `Ask Brave Chat Exporter-<version>.js`.
 
 ## Response template
 
@@ -48,8 +48,8 @@ When the fix ships, close with a comment that:
 
 ## When the bug is a known constraint
 
-Some reports are about things that can't be fixed — Greasemonkey's sandbox,
-Brave's CSP, an upstream browser quirk. Close with:
+Some reports may concern unsupported environments or upstream constraints. Do not imply that
+an unsupported manager is a defect the project promises to fix. Close with:
 
 1. A one-paragraph explanation of the constraint.
 2. A pointer to the ADR or the diagnostics file that documents it.

@@ -1,0 +1,87 @@
+{
+  "source_sha256": "8bbe5c13f344a3f35cca9a66300e7f225478c5b427250cf5ce58e42df33d17cd",
+  "source_version": "1.5.10",
+  "version_policy": "new public release v1.5.10; stage versioned script and stable alias",
+  "raw_install_alias": "https://raw.githubusercontent.com/abdo2048/Ask-Brave-Chat-Exporter/main/Ask-Brave-Chat-Exporter.js",
+  "outputs": [
+    "release-staging/Ask Brave Chat Exporter-1.5.10.js",
+    "release-staging/Ask-Brave-Chat-Exporter.js"
+  ],
+  "patches": [
+    {
+      "label": "restore-public-userscript-name",
+      "find": "// @name         Ask Brave Chat Exporter (local shopping and diagnostics test)",
+      "replace": "// @name         Ask Brave Chat Exporter"
+    },
+    {
+      "label": "remove-local-only-warning",
+      "find": "// ==/UserScript==\n\n// LOCAL DEVELOPMENT BUILD ONLY — not a release artifact.\n",
+      "replace": "// ==/UserScript==\n\n"
+    },
+    {
+      "label": "add-stable-raw-update-and-download-urls",
+      "find": "// @namespace    http://tampermonkey.net/\n",
+      "replace": "// @namespace    http://tampermonkey.net/\n// @updateURL    https://raw.githubusercontent.com/abdo2048/Ask-Brave-Chat-Exporter/main/Ask-Brave-Chat-Exporter.js\n// @downloadURL  https://raw.githubusercontent.com/abdo2048/Ask-Brave-Chat-Exporter/main/Ask-Brave-Chat-Exporter.js\n"
+    },
+    {
+      "label": "refresh-public-userscript-description",
+      "find": "// @description  Export Ask Brave conversations to Markdown, HTML, and selectable reading/printing PDFs with saved themes, formats, and type controls",
+      "replace": "// @description  Export Ask Brave conversations to Markdown, HTML, and PDF with Sources, captured shopping results, and saved settings"
+    },
+    {
+      "label": "remove-private-issue-reference-from-conversation-comment",
+      "find": "/* --- Conversation selection (issue #9) --- */",
+      "replace": "/* --- Conversation selection --- */"
+    },
+    {
+      "label": "remove-unpublished-version-from-shared-helper-comment",
+      "find": " * SHARED HELPERS (v1.5.6)\n",
+      "replace": " * SHARED HELPERS\n"
+    },
+    {
+      "label": "remove-private-issue-and-adr-references-from-helper-comment",
+      "find": "   init() — which is why the Export button sometimes never appeared (issue\n   #10; see ADR 0014). appendChild",
+      "replace": "   init() — which could prevent the Export button from appearing. appendChild"
+    },
+    {
+      "label": "simplify-public-toc-comment",
+      "find": "/* extractH2Headers() removed in v1.5.6 — the TOC now reuses the ids the\n   heading renderer recorded, so nothing re-parses the markdown for headings.\n   That second parse was the other half of the drift: see ADR 0016. */",
+      "replace": "/* The TOC reuses heading IDs recorded by the renderer; it does not re-parse\n   the Markdown to generate them. */"
+    },
+    {
+      "label": "simplify-public-slug-comment",
+      "find": "/* slugify() removed in v1.5.6 — abxSlug() is the single slug function.\n   Keeping two was the bug: see ADR 0016. */",
+      "replace": "/* abxSlug() is the single slug function used throughout the export. */"
+    },
+    {
+      "label": "remove-private-adr-reference-from-question-comment",
+      "find": "silently discarding every captured answer. See ADR 0015.",
+      "replace": "silently discarding captured answers."
+    },
+    {
+      "label": "remove-private-adr-reference-from-toc-comment",
+      "find": "silently dropped it. See ADR 0016.",
+      "replace": "silently dropping it."
+    },
+    {
+      "label": "remove-private-adr-reference-from-divider-comment",
+      "find": "/* Divider model mirrors Brave's own (ADR 0013). A dedicated table wrapper lets",
+      "replace": "/* Divider model mirrors Brave's own. A dedicated table wrapper lets"
+    },
+    {
+      "label": "remove-private-adr-reference-from-init-comment",
+      "find": "       re-render, is what made the button vanish (ADR 0014). */",
+      "replace": "       re-render, is what made the button vanish. */"
+    },
+    {
+      "label": "remove-unpublished-version-from-guard-comment",
+      "find": "/* --- ABX guards (added in 1.5.3) --- */",
+      "replace": "/* --- ABX guards --- */"
+    },
+    {
+      "label": "remove-unpublished-version-from-sidebar-comment",
+      "find": "/* Sidebar collapse toggle (added in 1.5.4) */",
+      "replace": "/* Sidebar collapse toggle */"
+    }
+  ]
+}

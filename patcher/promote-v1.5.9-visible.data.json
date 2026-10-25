@@ -1,0 +1,81 @@
+{
+  "source_sha256": "fcb611587d119707fccb3b71e030758a055128a94dd409a180a9fe44b68a9c38",
+  "source_version": "1.5.9",
+  "patches": [
+    {
+      "label": "remove-abx-debug-panel-and-report",
+      "find": "/* ABX-PATCH:debug-tools */\n/* --- Debug report (enable with: localStorage.abxDebug = '1', then reload) --- */\nfunction abxDebugReport() {\n    var A = window.__ABX || { convs: {} };\n    var norm = function (v) { return abxNormQuestion(v).slice(0, 60); };\n    return {\n        at: new Date().toISOString(),\n        ua: navigator.userAgent,\n        url_conv: new URLSearchParams(location.search).get('conversation'),\n        dom_questions: Array.from(document.querySelectorAll('.message.user .user-bubble'))\n            .map(function (e) { return norm(e.textContent); }),\n        buckets: Object.keys(A.convs).map(function (id) {\n            return {\n                id: id.slice(0, 40),\n                turns: A.convs[id].turns.map(function (t) {\n                    return {\n                        i: t.index,\n                        q: String(t.question || '').slice(0, 40),\n                        a: String(t.answerMd || '').slice(0, 50),\n                        len: (t.answerMd || '').length,\n                        cites: Object.keys(t.citationsById || {}).length\n                    };\n                })\n            };\n        }),\n        visible_decisions: window.__ABX_visibleDecisions || null,\n        last_export: window.__ABX_lastExport || null\n    };\n}\n(function abxInstallDebugPanel() {\n    try {\n        if (localStorage.getItem('abxDebug') !== '1') return;\n        var mount = function () {\n            if (document.getElementById('abx-debug-btn')) return;\n            var b = document.createElement('button');\n            b.id = 'abx-debug-btn';\n            b.textContent = 'ABX debug';\n            b.style.cssText = 'position:fixed;bottom:20px;left:20px;z-index:2147483647;padding:8px 12px';\n            var pre = document.createElement('pre');\n            pre.id = 'abx-debug-pre';\n            pre.hidden = true;\n            pre.style.cssText = 'position:fixed;left:20px;bottom:60px;max-width:60vw;max-height:60vh;overflow:auto;background:#fff;color:#000;padding:8px;z-index:2147483647;font:11px/1.3 monospace;white-space:pre-wrap';\n            b.onclick = function () {\n                pre.textContent = JSON.stringify(abxDebugReport(), null, 1);\n                pre.hidden = !pre.hidden;\n            };\n            (document.body || document.documentElement).append(b, pre);\n        };\n        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });\n        else mount();\n    } catch (e) {}\n})();\n\n\n",
+      "replace": ""
+    },
+    {
+      "label": "remove-visible-decision-global",
+      "find": "    window.__ABX_visibleDecisions = decisions;\n",
+      "replace": ""
+    },
+    {
+      "label": "remove-visible-decision-list",
+      "find": "    const decisions = [];\n",
+      "replace": ""
+    },
+    {
+      "label": "remove-visible-decision-recording",
+      "find": "        decisions.push({ index: i + 1, matched: !!match,\n            reason: match ? 'visible-copy matches API text' : 'unverified visible text; no API sources' });\n",
+      "replace": ""
+    },
+    {
+      "label": "remove-last-export-debug-snapshot",
+      "find": "        /* ABX-PATCH:debug-tools:last-export */\n        window.__ABX_lastExport = {\n            mode: usedMode,\n            messages: conversation.length,\n            answers: conversation.filter(function (m) { return m.type === 'assistant'; })\n                .map(function (m) { return m.content.slice(0, 50); }),\n            sources: (conversation.sourcesByTurn || [])\n                .map(function (s) { return s.index + ':' + s.citations.length; })\n        };\n",
+      "replace": ""
+    },
+    {
+      "label": "remove-debug-only-export-console-log",
+      "find": "        console.log('[ABX] Export mode:', usedMode, '| messages:', conversation.length);\n",
+      "replace": ""
+    },
+    {
+      "label": "tooltip-auto-mode",
+      "find": "title=\"Try API first; fall back to clipboard if API data is missing.\"",
+      "replace": "title=\"Keeps the answer shown on screen. Uses captured Brave answer data and cited Sources only when the visible version matches.\""
+    },
+    {
+      "label": "tooltip-api-only-mode",
+      "find": "title=\"Use only API-captured answers. Fails cleanly if nothing was captured.\"",
+      "replace": "title=\"Requires every visible answer to match captured Brave data. If one cannot be verified, export stops.\""
+    },
+    {
+      "label": "tooltip-clipboard-mode",
+      "find": "title=\"Use clipboard-write capture (clicks each Copy button). Slower but works as a fallback.\"",
+      "replace": "title=\"Uses Brave’s Copy buttons for the answers shown. Cited Sources are included only for verified matches.\""
+    },
+    {
+      "label": "capture-method-fieldset-accessible-help",
+      "find": "<fieldset class=\"export-dialog-group\" aria-labelledby=\"capture-method-label\">",
+      "replace": "<fieldset class=\"export-dialog-group\" aria-labelledby=\"capture-method-label\" aria-describedby=\"capture-method-help capture-method-note\">"
+    },
+    {
+      "label": "capture-method-visible-help",
+      "find": "            </div>\n        </fieldset>\n\n        <details id=\"font-settings-block\" class=\"export-dialog-field\">",
+      "replace": "            </div>\n            <p id=\"capture-method-help\" class=\"export-dialog-hint\" aria-live=\"polite\">Auto keeps the answer version shown on screen. Matching captured Brave data can supply the answer text and cited Sources; unmatched answers stay visible without unverified Sources.</p>\n            <p id=\"capture-method-note\" class=\"export-dialog-hint\">Answer capture uses Brave’s Copy buttons. Your clipboard may change, and longer conversations can take longer to check.</p>\n        </fieldset>\n\n        <details id=\"font-settings-block\" class=\"export-dialog-field\">"
+    },
+    {
+      "label": "capture-method-dynamic-help",
+      "find": "    document.body.appendChild(dialog);\n\n    const persistFormatPreferences = () => saveExportFormats({",
+      "replace": "    document.body.appendChild(dialog);\n\n    const captureMethodHelp = dialog.querySelector('#capture-method-help');\n    const captureMethodHelpText = {\n        auto: 'Keeps the answer versions currently shown. Matching captured Brave data supplies the answer text and cited Sources; unmatched answers stay visible without unverified Sources.',\n        api: 'Every visible answer must match captured Brave data. If any answer cannot be verified, nothing is exported.',\n        clipboard: 'Uses the visible answer text from Brave’s Copy buttons. Cited Sources are included only when the copied answer matches captured data.'\n    };\n    const updateCaptureMethodHelp = () => {\n        const selected = dialog.querySelector('input[name=\"export-mode\"]:checked');\n        if (captureMethodHelp) captureMethodHelp.textContent = captureMethodHelpText[selected ? selected.value : 'auto'];\n    };\n    dialog.querySelectorAll('input[name=\"export-mode\"]').forEach(input => {\n        input.addEventListener('change', updateCaptureMethodHelp);\n    });\n    updateCaptureMethodHelp();\n\n    const persistFormatPreferences = () => saveExportFormats({"
+    },
+    {
+      "label": "capture-status-language",
+      "find": "    let sourceStatus;\n    if (CONFIG.EXPORT_MODE === 'clipboard') {\n        sourceStatus = '📋 Mode: clipboard only';\n    } else if (coveredTurns > 0) {\n        sourceStatus = 'API candidates available (' + coveredTurns + ' answer records). Auto checks the visible selected answers before attaching sources.';\n    } else {\n        sourceStatus = 'No API candidates available. Auto exports visible text without unverified source lists.';\n    }",
+      "replace": "    let sourceStatus;\n    if (CONFIG.EXPORT_MODE === 'clipboard') {\n        sourceStatus = 'Clipboard only: exports the answers shown. Cited Sources are included only when captured data verifies a match.';\n    } else if (coveredTurns > 0) {\n        sourceStatus = 'Captured Brave answer data found (' + coveredTurns + ' records). Auto matches it to the answers shown before using it or adding cited Sources.';\n    } else {\n        sourceStatus = 'No captured Brave answer data yet. Auto can still export the answers shown; unverified Sources are left out.';\n    }"
+    },
+    {
+      "label": "api-only-error-language",
+      "find": "throw new Error('API only: not every visible answer could be verified. Use Auto to export visible text without unverified sources.');",
+      "replace": "throw new Error('API only: not every visible answer could be verified against captured Brave data. Switch to Auto to keep the answers shown and include cited Sources only for verified matches.');"
+    },
+    {
+      "label": "export-method-metadata-language",
+      "find": "md += '**Method:** ' + (usedMode === 'api' ? 'API text verified against visible answers' : 'Visible-answer capture (only verified API sources included)') + '\\n';",
+      "replace": "md += '**Method:** ' + (usedMode === 'api' ? 'Captured answers verified against what is shown' : 'Answers shown on screen (only verified Sources included)') + '\\n';"
+    }
+  ]
+}

@@ -1,69 +1,36 @@
 # Changelog
 
-User-facing changes only. Internal build details live in the development repository.
+Public release history.
 
-## 1.5.6 — not yet released
+## v1.5.11
 
-**Fixed**
+- **Preserve raw question text.** Keep meaningful newlines, tabs, and indentation in exported questions. Remove Brave's expand/collapse controls structurally from a clone so user-written phrases such as “Show more” are retained.
+- **PDF preview reliability.** Clear the preview load timer after the preview document is validated and before font readiness / browser printing, avoiding a stale load-timeout warning during a long print-dialog wait.
+- **Reading PDF table pagination.** Keep compact heading/table groups with 1–8 body rows together when they fit; larger and oversized tables remain fragmentable with repeated headers.
+- **Reading Contents inset.** Add a restrained top/side gutter to the printed Contents title and question rows. Print-friendly and downloaded-HTML print styles remain unchanged.
+- **Update delivery.** Bump the script version so userscript managers can offer v1.5.11 to existing installs.
 
-- **The Export button never appeared for some users.** The script attached its dialog
-  stylesheet to `document.head` during startup, but at that moment the document head does not
-  exist yet. The resulting error stopped setup before the button was created, so the button
-  simply never existed — a page refresh would appear to fix it, and then it would vanish
-  again. Startup no longer depends on any element existing, and the stylesheet is attached
-  idempotently. (Issue #10)
-- **Long questions no longer corrupt an export.** Question text is now taken from the API
-  response rather than scraped from the page. Previously, when a question was long enough to
-  get a "Show more" toggle, an internal comparison would fail and the export would silently
-  fall back to clipboard data only — losing the streamed answer, citations and sources with no
-  warning. (Issues #9, #11)
-- **"Show more" is expanded correctly** when the page layout is used as a fallback.
-- **Table-of-contents links now work.** The export generated heading anchors with one set of
-  rules and the table of contents with another, so links containing punctuation, numbers or
-  repeated headings pointed nowhere. Anchors are now generated once and reused, and duplicates
-  are numbered. This also fixes the reading-progress highlight skipping headings.
-- **The "Heading size" and "Question size" sliders now work.** Heading size affected the
-  hero title but not `##` or `###` headings, and Question size resized the `###` subheadings
-  instead of the question. Both now control what their labels say.
-- **Conversations that fail to identify themselves are reported** in the browser console
-  instead of being exported as `__unknown__` with no explanation.
+## v1.5.10
 
-**Unchanged:** default font sizes, colours, layout and spacing are identical to 1.5.5.
+- **Search-to-Ask continuity.** Matches all paths on standard Brave Search and Safe Search so the userscript starts before in-page navigation from results into Ask. The Export button may appear on search-result pages before Ask opens; this is intentional.
+- **Update delivery.** Bumps the script version so userscript managers can offer this fix to existing installs.
 
-## 1.5.5
+## v1.5.9
 
-**Fixed**
+- **More reliable answer and source matching.** Exports the answer currently shown, including after regeneration; cited Sources are included only when the match is clear.
+- **Flexible exports and PDF profiles.** Select Markdown, HTML, and/or PDF together. Reading and Print-friendly profiles have distinct print layouts, and PDF output includes a clickable Contents page.
+- **Brave shopping results.** Eligible results are placed with their associated answers in Markdown, HTML, and Reading PDF. The three-column layout is not a product-count limit. Results remain separate from formal Sources; retailer pages are not scraped, and prices may be cached.
+- **Cleaner Markdown.** Shopping tables are followed by one blank line before the next heading or sentence.
+- **Safer, broader compatibility.** Adds Safe Search, recognizes the supplied Copy-button labels across 49 display-language entries, and pins Marked to 15.0.12.
+- **Interface and print refinements.** Includes saved theme and type controls, improved table and Contents handling, and clearer export-method guidance.
 
-- Tables now export with the fidelity of the rendered page instead of being flattened.
-- Code blocks wrap instead of overflowing the page.
-- The reading-progress highlight in the exported HTML follows scroll position.
-- The export dialog's status line stays in sync with the actual export state.
-- Auto mode falls back to captured clipboard data when the API capture is empty.
+## v1.5.2
 
-**Changed**
+- Added per-answer Sources to Markdown and HTML exports.
+- Added Auto / API / Clipboard capture choices, persistent font-size controls, and a Sources-in-print setting.
+- Added table copy actions and improved print pagination, table layout, and Firefox clipboard capture.
+- Improved Brave stream parsing and rendering of entity text and callout questions.
 
-- A previous attempt to strip stray formatting markers was reverted; it removed more than it
-  fixed.
+## v1.2 (2025-12)
 
-## 1.5.3
-
-**Fixed**
-
-- Downloads that stall as a `.part` file are now released after 60 seconds instead of
-  immediately. (Issue #8)
-- Exporting one conversation no longer picks up another conversation's answer. (Issue #9)
-- Reference links and non-English interfaces are handled. (Issues #4, #5)
-- Numbered and bulleted lists keep their indentation in the exported HTML.
-- "Show more" toggles are expanded before the question is read.
-
-## Userscript manager support
-
-| Manager | Support |
-|---|---|
-| Tampermonkey | Full |
-| Violentmonkey | Full |
-| Greasemonkey 4+ | Partial — see README |
-
-Greasemonkey runs the script in a sandbox that Brave's Content Security Policy prevents from
-bridging into the page. The script detects this, shows a notice, and falls back to
-clipboard-based capture, so exports still work but without the streamed-API detail.
+- Initial release: Markdown and HTML export using Brave's Copy controls.

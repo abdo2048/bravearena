@@ -2,7 +2,7 @@
 
 This document is for developers who want to fork, extend, or build on top of the userscript. It documents how Ask Brave works, how the script captures and reconstructs conversations, and what pitfalls to avoid.
 
-**Last updated:** 2026-09-25 (v1.5.2)
+**Last updated:** 2026-10-24 (local v1.5.11 question-text candidate; published baseline v1.5.10)
 
 ---
 
@@ -17,12 +17,14 @@ This document is for developers who want to fork, extend, or build on top of the
 7. [Print / pagination rules](#7-print--pagination-rules)
 8. [Gotchas and edge cases](#8-gotchas-and-edge-cases)
 9. [Testing checklist](#9-testing-checklist)
+10. [v1.5.11 local addendum — raw question text](#v1511-local-addendum)
+11. [Historical addenda — v1.5.6 through v1.5.10](#historical-release-addenda)
 
 ---
 
 ## 1. Architecture overview
 
-The script is a single userscript that runs at `document-start` on `search.brave.com/ask*`. It installs three interceptors before the page's own JavaScript executes:
+The current userscript runs at `document-start` on every path of the two exact hosts `search.brave.com` and `safe.search.brave.com`. This allows it to start before Brave's same-document transition from Search results into Ask; the Export button is intentionally visible on Search pages and uses the Ask conversation currently shown in that tab. It observes page traffic and installs its fetch, XHR, and clipboard-write taps before the page's own JavaScript executes:
 
 | Interceptor | Purpose |
 |---|---|
@@ -45,7 +47,7 @@ Intercepted data is reduced into a `window.__ABX` object:
 }
 ```
 
-At export time, `buildConversationFromApiState()` merges turns across all conversations updated within the last 15 minutes (Brave sometimes changes the URL's `conversation=` param mid-session), pairs them with DOM questions, and hands a flat `[{type:'user'|'assistant', content, index}]` array to the generators.
+At export time, `abxBuildVisibleConversation()` reads raw question text from the DOM, obtains each visible assistant answer through Brave's Copy button (with the existing fallback), then matches that answer to captured API candidates by normalized question and whitespace-normalized answer text. This selects the answer version currently displayed after regeneration. A verified, unambiguous match supplies captured answer text and formal Sources; Auto retains unmatched visible text without unverified Sources, API only fails closed when a non-empty visible answer cannot be verified, and Clipboard uses visible copied text while retaining Sources only for verified matches. The user-question body is never replaced by its normalized matching key.
 
 ---
 
@@ -83,13 +85,13 @@ The parser is tolerant of SSE-format streams too (strips `data: ` if present) in
 
 Brave emits certain events — `inline_entity`, some `augment_with_*` — with their own `conversation` field pointing to a per-turn sub-conversation id, **different from the URL's `?conversation=` param**. Also, on follow-up questions, the URL bar may change to the newest sub-conversation id while the earlier turns stay under the original.
 
-**Rule:** key every event by the **stream URL's `id=` param** (not by `evt.conversation`). Then at export time, merge turns across all conversations updated in the last 15 minutes.
+**Rule:** key every event by the **stream URL's `id=` param** (not by `evt.conversation`). At export, `abxRelevantConversations()` prefers a data-bearing bucket matching the direct URL conversation id; if it has no data, it may match a stored bucket by the first normalized question. Visible-answer candidates older than 12 hours are ignored. Do not merge arbitrary buckets solely by recency.
 
 ### 2.4 Questions are not in the live stream
 
-The live `/stream` response contains no `user` event. The question text only appears via `get_current_state` (which fires on page load for existing conversations). For live-asked questions, the DOM (`.message.user .user-bubble`) is the only source.
+The live `/stream` response contains no `user` event. For live-asked questions, the DOM (`.message.user .user-bubble`) is the only source. `extractDomQuestions()` returns raw question text from the visible bubble; `abxReadQuestionText()` clones the bubble, removes button/role controls, prefers `.user-bubble-text`, and reconstructs line breaks from text nodes, `<br>`, and block elements. CRLF/CR becomes LF; ordinary spaces, tabs, and line breaks remain intact. The clone is read without mutating Brave's DOM.
 
-**Rule:** questions always come from DOM. The API's `turn.question` field is a bonus for replayed turns.
+**Rule:** raw DOM question text is the exported body. `abxNormQuestion()` is lossy and is used only for conversation identity and matching keys. Captured API `turn.question` is a replay/matching aid, not a replacement export body. Remove “Show more” / “Show less” controls structurally; never remove those words from the question with a suffix regex. See ADR 0031 and `tests/test_question_text.mjs`.
 
 ---
 
@@ -114,6 +116,8 @@ window.fetch = function (input, init) {
   });
 };
 ```
+
+The current fetch and XHR wrappers also passively observe same-origin `/api/tap/v1/run_tool` requests for `augment_with_shopping`, associating a response only when its request/signature metadata matches. Requests and responses pass through unchanged; the script does not issue extra requests or scrape retailer pages.
 
 **Why `tee()` instead of `clone()`:** Firefox's `Response.clone()` starves the clone branch when the original is being consumed by the page. `ReadableStream.tee()` gives two fully independent streams. We hand one back to the page (rebuilding the `Response` with stripped `content-encoding` headers) and read the other ourselves.
 
@@ -182,40 +186,28 @@ One URL can fire multiple events (one per cited passage). Dedupe by URL; first-s
 
 ### 5.1 Event → turn mapping
 
-The stream handler builds a `ctx` object from the stream URL:
+The stream handler keys events by the stream URL's `id=` parameter, not an event's per-turn `conversation` field. A live stream has no `id=` question identity, so `abxLiveCtx()` uses the first normalized visible question for a `live:<question>` bucket and the current question-bubble position for the turn index. When a stream replaces an existing answer at that index, `abxRefreshLiveCtx()` archives the previous answer and its metadata before clearing the slot for the new response.
 
-```js
-const m = url.match(/[?&]id=([a-f0-9]+)/i);
-const convId = m ? m[1] : '__unknown__';
-const conv = __ABX.convs[convId];
-const index = conv ? conv.turns.length : 0;
-const ctx = { convId, index };
+### 5.2 Conversation and answer-version selection
+
+`abxRelevantConversations()` prefers a data-bearing direct URL conversation bucket; if the direct bucket is absent or empty, it can select a stored bucket by matching the first normalized question. It excludes the `__unknown__` bucket. `abxVisibleCandidates()` considers current and archived answer versions for the normalized question, with a 12-hour freshness bound.
+
+### 5.3 Visible answer → API candidate matching
+
+```text
+domQuestions = extractDomQuestions()  // raw visible question bodies
+visibleAnswers = copyAIAnswers()      // Brave's visible Copy output
+for each non-empty answer at index i:
+  candidates = current + archived API versions for normalized question i
+  match = candidate whose answer equals visible text after whitespace normalization
+  if matching candidates have conflicting citation URL sets, treat as ambiguous
 ```
 
-Every event dispatched with this `ctx` lands in the same turn. The `index` is incremented by `buildConversationFromApiState` when it pairs turn N with question N (from DOM).
+No punctuation or Markdown is stripped when comparing answers. If no unique match exists, Auto keeps the visible answer and omits unverified Sources. API only fails closed unless every non-empty visible answer matches. Clipboard keeps the copied visible answer, but formal Sources are still limited to a verified match.
 
-### 5.2 Merge across conversations
+### 5.4 Questions, answer text, Sources, and shopping
 
-On follow-ups, the URL's conversation id may change. To avoid losing earlier turns, `buildConversationFromApiState` collects all conversations updated in the last 15 minutes, groups their turns by `index`, and picks the longest `answerMd` for each index (merging citations from the shorter version).
-
-### 5.3 DOM → API alignment
-
-```
-domQs = extractDomQuestions()   // all .message.user .user-bubble
-apiTurns = merged API turns (sorted by index)
-
-offset = domQs.length - apiTurns.length
-For i in domQs:
-  apiIdx = i - offset
-  if apiIdx >= 0: use apiTurns[apiIdx]
-  else: use domAs[i]  // DOM fallback
-```
-
-The offset handles the case where the user reopened an old conversation (DOM has many turns) but only asked one live question (API has one turn). The last DOM question pairs with the API answer; earlier questions use DOM text.
-
-### 5.4 Hybrid clipboard + API sources
-
-When content came from clipboard, `attachApiSources()` attaches `citationsById` from any recent API capture by turn index — using the same offset logic. This is what lets the clipboard export show sources even though clipboard copy strips them.
+The question body comes from the live DOM and is preserved raw, including meaningful newlines and indentation; normalized text is only for identity/matching. The answer body is the visible Copy output unless a verified match supplies the captured API text. Formal Sources are attached from the matched API turn and remain separate from enrichment metadata. Shopping result blocks are associated with the matching answer and projected onto the visible/captured answer text only when the normalized answer match is clear; they are laid out in three columns, not capped at three products.
 
 ---
 
@@ -227,7 +219,10 @@ When content came from clipboard, `attachApiSources()` attaches `citationsById` 
 <div class="tap-round">
   <div class="message user">
     <div class="user-bubble-wrapper">
-      <div class="user-bubble">Question text</div>
+      <div class="user-bubble">
+        <div class="user-bubble-text">Question text</div>
+        <!-- Brave may place Show more / Show less controls in the bubble. -->
+      </div>
       <div class="user-message-actions">
         <button class="user-message-action" aria-label="Copy">
       </div>
@@ -257,34 +252,40 @@ When content came from clipboard, `attachApiSources()` attaches `citationsById` 
 
 | Target | Selector |
 |---|---|
-| Question text | `.message.user .user-bubble` |
+| Question bubble | `.message.user .user-bubble` |
+| Preferred question text | `.user-bubble-text` inside the bubble; extracted from a clone after structural control removal |
 | Question copy button | `button.user-message-action[aria-label="Copy"]` |
 | Answer content | `.message.assistant` |
 | Answer copy button | `button.tap-round-footer-action[aria-label="Copy"]` |
 | All turns | `.tap-round` |
 
-**Warning:** `.tap-round` wraps BOTH question and answer. A naive `querySelector('button[aria-label="Copy"]')` inside `.tap-round` will return the *question's* button, not the answer's. Always specify the class.
+**Warning:** `.tap-round` wraps BOTH question and answer. A naive `querySelector('button[aria-label="Copy"]')` inside `.tap-round` will return the *question's* button, not the answer's. Always specify the class. Question extraction clones the bubble, removes buttons and role-based controls (including nested Show more/Show less UI), then reads `.user-bubble-text`; it never strips those words from the text itself.
 
 ---
 
 ## 7. Print / pagination rules
 
-These are the rules baked into `buildPrintCSS()`:
+These are the current Reading-PDF rules in `buildPrintCSS()`:
 
 | Rule | Purpose |
 |---|---|
-| `.toc-sidebar, .copy-btn, .table-menu-btn, .overlay, .print-tip { display: none }` | Hide interactive UI |
-| `.container { display: block }` | Flatten grid layout |
-| `.question blockquote { background: #f1f5f9 !important; color: #0f172a !important }` | Force light mode with literal colors (variables don't cascade reliably in print) |
-| `table { width: 100% !important; table-layout: fixed !important }` | Prevent right-side clipping when user reduces margins |
-| `thead { display: table-header-group }` | Repeat table headers on every page |
-| `tr { break-inside: avoid }` | Keep each row intact |
-| `h1, h2, h3 { break-after: avoid }` | Don't orphan headings at page bottom |
-| `a[href]:not([href^="#"]):not(.citations-block a)::after { content: " (" attr(href) ")" }` | Show URLs after links EXCEPT in the sources list |
+| `.table-heading-group { break-inside: auto }` | Let long heading/table groups fragment; headings stay with the first table fragment where possible |
+| Reading-only `.table-heading-group--short-table { break-inside: avoid-page }` | Keep heading + table groups with 1–8 body rows together when they fit; oversized groups may still fragment |
+| Heading `break-after: avoid-page`; following table `break-before: avoid-page` | Keep a table heading with its first table fragment where possible |
+| `.table-outer`, `.table-wrapper`, and `table { break-inside: auto }` | Allow multi-page tables to fragment rather than moving an oversized table wholesale |
+| `thead { display: table-header-group; break-after: avoid-page }` | Intentionally repeat column headings on later pages and keep them with following rows |
+| `tbody` and `tbody tr:first-child { break-before: avoid-page }` | Prevent a header-only start when a following row can be kept with it |
+| `tr { break-inside: avoid }` | Keep each ordinary table row together when it fits |
+| `h1, h2, h3, h4 { break-after: avoid-page }` | Keep headings with their following content where possible |
+| Reading-only `.printed-contents` padding | Inset the print Contents nav from the `#f8fafc` page ground to match the reader gutter; no override in Print-friendly or standalone CSS |
+
+The print Contents nav is a direct `<body>` child, outside `.main-content`. Its shared print style had only bottom padding, so its title and rows began at the 0.5in page edge. The v1.5.11 follow-up adds `padding: 1.25rem 1.4rem 0.45rem` in the Reading branch only; see ADR 0032 and `tests/test_reading_content_padding.py`. Other shaded Reading components already receive interior padding and were left unchanged.
+
+The repeated table header is intentional. The supplied 4-page Reading PDF confirms an orphan: its page-2 header has no following data row, then the header repeats above page-3 data. The supplied 3-page Print-friendly PDF keeps the page-2 header with a data row and repeats the header on a continued page. The guarded v1.5.11 candidate now adds a Reading-only keep-together class to heading/table groups with 1–8 body rows; larger tables remain fragmentable and retain repeating `thead` headers. This class is emitted only inside `@media print` and no new rule is emitted for Print-friendly or standalone HTML printing. Firefox 150.0.3 headless testing passed with a forced boundary for the short-table group, a 45-row long-table fixture, and an oversized seven-row group; the same regression was rerun successfully in Firefox 153.5.0 ESR. Both long and oversized groups remain fragmentable with repeated headers and rows. The supplied HTML's 7-row group prints together on page 3. The exact header-only page from the supplied PDF was not reproduced by the headless baseline, so the owner subsequently reported that the requested Firefox 150.0.3/Tampermonkey 5.5.0 native validation passed; see `docs/TEST-STATUS.md` for provenance and limits. Preserve the repeating `thead`; no global header suppression or table-wide `break-inside: avoid` is allowed.
 
 **Anti-rule (do not add):**
 ```css
-/* ❌ This creates blank pages before any table taller than a page */
+/* ❌ Can move an oversized table as a unit and create blank pages. */
 .table-outer { break-inside: avoid }
 ```
 
@@ -322,7 +323,10 @@ When testing patches, make sure the NEW version is the one enabled. The old scri
 
 Before shipping any change:
 
-- [ ] Fresh conversation, one turn → export both formats, verify content and sources
+- [ ] Fresh conversation, one turn → export Markdown, standalone HTML, and PDF formats; verify content and Sources
+- [ ] Long question with blank lines, tabs, indentation, fences, and literal “Show more” / “Show less” → verify raw body survives and UI controls do not appear
+- [ ] Collapsed and expanded question → verify identical exported question body
+- [ ] Reading PDF table continues across pages → verify repeated headers have a following row and are not stranded alone
 - [ ] Fresh conversation, three turns → verify all three questions and answers
 - [ ] Reopened old conversation → verify API capture works or falls back cleanly
 - [ ] Follow-up question in existing conversation → verify cross-conversation merge
@@ -336,46 +340,70 @@ Before shipping any change:
 
 ---
 
-*End of technical reference.*
+<a id="v1511-local-addendum"></a>
+## v1.5.11 local addendum — raw question text and PDF follow-up
+
+The published v1.5.10 script is preserved as the immutable input for the local v1.5.11 candidate. The guarded patch preserves meaningful question line breaks, tabs, and indentation while using normalized text only for conversation identity/matching; Brave's Show more/Show less controls are excluded structurally from a clone. It also clears the PDF *load* timeout once the isolated iframe document is validated, before font readiness and `window.print()`. Reading-only print refinements include a keep-together rule for heading/table groups with 1–8 body rows and, per ADR 0032, the missing top/side gutter on the print-only Contents nav. Search-to-Ask host matches, shopping logic/spacing, Sources matching, Print-friendly output, and standalone-HTML print CSS remain unchanged.
+
+- Current candidate: `dev/Ask Brave Chat Exporter-1.5.11-question-text-pdf-timeout-reading-table.js` — 194,086 bytes; SHA-256 `14ff380efc8087e9aef44613c13996dcc6fbd0e025420f11fbe31745a6d9aa66`.
+- Local versioned artifact: `release-staging/Ask Brave Chat Exporter-1.5.11.js` — byte-identical; private staging, not a public upload or published release.
+- Superseded table-pagination-only candidate/stage: `archive/release-history/v1.5.11-question-text-pdf-timeout-reading-table-only/` — both SHA-256 `cf1f2a2de495af5e82be93abb00e32ee90f8154cedb7536bd53dd77e7d459698`. Superseded timeout-only pair: `archive/release-history/v1.5.11-question-text-pdf-timeout-only/` — both SHA-256 `bed1c8d05a0b8d099c6f988c083446893008a2144c0c8eeb9eb44a4e823263b6`; earlier question-text-only pair: `archive/release-history/v1.5.11-question-text-only/` — both SHA-256 `45c124d77969dfbbac916ff2dd89989d3c7187840ecb73fce488270623fb285b`.
+- Guarded build files: `patcher/gen-question-text-v1.5.11.py`, `patcher/question-text-v1.5.11.data.json`, and `patcher/apply-question-text-v1.5.11.js` (twelve exact-source patch entries).
+- Assistant-run offline tests: question text/Markdown 11/11, answer/Sources 15/15, shopping/diagnostics 6/6, copy-label/metadata, timeout lifecycle mock, JavaScript syntax, patcher validation, Python generator/test compilation all pass.
+- `tests/test_reading_table_pagination.py` passes in headless Firefox 150.0.3 and was rerun successfully in Firefox 153.5.0 ESR with A4 portrait, 0.5in margins, backgrounds on. It evaluates the candidate's actual wrapper and print-CSS functions. A 7-row table placed at a forced boundary stays with its heading/header; a 45-row table fragments across pages with repeated headers on pages 2–6, each accompanied by data, and all rows present once. The test includes the eight-row threshold and verifies no rule in Print-friendly/standalone profiles.
+- `tests/test_reading_content_padding.py` passes in headless Firefox 153.5.0 ESR under the same A4/0.5in/background-on settings. It compares a no-gutter control, Reading, and Print-friendly PDFs using PDF text coordinates: the Contents starts at x=36pt in the control and Print-friendly profile, versus x=52.8pt in Reading; the Reading title moves down 15pt. The test checks that standalone CSS has no Reading-only rule. This assistant-run headless check is distinct from the owner's 2026-10-25 report that the requested Firefox 150.0.3/Tampermonkey 5.5.0 native validation passed; the exact post-check settings were not restated.
+- The supplied HTML printed with the candidate's generated Reading CSS and short-table class as four pages; its seven-row group is together on page 3. With the same CSS without the class, the table spans pages 2–3; both headers contain data. Headless baseline did not reproduce the exact header-only page in the supplied PDF, so the target behavior is validated but owner confirmation in the native Firefox/Tampermonkey route is still needed.
+- The owner reports manual Brave testing of the earlier pre-bump question-fix candidate: collapsed and expanded questions export identically; Sources, HTML, Reading PDF, and Print-friendly PDF work. Do not represent that as testing the exact version-bumped v1.5.11 file.
+- The owner-supplied active script reports `@version 1.5.11` and its raw hash exactly matches the pre-timeout question-text candidate. `tests/test_pdf_preview_timeout.mjs` passes a mocked long-print-wait case and fails on the archived timeout-only predecessor. The owner reports the updated timeout fix works; exact post-fix conditions were not detailed.
+- The dimming overlay is controlled by `startExport()` and remains while it awaits the print flow; it reflects a pending export and is not the load-timeout cause. The timer correction does not shorten overlay duration while Firefox's print call is active.
+
+The GitHub release page lists v1.5.10 as published on 2026-10-24. No remote GitHub or Greasy Fork action was performed by the assistant. See ADR 0031 and `docs/TEST-STATUS.md` for test provenance.
 
 ---
 
-## 10. v1.5.6 addendum — things that were wrong before
+<a id="historical-release-addenda"></a>
+## Historical addenda — v1.5.6 through v1.5.10
 
-Added 2026-10-13. Each of these was a real, reproduced defect; the ADR link carries the
-evidence.
+These release notes preserve the implementation context that followed the original v1.5.2 technical
+reference. They are concise historical summaries; the private development changelog, ADRs, and test-status
+record remain the source for complete provenance. Superseded behavior must not be treated as current.
 
-### 10.1 `document-start` means the DOM does not exist yet (ADR 0014)
+### v1.5.6 — internal, unpublished
 
-`@run-at document-start` runs the script **before the parser creates `<head>` or `<body>`**.
-Any unguarded `document.head.appendChild(...)` / `document.body.appendChild(...)` at that
-point throws. Because `init()` injected the dialog CSS *before* creating the Export button,
-that throw aborted `init()` and the button was never created **nor scheduled** — which
-presented as "Export button only appears on refresh" (public issue #10) and looked random
-because it depends on a race with the parser.
+Fixed document-start button initialization, question pairing for long prompts, TOC anchor reuse, and
+font-slider targeting. The historical build preferred an API question for replayed turns and used the DOM
+as a fallback; ADR 0031 now clarifies the current raw-DOM-body and matching-only normalization contract.
 
-Rule: **all early DOM writes go through `abxAppendToDoc(node, preferHead)`**, which falls
-back to `<html>` and retries on `readystatechange` / `DOMContentLoaded`. And optional
-cosmetic setup must be wrapped so it cannot take down a primary feature.
+### v1.5.7 — superseded, unpublished
 
-Measured at document-start on a real page: `document.head === null`,
-`document.body === null`, `document.documentElement` may also be null under some injectors.
+Added the approved type defaults/role sliders, Nord code surfaces and syntax highlighting, persisted
+Auto/Light/Dark theme control, targeted contrast fixes, and print typography/pagination refinements.
 
-### 10.2 One slug function, one source of ids (ADR 0016)
+### v1.5.8 — superseded draft, unpublished
 
-The heading renderer and the TOC used to compute anchor ids with two different algorithms,
-so any heading ending in `) ? : .` — or containing `` `code` `` or `**bold**` — got an id the
-TOC could not link to. The scrollspy's `.filter(el => el)` then silently dropped those
-sections, which is why the TOC highlighter "skipped headings".
+Added combined Markdown/HTML/PDF selection, a CSP-safe PDF preview, clickable Contents links, profile-specific
+Reading and Print-friendly styling, and print layout refinements. The pagination decision intentionally uses
+repeated `<thead>` headers, fragmentable long tables, row-level keep-together rules, and a heading kept with
+the first table fragment; a table-wide `break-inside: avoid` is prohibited. See ADR 0020 and the current
+Section 7 rules above.
 
-Now the renderer records `{msg, text, id}` into `__abxTocHeadings` and `generateTOCHTML()`
-reuses those ids verbatim. Nothing recomputes a slug, and nothing re-parses the markdown for
-headings (`extractH2Headers()` is gone).
+### v1.5.9 — published 2026-10-22
 
-### 10.3 Questions come from the API, not the DOM (ADR 0015)
+The exporter selects the answer version visibly copied from Brave, verifies it against current/archived API
+candidates, and attaches formal Sources only when the answer match is unambiguous. Shopping results are
+captured passively from Brave's existing `/run_tool` traffic and rendered at their answer positions, separate
+from Sources. The three-column layout is not a three-product cap; the exporter does not scrape retailer
+pages or verify prices. Markdown shopping spacing, Safe Search, localized Copy labels, and pinned Markdown
+rendering dependencies were carried forward.
 
-`turn.question` (from the stream's `user` event `query` field) is the complete, authoritative
-question text. The DOM bubble is only a rendering of it — `.user-bubble-text` is
-`line-clamp`ed visually but contains the full text, plus a `Show more` `<button>` whose label
-lands inside `.user-bubble`. Exporting the API question removes the truncation and
-normalisation problems at the source; the DOM remains the fallback.
+### v1.5.10 — published 2026-10-24
+
+Added the exact host-wide Search matches `https://search.brave.com/*` and
+`https://safe.search.brave.com/*` and bumped both userscript and diagnostics versions so managers can offer
+the update. Search-result page visibility is intentional to support same-document Search-to-Ask navigation.
+No polling, Ask-only gating, wildcard hosts, or route watcher was added. The v1.5.10 public artifact is the
+immutable input to the local v1.5.11 question-text candidate.
+
+---
+
+*End of technical reference.*

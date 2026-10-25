@@ -1,47 +1,45 @@
-# Staging for the public repo (`abdo2048/Ask-Brave-Chat-Exporter`)
+# Development and public-release hand-off — v1.5.11
 
-Files here are ready to copy into the public repo. They are **not** the public repo — nothing
-here is live until it is pushed there.
+**Status (2026-10-25):** v1.5.10 remains the latest versioned release. The owner has published an edited README to public `main`; the current 250-line, 18,335-byte file is synchronized locally at `/home/user/arena/public_repo/Ask-Brave-Chat-Exporter/README.md` (SHA-256 `b2025c55c88013f0709d8476d8d8e2585ceb805c890d00b08c164eb66889e243`). The remaining v1.5.11 release asset, GitHub release draft, and Greasy Fork Markdown description remain locally staged. The owner reports the requested Firefox 150.0.3 / Tampermonkey 5.5.0 Reading-PDF check passed and supplied an exported PDF; exact sub-checks/settings were not itemized. The assistant made no remote write; the README publication was owner-managed.
 
-Decisions behind this set: `docs/playbooks/public-repo.md`.
+## The two repositories
 
-## What to copy
+- **Private development:** [`abdo2048/bravearena`](https://github.com/abdo2048/bravearena) — future AI-assisted work and private staging.
+- **Public product:** [`abdo2048/Ask-Brave-Chat-Exporter`](https://github.com/abdo2048/Ask-Brave-Chat-Exporter) — only reviewed public-root files and release assets go here.
 
-| From here | To there | Note |
-|---|---|---|
-| `CHANGELOG.md` | `CHANGELOG.md` | New file. The public repo has none today. |
-| `TECHNICAL.md` | `TECHNICAL.md` | **Overwrites** the existing one. This is the private `docs/TECHNICAL.md` with the ADR cross-references removed — the public repo already ships a `TECHNICAL.md`, and this keeps the two in step instead of letting them drift. |
-| `.github/ISSUE_TEMPLATE/bug_report.yml` | `.github/ISSUE_TEMPLATE/bug_report.yml` | New file. YAML parses; 12 fields. |
+The Arena workspace uses sibling directories `private_development/` and `public_repo/`; these are not separate Git clones. The private `public_repo/` staging directory must retain exactly two folders: `Ask-Brave-Chat-Exporter/` and `For User Only/`.
 
-## What NOT to touch
+## Five files for the public repository root
 
-- **`README.md`** — it has the owner's screenshots, video and voice. Do not regenerate it.
-  If anything needs adding, propose a specific diff.
-- **`LICENSE`** — already CC0 1.0 Universal, matching the GitHub repo setting. Adding a
-  second declaration would create a conflict, not clarity.
-- **`Ask Brave Chat Exporter v1.2.js`, `Ask Brave Chat Exporter-1.5.2.js`** — see below.
+The owner has already published the edited README, and the local copy matches current `main`. When the owner is ready, review and sync only public-root files that are not already current; do not replace the published README with an older copy.
 
-## Worth deciding before publishing 1.5.6
+| File | Purpose |
+|---|---|
+| `README.md` | User-facing install, feature, compatibility, safety, and test information; now follows the supplied Greasy Fork description's section structure. |
+| `CHANGELOG.md` | Public-facing v1.5.11 release summary plus published release history. |
+| `TECHNICAL.md` | Public v1.5.11 implementation and privacy overview; no private paths or handoff notes. |
+| `LICENSE` | Unchanged CC0 license copy, byte-identical to the existing public license. |
+| `Ask-Brave-Chat-Exporter.js` | Stable install/update alias, `@version 1.5.11`. |
 
-**Test builds are distributed as GitHub attachments, not raw repo links.** The README's
-current test link points at
-`github.com/user-attachments/files/33336428/Ask.Brave.Chat.Exporter-1.5.5.user.js`.
+The staged stable script is byte-identical to `private_development/release-staging/Ask Brave Chat Exporter-1.5.11.js`, SHA-256 `14ff380efc8087e9aef44613c13996dcc6fbd0e025420f11fbe31745a6d9aa66`.
 
-That works for a test build, but an attachment **cannot auto-update** — every user has to
-re-download manually each time, which is exactly why "please install this version before you
-open an issue" is needed at all. A raw link to a stable filename would let Tampermonkey and
-Violentmonkey update on their own.
+## Separate release / Greasy Fork materials
 
-Separately, the two old versioned `.js` files tracked at the repo root are dead weight: they
-are not what anyone installs, and they are the only files in the repo that suggest
-version-in-filename is the convention. Suggest moving them to GitHub Releases as attachments
-and deleting the tracked copies — but that is the owner's call, and it rewrites public
-history's file list, so it needs a deliberate decision.
+Never copy `public_repo/For User Only/` to the public repository or commit it there. It contains private preparation materials:
 
-## Verification done on this staging set
+- `Release Assets/Ask Brave Chat Exporter-1.5.11.js` — versioned asset to attach to the new GitHub release, not commit as a root file.
+- `GITHUB-RELEASE-v1.5.11.md` — owner-only release draft, form values, and owner-reported native-PDF verification result.
+- `GREASYFORK-DESCRIPTION-v1.5.11.md` — Markdown description draft adapted from the owner-supplied Greasy Fork file. It is for Greasy Fork only, not the GitHub root.
+- `SHA256SUMS.txt` — checksums for the five public-root files and both versioned release assets.
 
-- `TECHNICAL.md`: scanned for residual private references (`ADR`, `evidence/`, `patcher/`,
-  `bravearena`) → **none**.
-- `bug_report.yml`: parsed with `yaml.safe_load` → **12 body fields, no errors**.
-- `CHANGELOG.md`: entries cross-checked against the shipped patch groups, not written from
-  memory.
+The old v1.5.10 GitHub release draft and asset remain as history. The existing v1.5.10 public release/tag/asset must remain unchanged.
+
+## Owner-managed steps
+
+1. Retain the owner-reported native pass for Firefox 150.0.3 / Tampermonkey 5.5.0. If the guarded source changes after this report, repeat the Reading Contents, table/repeated-header, Print-friendly, and timeout checks before release.
+2. The README is already published by the owner and the local copy matches current `main`. Do not replace it with an older copy; review and sync only public-root files that are not already current, then confirm stable-script metadata and URLs.
+3. Commit/push the public root files when ready; create a new GitHub release/tag `v1.5.11` targeting `main`, previous tag `v1.5.10`, and attach only the versioned v1.5.11 `.js` asset.
+4. Update Greasy Fork with the same v1.5.11 source/version and the matching description draft. Keep GitHub and Greasy Fork versions aligned.
+5. Verify the stable raw script, Greasy Fork source, and GitHub release asset are all the intended v1.5.11 bytes. Then update private state/handoff records.
+
+All remote actions belong to the owner. The assistant performed none.

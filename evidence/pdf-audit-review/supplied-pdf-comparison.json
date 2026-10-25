@@ -1,0 +1,530 @@
+[
+  {
+    "file": "Sheet Works And RSS CHROME.pdf",
+    "pages": 10,
+    "page_size_pt": [
+      [
+        594.96,
+        841.92
+      ]
+    ],
+    "nonempty_text_spans": 10568,
+    "median_span_size_pt": 8.19,
+    "mode_span_size_pt": 8.19,
+    "common_span_sizes_pt": [
+      [
+        8.19,
+        6275
+      ],
+      [
+        7.36,
+        3016
+      ],
+      [
+        7.53,
+        739
+      ],
+      [
+        11.26,
+        261
+      ],
+      [
+        6.26,
+        140
+      ],
+      [
+        10.24,
+        94
+      ],
+      [
+        12.28,
+        13
+      ],
+      [
+        6.88,
+        12
+      ]
+    ],
+    "per_page_median_span_sizes_pt": [
+      8.19,
+      8.19,
+      8.19,
+      8.19,
+      8.19,
+      8.19,
+      8.19,
+      8.19,
+      7.53,
+      7.36
+    ],
+    "pdf_link_annotations": 20,
+    "control_characters": 0,
+    "private_use_characters": 0,
+    "unicode_ligatures": 0,
+    "long_page_edge_rails": []
+  },
+  {
+    "file": "Sheet Works And RSS FIREFOX - READING PDF.pdf",
+    "pages": 17,
+    "page_size_pt": [
+      [
+        596.0,
+        842.0
+      ]
+    ],
+    "nonempty_text_spans": 1129,
+    "median_span_size_pt": 10.8,
+    "mode_span_size_pt": 12.0,
+    "common_span_sizes_pt": [
+      [
+        12.0,
+        473
+      ],
+      [
+        10.8,
+        397
+      ],
+      [
+        9.36,
+        206
+      ],
+      [
+        16.5,
+        17
+      ],
+      [
+        13.2,
+        12
+      ],
+      [
+        10.07,
+        6
+      ],
+      [
+        11.4,
+        6
+      ],
+      [
+        15.0,
+        5
+      ]
+    ],
+    "per_page_median_span_sizes_pt": [
+      10.8,
+      10.8,
+      12.0,
+      10.8,
+      10.8,
+      12.0,
+      10.8,
+      9.36,
+      9.36,
+      9.36,
+      12.0,
+      12.0,
+      12.0,
+      12.0,
+      10.8,
+      10.8,
+      10.8
+    ],
+    "pdf_link_annotations": 136,
+    "control_characters": 180,
+    "private_use_characters": 71,
+    "unicode_ligatures": 0,
+    "long_page_edge_rails": [
+      {
+        "page": 4,
+        "strokes": [
+          [
+            36.5,
+            37.0,
+            466.6
+          ],
+          [
+            559.0,
+            559.5,
+            466.6
+          ]
+        ]
+      },
+      {
+        "page": 6,
+        "strokes": [
+          [
+            36.5,
+            37.0,
+            243.1
+          ],
+          [
+            559.0,
+            559.5,
+            243.1
+          ]
+        ]
+      },
+      {
+        "page": 7,
+        "strokes": [
+          [
+            36.5,
+            37.0,
+            387.3
+          ],
+          [
+            558.99,
+            559.49,
+            387.3
+          ]
+        ]
+      },
+      {
+        "page": 15,
+        "strokes": [
+          [
+            36.5,
+            37.0,
+            409.4
+          ],
+          [
+            559.0,
+            559.5,
+            409.4
+          ]
+        ]
+      },
+      {
+        "page": 16,
+        "strokes": [
+          [
+            36.5,
+            37.0,
+            563.7
+          ],
+          [
+            558.99,
+            559.49,
+            563.7
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "Sheets Works And RSS FIREFOX.pdf",
+    "pages": 11,
+    "page_size_pt": [
+      [
+        596.0,
+        842.0
+      ]
+    ],
+    "nonempty_text_spans": 969,
+    "median_span_size_pt": 8.61,
+    "mode_span_size_pt": 9.36,
+    "common_span_sizes_pt": [
+      [
+        9.36,
+        447
+      ],
+      [
+        8.43,
+        274
+      ],
+      [
+        8.61,
+        204
+      ],
+      [
+        12.88,
+        17
+      ],
+      [
+        10.3,
+        12
+      ],
+      [
+        7.86,
+        6
+      ],
+      [
+        11.7,
+        5
+      ],
+      [
+        7.16,
+        2
+      ]
+    ],
+    "per_page_median_span_sizes_pt": [
+      8.43,
+      9.36,
+      8.43,
+      9.36,
+      8.43,
+      8.61,
+      8.61,
+      9.36,
+      9.36,
+      9.36,
+      8.43
+    ],
+    "pdf_link_annotations": 70,
+    "control_characters": 163,
+    "private_use_characters": 20,
+    "unicode_ligatures": 0,
+    "long_page_edge_rails": [
+      {
+        "page": 3,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            295.6
+          ],
+          [
+            559.5,
+            560.0,
+            295.6
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            280.4
+          ],
+          [
+            559.5,
+            560.0,
+            280.4
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            275.2
+          ],
+          [
+            559.5,
+            560.0,
+            275.2
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            383.2
+          ],
+          [
+            559.5,
+            560.0,
+            383.2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "https___sheets.works_data-viz_how-many-c....pdf",
+    "pages": 11,
+    "page_size_pt": [
+      [
+        596.0,
+        842.0
+      ]
+    ],
+    "nonempty_text_spans": 822,
+    "median_span_size_pt": 8.43,
+    "mode_span_size_pt": 9.36,
+    "common_span_sizes_pt": [
+      [
+        9.36,
+        359
+      ],
+      [
+        8.43,
+        213
+      ],
+      [
+        8.27,
+        202
+      ],
+      [
+        8.61,
+        24
+      ],
+      [
+        12.88,
+        12
+      ],
+      [
+        10.3,
+        6
+      ],
+      [
+        11.7,
+        5
+      ],
+      [
+        12.64,
+        1
+      ]
+    ],
+    "per_page_median_span_sizes_pt": [
+      9.36,
+      9.36,
+      8.43,
+      8.43,
+      8.43,
+      8.27,
+      8.27,
+      9.36,
+      9.36,
+      9.36,
+      8.43
+    ],
+    "pdf_link_annotations": 0,
+    "control_characters": 72,
+    "private_use_characters": 113,
+    "unicode_ligatures": 0,
+    "long_page_edge_rails": [
+      {
+        "page": 3,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            295.1
+          ],
+          [
+            559.5,
+            560.0,
+            295.1
+          ]
+        ]
+      },
+      {
+        "page": 5,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            279.9
+          ],
+          [
+            559.5,
+            560.0,
+            279.9
+          ]
+        ]
+      },
+      {
+        "page": 10,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            273.6
+          ],
+          [
+            559.5,
+            560.0,
+            273.6
+          ]
+        ]
+      },
+      {
+        "page": 11,
+        "strokes": [
+          [
+            36.0,
+            36.5,
+            371.1
+          ],
+          [
+            559.5,
+            560.0,
+            371.1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "file": "printChrome.pdf",
+    "pages": 11,
+    "page_size_pt": [
+      [
+        594.96,
+        841.92
+      ]
+    ],
+    "nonempty_text_spans": 727,
+    "median_span_size_pt": 8.42,
+    "mode_span_size_pt": 9.36,
+    "common_span_sizes_pt": [
+      [
+        9.36,
+        288
+      ],
+      [
+        8.42,
+        236
+      ],
+      [
+        8.28,
+        165
+      ],
+      [
+        8.61,
+        12
+      ],
+      [
+        12.87,
+        12
+      ],
+      [
+        10.29,
+        6
+      ],
+      [
+        11.7,
+        5
+      ],
+      [
+        14.03,
+        2
+      ]
+    ],
+    "per_page_median_span_sizes_pt": [
+      9.36,
+      9.36,
+      8.42,
+      8.42,
+      8.42,
+      8.28,
+      8.28,
+      9.36,
+      9.36,
+      9.36,
+      8.42
+    ],
+    "pdf_link_annotations": 0,
+    "control_characters": 0,
+    "private_use_characters": 0,
+    "unicode_ligatures": 0,
+    "long_page_edge_rails": []
+  }
+]

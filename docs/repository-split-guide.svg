@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Two-repo transfer guide for Ask Brave Chat Exporter v1.5.10</title>
+  <desc id="desc">The contents of private_development/ go to the private bravearena repository root, with public_repo/ retained there as private staging. For publication, copy only the five files inside Ask-Brave-Chat-Exporter into the public Ask-Brave-Chat-Exporter repository root. Keep For User Only in private staging; attach its versioned JavaScript only to the new v1.5.10 public GitHub Release. The project owner handles GitHub steps manually.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#17304D" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#328267"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8063A4"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #182A40; }
+      .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 1.8px; }
+      .headline { font-size: 34px; font-weight: 760; letter-spacing: -0.6px; }
+      .subtitle { font-size: 16px; fill: #52657D; }
+      .paneltitle { font-size: 19px; font-weight: 760; }
+      .sub { font-size: 13px; fill: #687A91; }
+      .cardtitle { font-size: 12px; font-weight: 850; letter-spacing: 1px; }
+      .body { font-size: 14px; fill: #354A62; }
+      .small { font-size: 12px; fill: #657991; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #243950; }
+      .white { fill: #FFFFFF; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#F4F7FB"/>
+  <circle cx="1495" cy="54" r="125" fill="#E8EFF9" opacity="0.8"/>
+  <circle cx="1415" cy="75" r="66" fill="#DFE9F6" opacity="0.7"/>
+
+  <text x="60" y="48" class="eyebrow" fill="#40628B">LOCAL HAND-OFF GUIDE · 2026-10-24</text>
+  <text x="60" y="96" class="headline">Two folders. Two different destinations.</text>
+  <text x="60" y="130" class="subtitle">Sync development files to private bravearena; publish only the five public-root files.</text>
+  <rect x="1300" y="32" width="240" height="42" rx="21" fill="#FFF0E9" stroke="#F2C0AE"/>
+  <circle cx="1323" cy="53" r="6" fill="#D4563C"/>
+  <text x="1338" y="58" font-size="12" font-weight="850" letter-spacing="0.8" fill="#8D2E20">LOCAL STAGING ONLY</text>
+
+  <!-- Three-column workspace -->
+  <rect x="55" y="166" width="365" height="675" rx="22" fill="#FFFFFF" stroke="#DCE5F0" filter="url(#shadow)"/>
+  <rect x="445" y="166" width="700" height="675" rx="22" fill="#FFFFFF" stroke="#DCE5F0" filter="url(#shadow)"/>
+  <rect x="1170" y="166" width="375" height="675" rx="22" fill="#FFFFFF" stroke="#DCE5F0" filter="url(#shadow)"/>
+
+  <!-- Private source column -->
+  <rect x="78" y="188" width="30" height="30" rx="9" fill="#E8EFFF"/>
+  <text x="93" y="208" text-anchor="middle" font-size="15" font-weight="850" fill="#3459A4">1</text>
+  <text x="122" y="204" class="paneltitle">Private development source</text>
+  <text x="78" y="234" class="sub">~/arena/private_development</text>
+
+  <rect x="78" y="258" width="319" height="180" rx="15" fill="#F0F4FF" stroke="#DEE7FC"/>
+  <text x="99" y="286" class="cardtitle" fill="#405FA1">DEVELOPMENT &amp; TESTING</text>
+  <text x="99" y="319" class="mono">dev/ · patcher/ · tests/</text>
+  <text x="99" y="347" class="body">Source candidates, guarded tools,</text>
+  <text x="99" y="370" class="body">and private test material.</text>
+  <text x="99" y="410" class="small">Sync this tree to private bravearena.</text>
+
+  <rect x="78" y="456" width="319" height="195" rx="15" fill="#F7F2FC" stroke="#E9DEF4"/>
+  <text x="99" y="484" class="cardtitle" fill="#79539A">INTERNAL RECORDS</text>
+  <text x="99" y="518" class="mono">docs/ · evidence/ · archive/</text>
+  <text x="99" y="547" class="body">Decisions, source and test history,</text>
+  <text x="99" y="570" class="body">plus curated project evidence.</text>
+  <text x="99" y="611" class="small">Copy contents to the private repo root.</text>
+  <text x="99" y="632" class="small">Keep the Arena wrapper .git local.</text>
+
+  <rect x="78" y="670" width="319" height="142" rx="15" fill="#FFF7E8" stroke="#F2E4C4"/>
+  <text x="99" y="698" class="cardtitle" fill="#8A641C">SEPARATE STAGING FOLDER</text>
+  <text x="99" y="731" class="mono">/home/user/arena/public_repo/</text>
+  <text x="99" y="761" class="body">Contains the two hand-off folders</text>
+  <text x="99" y="784" class="body">shown in the center panel.</text>
+
+  <!-- Two-folder staging column -->
+  <rect x="469" y="188" width="30" height="30" rx="9" fill="#E8F5EE"/>
+  <text x="484" y="208" text-anchor="middle" font-size="15" font-weight="850" fill="#2D7656">2</text>
+  <text x="513" y="204" class="paneltitle">Private staging · public_repo/</text>
+  <text x="469" y="234" class="sub">Use each folder only for the destination shown on its card.</text>
+
+  <rect x="469" y="258" width="652" height="245" rx="17" fill="#F0FAF4" stroke="#CFE8D8" stroke-width="1.5"/>
+  <rect x="490" y="279" width="34" height="34" rx="10" fill="#DDF2E5"/>
+  <path d="M499 291h8l3 3h10v11h-21z" fill="none" stroke="#328267" stroke-width="2" stroke-linejoin="round"/>
+  <text x="538" y="302" class="mono" font-size="15" font-weight="800">Ask-Brave-Chat-Exporter/</text>
+  <rect x="889" y="278" width="207" height="30" rx="15" fill="#DDF2E5"/>
+  <text x="992" y="298" text-anchor="middle" font-size="10.5" font-weight="850" letter-spacing="0.6" fill="#27684E">PUBLIC FILES ONLY</text>
+  <text x="490" y="344" class="cardtitle" fill="#2D7656">TO THE PUBLIC PRODUCT REPO ROOT</text>
+  <text x="490" y="379" class="body">Copy the five files below—not this enclosing folder.</text>
+  <text x="510" y="411" class="mono">README.md · CHANGELOG.md · TECHNICAL.md</text>
+  <text x="510" y="438" class="mono">LICENSE · Ask-Brave-Chat-Exporter.js</text>
+  <text x="490" y="476" class="small">The LICENSE copy is byte-identical to the existing public LICENSE.</text>
+
+  <rect x="469" y="523" width="652" height="289" rx="17" fill="#F8F4FC" stroke="#E3D8F0" stroke-width="1.5"/>
+  <rect x="490" y="544" width="34" height="34" rx="10" fill="#EDE4F6"/>
+  <path d="M499 556h8l3 3h10v11h-21z" fill="none" stroke="#8063A4" stroke-width="2" stroke-linejoin="round"/>
+  <text x="538" y="567" class="mono" font-size="15" font-weight="800">For User Only/</text>
+  <rect x="876" y="543" width="220" height="30" rx="15" fill="#F3E8E7"/>
+  <text x="986" y="563" text-anchor="middle" font-size="10.5" font-weight="850" letter-spacing="0.5" fill="#91473E">PRIVATE BRAVEARENA ONLY</text>
+  <text x="490" y="610" class="cardtitle" fill="#79539A">PRIVATE RELEASE PREPARATION</text>
+  <text x="510" y="642" class="body">README.md · copy and release instructions</text>
+  <text x="510" y="670" class="body">GITHUB-RELEASE-v1.5.10.md · release form + description</text>
+  <text x="510" y="698" class="body">SHA256SUMS.txt · checksums for staged deliverables</text>
+  <text x="510" y="726" class="body">repository-split-guide.svg · this visual hand-off</text>
+  <text x="510" y="754" class="mono">Release Assets/Ask Brave Chat Exporter-1.5.10.js</text>
+  <text x="490" y="774" class="small">Attach the versioned .js to the public release; do not commit it there.</text>
+  <text x="490" y="795" class="small">Historical v1.2, v1.5.2, and v1.5.9 assets stay on their releases.</text>
+
+  <!-- Destination column -->
+  <rect x="1194" y="188" width="30" height="30" rx="9" fill="#E8EFFF"/>
+  <text x="1209" y="208" text-anchor="middle" font-size="15" font-weight="850" fill="#3459A4">3</text>
+  <text x="1238" y="204" class="paneltitle">Your manual steps</text>
+  <text x="1194" y="234" class="sub">GitHub Desktop and the release page</text>
+
+  <rect x="1194" y="258" width="327" height="392" rx="16" fill="#F8FAFD" stroke="#E2E9F2"/>
+  <circle cx="1222" cy="293" r="13" fill="#E5F0FA"/><text x="1222" y="298" text-anchor="middle" font-size="12" font-weight="850" fill="#3459A4">1</text>
+  <text x="1245" y="289" class="body" font-weight="700">Open the public</text><text x="1245" y="309" class="body" font-weight="700">Ask-Brave-Chat-Exporter repo.</text>
+  <circle cx="1222" cy="359" r="13" fill="#E5F0FA"/><text x="1222" y="364" text-anchor="middle" font-size="12" font-weight="850" fill="#3459A4">2</text>
+  <text x="1245" y="355" class="body" font-weight="700">Copy the five staged file</text><text x="1245" y="375" class="body" font-weight="700">contents into its root.</text>
+  <circle cx="1222" cy="425" r="13" fill="#E5F0FA"/><text x="1222" y="430" text-anchor="middle" font-size="12" font-weight="850" fill="#3459A4">3</text>
+  <text x="1245" y="421" class="body" font-weight="700">Review and push the public</text><text x="1245" y="441" class="body" font-weight="700">files to its main branch.</text>
+  <circle cx="1222" cy="491" r="13" fill="#EEE5F5"/><text x="1222" y="496" text-anchor="middle" font-size="12" font-weight="850" fill="#79539A">4</text>
+  <text x="1245" y="487" class="body" font-weight="700">Create new Release v1.5.10</text><text x="1245" y="507" class="body" font-weight="700">after pushing main; prev tag v1.5.9.</text>
+  <circle cx="1222" cy="557" r="13" fill="#EEE5F5"/><text x="1222" y="562" text-anchor="middle" font-size="12" font-weight="850" fill="#79539A">5</text>
+  <text x="1245" y="553" class="body" font-weight="700">Attach the versioned v1.5.10</text><text x="1245" y="573" class="body" font-weight="700">script from Release Assets/.</text>
+  <line x1="1217" y1="604" x2="1498" y2="604" stroke="#E2E9F2"/>
+  <text x="1217" y="629" class="small">Never add For User Only/ to public repo.</text>
+
+  <rect x="1194" y="671" width="327" height="141" rx="16" fill="#FFF0EC" stroke="#F1C6BB"/>
+  <circle cx="1220" cy="702" r="6" fill="#D4563C"/>
+  <text x="1236" y="707" class="cardtitle" fill="#8D2E20">NO REMOTE ACTIONS FROM HERE</text>
+  <text x="1217" y="743" class="body">v1.5.10 is not published yet.</text>
+  <text x="1217" y="766" class="body">The new version is staged locally only.</text>
+  <text x="1217" y="793" class="small">You remain in control of every GitHub step.</text>
+
+  <!-- Copy and release-asset arrows -->
+  <path d="M1122 393 C1140 393 1148 393 1163 393" fill="none" stroke="#328267" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <path d="M1122 705 C1140 705 1148 705 1163 705" fill="none" stroke="#8063A4" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arrowViolet)"/>
+
+  <!-- Footer -->
+  <rect x="55" y="866" width="1490" height="112" rx="19" fill="#172B42"/>
+  <rect x="80" y="892" width="38" height="38" rx="11" fill="#D9523C"/>
+  <text x="99" y="918" text-anchor="middle" font-size="19" font-weight="900" class="white">!</text>
+  <text x="138" y="902" font-size="16" font-weight="800" class="white">Keep the boundary clear: development stays private; only five public files go to the public clone.</text>
+  <text x="138" y="931" font-size="13" fill="#D6E0EC">For User Only/ stays in private bravearena staging; its versioned .js belongs on the public release, not in the public repo tree.</text>
+  <text x="138" y="957" font-size="12" fill="#B6C5D7">Manual public-release steps are in For User Only/README.md. Existing v1.2, v1.5.2, and v1.5.9 releases remain unchanged.</text>
+</svg>

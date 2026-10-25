@@ -1,0 +1,69 @@
+{
+  "source_sha256": "fe2c29a38d27e7b2ad1bb3117f5aba6b29230b871c1fbd4e67c28df546ab3b7b",
+  "source_version": "1.5.10",
+  "output_version": "1.5.11",
+  "source": "release-staging/Ask Brave Chat Exporter-1.5.10.js",
+  "default_output": "dev/Ask Brave Chat Exporter-1.5.11-question-text-pdf-timeout-reading-table.js",
+  "patches": [
+    {
+      "label": "bump-userscript-version-to-1-5-11",
+      "find": "// @version      1.5.10",
+      "replace": "// @version      1.5.11"
+    },
+    {
+      "label": "bump-local-diagnostics-version-to-1-5-11",
+      "find": "    SCRIPT_VERSION: '1.5.10',",
+      "replace": "    SCRIPT_VERSION: '1.5.11',"
+    },
+    {
+      "label": "normalize-first-question-only-for-conversation-selection",
+      "find": "    const first = extractDomQuestions()[0] || '';",
+      "replace": "    const first = abxNormQuestion(extractDomQuestions()[0] || '');"
+    },
+    {
+      "label": "normalize-live-first-question-key",
+      "find": "    var first = n ? abxNormQuestion(bubbles[0].textContent) : '';",
+      "replace": "    var first = n ? abxNormQuestion(abxReadQuestionText(bubbles[0])) : '';"
+    },
+    {
+      "label": "normalize-live-last-question-key",
+      "find": "    var last = n ? abxNormQuestion(bubbles[n - 1].textContent) : '';",
+      "replace": "    var last = n ? abxNormQuestion(abxReadQuestionText(bubbles[n - 1])) : '';"
+    },
+    {
+      "label": "preserve-raw-question-content-and-remove-controls-structurally",
+      "find": "function extractDomQuestions() {\n    return Array.from(document.querySelectorAll('.message.user .user-bubble'))\n        // abxNormQuestion strips Brave's \"Show more\" affordance. It is a UI\n        // control, not part of the question. Truncation itself is only\n        // visual (.user-bubble-text is line-clamped), so textContent already\n        // holds the full question.\n        .map(function (e) { return abxNormQuestion(e.textContent); })\n        .filter(function (t) { return t; });\n}",
+      "replace": "function abxReadQuestionText(bubble) {\n    if (!bubble) return '';\n    // Work on a clone: never expand, collapse, or edit Brave's live interface.\n    const clone = bubble.cloneNode(true);\n    clone.querySelectorAll('button, [role=\"button\"], [role=\"toolbar\"]').forEach(el => el.remove());\n    const content = clone.querySelector('.user-bubble-text') || clone;\n    const blocks = new Set(['DIV', 'P', 'PRE', 'BLOCKQUOTE', 'LI']);\n    let out = '';\n    function visit(node) {\n        if (node.nodeType === 3) { out += node.nodeValue || ''; return; }\n        if (node.nodeType !== 1) return;\n        if (node.tagName === 'BR') { out += '\\n'; return; }\n        const block = blocks.has(node.tagName);\n        if (block && out && !out.endsWith('\\n')) out += '\\n';\n        Array.from(node.childNodes).forEach(visit);\n        if (block && node !== content && out && !out.endsWith('\\n')) out += '\\n';\n    }\n    visit(content);\n    return out.replace(/\\r\\n?/g, '\\n');\n}\n\nfunction extractDomQuestions() {\n    return Array.from(document.querySelectorAll('.message.user .user-bubble'))\n        .map(abxReadQuestionText)\n        .filter(text => text.trim().length > 0);\n}"
+    },
+    {
+      "label": "make-question-normalizer-matching-only",
+      "find": "/* The ONE question normaliser. extractDomQuestions() used to strip Brave's\n   \"Show more\" affordance while abxRelevantConversations() did not, so the two\n   disagreed and the exact-equality match against the API question failed —\n   silently discarding captured answers. */\nfunction abxNormQuestion(v) {\n    return String(v == null ? '' : v)\n        .replace(/\\s+Show more\\s*$/i, '')\n        .replace(/\\s+/g, ' ')\n        .trim();\n}",
+      "replace": "/* Matching key only. Keep this lossy normalizer at identity/comparison\n   boundaries; exported question content comes from abxReadQuestionText(). */\nfunction abxNormQuestion(v) {\n    return String(v == null ? '' : v).replace(/\\s+/g, ' ').trim();\n}"
+    },
+    {
+      "label": "clear-pdf-preview-load-timeout-after-validated-load",
+      "find": "                if (!doc || !doc.body || !doc.querySelector('.container')) {\n                    finish(new Error('The PDF preview could not load its isolated print document.'));\n                    return;\n                }\n                frame.style.visibility = 'visible';",
+      "replace": "                if (!doc || !doc.body || !doc.querySelector('.container')) {\n                    finish(new Error('The PDF preview could not load its isolated print document.'));\n                    return;\n                }\n                if (timeoutId !== null) {\n                    clearTimeout(timeoutId);\n                    timeoutId = null;\n                }\n                frame.style.visibility = 'visible';"
+    },
+    {
+      "label": "mark-short-table-heading-groups-for-reading-pagination",
+      "find": "        if (table) {\n            const end = afterHeading + spacing.length + table[0].length;\n            output += '<div class=\"table-heading-group\">' + source.slice(match.index, end) + '</div>';",
+      "replace": "        if (table) {\n            const tbodyGroups = table[0].match(/<tbody[^>]*>[\\s\\S]*?<\\/tbody>/gi) || [];\n            const bodyRowCount = tbodyGroups.reduce((total, tbody) =>\n                total + (tbody.match(/<tr\\b/gi) || []).length, 0);\n            const shortTableClass = bodyRowCount > 0 && bodyRowCount <= 8\n                ? ' table-heading-group--short-table'\n                : '';\n            const end = afterHeading + spacing.length + table[0].length;\n            output += '<div class=\"table-heading-group' + shortTableClass + '\">' + source.slice(match.index, end) + '</div>';"
+    },
+    {
+      "label": "define-reading-only-short-table-pagination-rule",
+      "find": "    const codeBorder = '1px solid #cbd5e1';",
+      "replace": "    const codeBorder = '1px solid #cbd5e1';\n    const shortTableGroupRule = reading ? `\n  /* Reading-only: keep a compact heading+table together when it can fit;\n     oversized groups and long tables remain fragmentable. */\n  .table-heading-group--short-table {\n    break-inside: avoid-page !important;\n    page-break-inside: avoid !important;\n  }` : '';"
+    },
+    {
+      "label": "insert-reading-only-short-table-pagination-rule",
+      "find": "  .table-heading-group > .table-outer { margin: 0 !important; break-inside: auto !important; page-break-inside: auto !important; }",
+      "replace": "  .table-heading-group > .table-outer { margin: 0 !important; break-inside: auto !important; page-break-inside: auto !important; }\n  ${shortTableGroupRule}"
+    },
+    {
+      "label": "inset-reading-contents-to-match-reader-gutter",
+      "find": "  html, body { background: #f8fafc !important; }",
+      "replace": "  html, body { background: #f8fafc !important; }\n  /* The print-only Contents nav is outside .main-content; restore the Reading outer gutter. */\n  .printed-contents {\n    padding: 1.25rem 1.4rem 0.45rem !important;\n  }"
+    }
+  ]
+}

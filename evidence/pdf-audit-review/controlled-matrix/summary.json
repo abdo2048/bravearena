@@ -1,0 +1,816 @@
+{
+  "chromium_version": "156.0.8078.4",
+  "firefox_version": "157.0",
+  "firefox_binary": "/home/user/.cache/ms-playwright/firefox-1555/firefox/firefox",
+  "font_workaround_supplied_fixture": {
+    "baseline_variable_font_controls": [
+      "0x1",
+      "0x2",
+      "0x1",
+      "0x2"
+    ],
+    "baseline_variable_font_private_use": [],
+    "fixed_system_font_controls": [],
+    "fixed_system_font_private_use": [],
+    "fixed_unicode_ligatures": []
+  },
+  "controlled_browser_parity": [
+    {
+      "profile": "reading",
+      "background_graphics": true,
+      "page_count_equal": true,
+      "body_sizes_equal": true,
+      "code_sizes_equal": true,
+      "heading_page_equal": true,
+      "table_header_pages_equal": true,
+      "code_block_page_equal": true,
+      "chromium_unique_destinations": 14,
+      "firefox_unique_destinations": 14,
+      "page_size_pt": {
+        "chromium": [
+          595.92,
+          842.88
+        ],
+        "firefox": [
+          596.0,
+          842.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "profile": "reading",
+      "background_graphics": false,
+      "page_count_equal": true,
+      "body_sizes_equal": true,
+      "code_sizes_equal": true,
+      "heading_page_equal": true,
+      "table_header_pages_equal": true,
+      "code_block_page_equal": true,
+      "chromium_unique_destinations": 14,
+      "firefox_unique_destinations": 14,
+      "page_size_pt": {
+        "chromium": [
+          595.92,
+          842.88
+        ],
+        "firefox": [
+          596.0,
+          842.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "profile": "printing",
+      "background_graphics": true,
+      "page_count_equal": true,
+      "body_sizes_equal": true,
+      "code_sizes_equal": true,
+      "heading_page_equal": true,
+      "table_header_pages_equal": true,
+      "code_block_page_equal": true,
+      "chromium_unique_destinations": 14,
+      "firefox_unique_destinations": 14,
+      "page_size_pt": {
+        "chromium": [
+          595.92,
+          842.88
+        ],
+        "firefox": [
+          596.0,
+          842.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "profile": "printing",
+      "background_graphics": false,
+      "page_count_equal": true,
+      "body_sizes_equal": true,
+      "code_sizes_equal": true,
+      "heading_page_equal": true,
+      "table_header_pages_equal": true,
+      "code_block_page_equal": true,
+      "chromium_unique_destinations": 14,
+      "firefox_unique_destinations": 14,
+      "page_size_pt": {
+        "chromium": [
+          595.92,
+          842.88
+        ],
+        "firefox": [
+          596.0,
+          842.0
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "matrix": [
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/reading-chromium-bg-on.pdf",
+      "profile": "reading",
+      "engine": "Chromium 156.0.8078.4",
+      "background_graphics": true,
+      "page_count": 8,
+      "page_size_pt": [
+        595.92,
+        842.88
+      ],
+      "internal_pdf_destinations": [
+        "/Q1",
+        "/2-google-reader-api-vs-fever-api",
+        "/section-01",
+        "/section-02",
+        "/section-03",
+        "/section-04",
+        "/section-05",
+        "/section-06",
+        "/section-07",
+        "/section-08",
+        "/section-09",
+        "/section-10",
+        "/section-11",
+        "/table-pagination-fixture"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [
+        "https://example.com/workflow-source"
+      ],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          12.0
+        ],
+        "code_marker_sizes_pt": [
+          9.36
+        ],
+        "table_heading_page": 4,
+        "table_header_pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          2
+        ],
+        "code_block_pages": [
+          2
+        ]
+      },
+      "expected_body_pt": 12.0,
+      "expected_code_pt": 9.36,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 1,
+          "area_pt2": 32587.9
+        },
+        "reading_table_header": {
+          "drawing_count": 24,
+          "area_pt2": 206030.2
+        },
+        "reading_question": {
+          "drawing_count": 1,
+          "area_pt2": 25074.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/reading-chromium-bg-off.pdf",
+      "profile": "reading",
+      "engine": "Chromium 156.0.8078.4",
+      "background_graphics": false,
+      "page_count": 8,
+      "page_size_pt": [
+        595.92,
+        842.88
+      ],
+      "internal_pdf_destinations": [
+        "/Q1",
+        "/2-google-reader-api-vs-fever-api",
+        "/section-01",
+        "/section-02",
+        "/section-03",
+        "/section-04",
+        "/section-05",
+        "/section-06",
+        "/section-07",
+        "/section-08",
+        "/section-09",
+        "/section-10",
+        "/section-11",
+        "/table-pagination-fixture"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [
+        "https://example.com/workflow-source"
+      ],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          12.0
+        ],
+        "code_marker_sizes_pt": [
+          9.36
+        ],
+        "table_heading_page": 4,
+        "table_header_pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          2
+        ],
+        "code_block_pages": [
+          2
+        ]
+      },
+      "expected_body_pt": 12.0,
+      "expected_code_pt": 9.36,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/printing-chromium-bg-on.pdf",
+      "profile": "printing",
+      "engine": "Chromium 156.0.8078.4",
+      "background_graphics": true,
+      "page_count": 6,
+      "page_size_pt": [
+        595.92,
+        842.88
+      ],
+      "internal_pdf_destinations": [
+        "/Q1",
+        "/2-google-reader-api-vs-fever-api",
+        "/section-01",
+        "/section-02",
+        "/section-03",
+        "/section-04",
+        "/section-05",
+        "/section-06",
+        "/section-07",
+        "/section-08",
+        "/section-09",
+        "/section-10",
+        "/section-11",
+        "/table-pagination-fixture"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          9.36
+        ],
+        "code_marker_sizes_pt": [
+          8.61
+        ],
+        "table_heading_page": 3,
+        "table_header_pages": [
+          3,
+          4,
+          5
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          1
+        ],
+        "code_block_pages": [
+          1
+        ]
+      },
+      "expected_body_pt": 9.36,
+      "expected_code_pt": 8.6112,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/printing-chromium-bg-off.pdf",
+      "profile": "printing",
+      "engine": "Chromium 156.0.8078.4",
+      "background_graphics": false,
+      "page_count": 6,
+      "page_size_pt": [
+        595.92,
+        842.88
+      ],
+      "internal_pdf_destinations": [
+        "/Q1",
+        "/2-google-reader-api-vs-fever-api",
+        "/section-01",
+        "/section-02",
+        "/section-03",
+        "/section-04",
+        "/section-05",
+        "/section-06",
+        "/section-07",
+        "/section-08",
+        "/section-09",
+        "/section-10",
+        "/section-11",
+        "/table-pagination-fixture"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          9.36
+        ],
+        "code_marker_sizes_pt": [
+          8.61
+        ],
+        "table_heading_page": 3,
+        "table_header_pages": [
+          3,
+          4,
+          5
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          1
+        ],
+        "code_block_pages": [
+          1
+        ]
+      },
+      "expected_body_pt": 9.36,
+      "expected_code_pt": 8.6112,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/reading-firefox-bg-on.pdf",
+      "profile": "reading",
+      "engine": "Firefox 157.0",
+      "background_graphics": true,
+      "page_count": 8,
+      "page_size_pt": [
+        596.0,
+        842.0
+      ],
+      "internal_pdf_destinations": [
+        "[IndirectObject(73, 0, 140627219182128), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219182128), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219182128), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219182128), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219182128), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 648.824997, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 648.824997, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 474.3125, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 474.3125, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 356.475006, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 356.475006, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 238.637512, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 238.637512, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 120.799988, 0]",
+        "[IndirectObject(80, 0, 140627219182128), '/XYZ', 36, 120.799988, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 759.4375, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 759.4375, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 641.600006, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 641.600006, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 523.762512, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 523.762512, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 405.924988, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 405.924988, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 288.087524, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 288.087524, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 170.25, 0]",
+        "[IndirectObject(88, 0, 140627219182128), '/XYZ', 36, 170.25, 0]",
+        "[IndirectObject(95, 0, 140627219182128), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(95, 0, 140627219182128), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(95, 0, 140627219182128), '/XYZ', 36, 688.162506, 0]",
+        "[IndirectObject(95, 0, 140627219182128), '/XYZ', 36, 688.162506, 0]"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [
+        "https://example.com/workflow-source",
+        "https://example.com/workflow-source"
+      ],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          12.0
+        ],
+        "code_marker_sizes_pt": [
+          9.36
+        ],
+        "table_heading_page": 4,
+        "table_header_pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          2
+        ],
+        "code_block_pages": [
+          2
+        ]
+      },
+      "expected_body_pt": 12.0,
+      "expected_code_pt": 9.36,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 1,
+          "area_pt2": 32934.4
+        },
+        "reading_table_header": {
+          "drawing_count": 24,
+          "area_pt2": 204863.1
+        },
+        "reading_question": {
+          "drawing_count": 1,
+          "area_pt2": 25132.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/reading-firefox-bg-off.pdf",
+      "profile": "reading",
+      "engine": "Firefox 157.0",
+      "background_graphics": false,
+      "page_count": 8,
+      "page_size_pt": [
+        596.0,
+        842.0
+      ],
+      "internal_pdf_destinations": [
+        "[IndirectObject(73, 0, 140627219670384), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219670384), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219670384), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219670384), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(73, 0, 140627219670384), '/XYZ', 36, 767, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 648.824997, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 648.824997, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 474.3125, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 474.3125, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 356.475006, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 356.475006, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 238.637512, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 238.637512, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 120.799988, 0]",
+        "[IndirectObject(80, 0, 140627219670384), '/XYZ', 36, 120.799988, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 759.4375, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 759.4375, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 641.600006, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 641.600006, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 523.762512, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 523.762512, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 405.924988, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 405.924988, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 288.087524, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 288.087524, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 170.25, 0]",
+        "[IndirectObject(88, 0, 140627219670384), '/XYZ', 36, 170.25, 0]",
+        "[IndirectObject(95, 0, 140627219670384), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(95, 0, 140627219670384), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(95, 0, 140627219670384), '/XYZ', 36, 688.162506, 0]",
+        "[IndirectObject(95, 0, 140627219670384), '/XYZ', 36, 688.162506, 0]"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [
+        "https://example.com/workflow-source",
+        "https://example.com/workflow-source"
+      ],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          12.0
+        ],
+        "code_marker_sizes_pt": [
+          9.36
+        ],
+        "table_heading_page": 4,
+        "table_header_pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          2
+        ],
+        "code_block_pages": [
+          2
+        ]
+      },
+      "expected_body_pt": 12.0,
+      "expected_code_pt": 9.36,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/printing-firefox-bg-on.pdf",
+      "profile": "printing",
+      "engine": "Firefox 157.0",
+      "background_graphics": true,
+      "page_count": 6,
+      "page_size_pt": [
+        596.0,
+        842.0
+      ],
+      "internal_pdf_destinations": [
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 237.737488, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 237.737488, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 112.787476, 0]",
+        "[IndirectObject(73, 0, 140627219364272), '/XYZ', 36, 112.787476, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 529.8125, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 529.8125, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 437.75, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 437.75, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 345.6875, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 345.6875, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 253.625, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 253.625, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 161.5625, 0]",
+        "[IndirectObject(81, 0, 140627219364272), '/XYZ', 36, 161.5625, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(88, 0, 140627219364272), '/XYZ', 36, 621.875, 0]"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          9.36
+        ],
+        "code_marker_sizes_pt": [
+          8.61
+        ],
+        "table_heading_page": 3,
+        "table_header_pages": [
+          3,
+          4,
+          5
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          1
+        ],
+        "code_block_pages": [
+          1
+        ]
+      },
+      "expected_body_pt": 9.36,
+      "expected_code_pt": 8.6112,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    },
+    {
+      "file": "/tmp/abx-review/pdf-audit-matrix/printing-firefox-bg-off.pdf",
+      "profile": "printing",
+      "engine": "Firefox 157.0",
+      "background_graphics": false,
+      "page_count": 6,
+      "page_size_pt": [
+        596.0,
+        842.0
+      ],
+      "internal_pdf_destinations": [
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 775.574997, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 237.737488, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 237.737488, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 112.787476, 0]",
+        "[IndirectObject(73, 0, 140627219364544), '/XYZ', 36, 112.787476, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 529.8125, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 529.8125, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 437.75, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 437.75, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 345.6875, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 345.6875, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 253.625, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 253.625, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 161.5625, 0]",
+        "[IndirectObject(81, 0, 140627219364544), '/XYZ', 36, 161.5625, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 806, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 713.9375, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 621.875, 0]",
+        "[IndirectObject(88, 0, 140627219364544), '/XYZ', 36, 621.875, 0]"
+      ],
+      "unique_internal_pdf_destinations": 14,
+      "external_pdf_links": [],
+      "font_layout": {
+        "body_marker_sizes_pt": [
+          9.36
+        ],
+        "code_marker_sizes_pt": [
+          8.61
+        ],
+        "table_heading_page": 3,
+        "table_header_pages": [
+          3,
+          4,
+          5
+        ],
+        "table_header_has_row": [
+          true,
+          true,
+          true
+        ],
+        "code_label_pages": [
+          1
+        ],
+        "code_block_pages": [
+          1
+        ]
+      },
+      "expected_body_pt": 9.36,
+      "expected_code_pt": 8.6112,
+      "accent_vector_fills": {
+        "nord5_code": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_table_header": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        },
+        "reading_question": {
+          "drawing_count": 0,
+          "area_pt2": 0.0
+        }
+      },
+      "edge_rails": [],
+      "control_characters": [],
+      "replacement_characters": 0,
+      "unicode_ligatures": 0,
+      "private_use_characters": 0,
+      "first_page_text": "Contents Q1 How can I keep a multi-page table… 2. Google Reader API vs. Fever API Section 01 Section 02 Section 03 Section 04 Section 05 Section 06 Section 07 Section 08 Section 09 Section 10 Section 11 Table pagination fixture ",
+      "failures": []
+    }
+  ],
+  "failures": []
+}

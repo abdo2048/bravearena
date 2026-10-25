@@ -69,10 +69,17 @@ conversation and falls back to question-matched state only.
 
 ---
 
-## #10 — Export button only appears on refresh
+## #10 — Search results → Ask follow-up leaves Export absent
 
-**Status:** Fixed in v1.5.3 — the button guard attaches to `<html>` and
-re-attaches on removal.
+**Current status (2026-10-24):** the owner reports the Search-to-Ask correction works on both supported hosts. The local v1.5.10 candidate uses exactly the two host-wide `@match` patterns and bumps the version so existing userscript installs can be offered the update. The owner saw Greasy Fork's no-version-bump warning and did not save that earlier edit. The same-document navigation marker persisted in the owner's pre-bump test; the owner has not reported retesting the versioned v1.5.10 file.
+
+**Root cause:** the published v1.5.9 script matched only `/ask*`. When a search-result follow-up changes the page to Ask without a document reload, the userscript is not started again for that new route. Matching all paths on the two exact search hosts makes it active before the transition. The Export button may be visible before Ask opens by design; do not gate it by route or add a route watcher.
+
+The prior refresh issue below is a separate, historical symptom; its removal observer does not diagnose the current Search-to-Ask initialization problem.
+
+### Historical #10 — button removed on first answer
+
+**Status:** Fixed in v1.5.6; a button guard attaches to `<html>` and re-attaches on removal. This older issue is distinct from Search-to-Ask initialization above.
 
 **When to run:** on a **fresh** `/ask` page with no active conversation and
 the button visible, BEFORE asking your first question. Do NOT run this on an
@@ -94,29 +101,27 @@ existing conversation with follow-up questions.
 
 ---
 
-## Greasemonkey — API capture is disabled by Brave's CSP
+## Greasemonkey — unsupported manager
 
-**Status:** Not a bug we can fix. GM is documented as **partial support** in
-v1.5.3+. Use Tampermonkey or Violentmonkey for full features. See
-`docs/decisions/0004-greasemonkey-partial-support.md`.
+**Status:** Greasemonkey is not a supported target by owner decision (ADR 0022). Do not ask
+reporters to debug manager-specific behavior or treat the legacy clipboard fallback as a
+compatibility promise. If the reporter can reproduce under an intended, tested
+Tampermonkey/Violentmonkey + browser combination, triage that reproduction instead.
 
-**Do not ask reporters to try fixes for GM.** Any GM-specific bug report is
-answered with the partial-support note and a pointer to TM/VM.
+The diagnostic userscript `abx-gm-diagnostic.user.js` and the results below are retained as
+historical evidence only; they do not define current support:
 
-**Diagnostic userscript** (kept for historical reference): `abx-gm-diagnostic.user.js`
-on GM 4.14 / Firefox 150 confirmed:
-
-| Property ↕▾ | Greasemonkey 4.14 ↕▾ | Violentmonkey 2.49.0 ↕▾ |
+| Property | Greasemonkey 4.14 | Violentmonkey 2.49.0 |
 |---|---|---|
-| −`window.fetch` writable | ❌ | ✅ |
-| −`unsafeWindow.fetch` writable | ✅ | n/a |
-| −`wrappedJSObject.eval` works | ❌ CSP | n/a |
-| −Inline `<script>` works | ❌ CSP | ❌ CSP |
-⚙
+| `window.fetch` writable | No | Yes |
+| `unsafeWindow.fetch` writable | Yes | n/a |
+| `wrappedJSObject.eval` works | No — CSP | n/a |
+| Inline `<script>` works | No — CSP | No — CSP |
 
-Brave's CSP is `script-src 'self' 'wasm-unsafe-eval' blob: …`. Three
-approaches tried and all fail: direct assignment, `unsafeWindow.fetch`,
-`exportFunction`.
+Three Greasemonkey bridge approaches were tried historically: direct assignment,
+`unsafeWindow.fetch`, and `exportFunction`. Do not attempt another bridge; this manager is
+outside scope. The runtime warning in the current userscript is still manager-specific and
+will be generalized only in a separately tested userscript patch.
 
 ---
 
@@ -131,9 +136,9 @@ approaches tried and all fail: direct assignment, `unsafeWindow.fetch`,
 
 ---
 
-## Migration guide
+## Migration guide (historical 2026-10-10)
 
-The ZIP contains the new files in their target locations. Do these moves in your repo to complete the migration:
+The following ZIP and v1.5.3 migration steps are retained for historical reference only; they are not current release instructions. The current support and test policy is in ADR 0022 and `docs/STATE.md`.
 
 ```bash
 # Create directories
@@ -161,6 +166,8 @@ If you have older checkpoint files lying around, move them to `docs/archive/`.
 ---
 
 ## Closing replies — for issues #8, #9, #10
+
+The replies below are historical. The old Issue #10 v1.5.3 explanation and the pre-bump 2026-10-24 draft are superseded; use `docs/issue-reply-draft-2026-10-24-v1.5.10.md` only after the new release is public. Do not claim v1.5.10 is available before it is published.
 
 ### Issue #8
 
@@ -234,10 +241,10 @@ If the button still disappears under any navigation, please share the console ou
 **Next steps for you:**
 
 1. Run the updated patcher: `node build/patch-v1.5.3.js "Ask Brave Chat Exporter-1.5.2.js"`. Confirm the report shows 12 lines.
-2. Install in Tampermonkey + Violentmonkey + Greasemonkey. Run the checklist in `docs/STATE.md`.
+2. (Historical 2026-10-10 migration instruction; not a current release checklist.) Do not install or test Greasemonkey for support. Use only the exact intended manager/browser combinations recorded in `docs/STATE.md`.
 3. Verify the numbered-list fix — export any conversation with a numbered list and confirm the numbers are indented.
-4. Publish v1.5.3 to Greasy Fork + GitHub release.
-5. Post the three closing replies and close #8, #9, #10. Also close the Greasemonkey issue with the partial-support note.
+4. The v1.5.3 publication instruction below is historical and must not be followed for a current release.
+5. The old Greasemonkey partial-support reply is superseded by ADR 0022.
 6. Do the file moves in the migration guide above.
 
 Any of those failing, paste the output and we fix it.

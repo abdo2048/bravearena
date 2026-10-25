@@ -1,0 +1,9 @@
+# SHA-256 checksums for the five repository-root files and the separate v1.5.9 release attachment.
+# Paths are relative to /home/user/arena/public_repo/; run sha256sum -c from that directory.
+
+c702feca962fa2a3d22da32079a64fe62b57d036d132a44be79bb2a4268e4a0a  Ask-Brave-Chat-Exporter/README.md
+431ca21fdf34a66099dc9584497186ef7bd653e66e1b1acbd302a7d3d665ded1  Ask-Brave-Chat-Exporter/CHANGELOG.md
+2a565c901598f3587f9f4f956a5c3ae214f5d5bb871d68f8833de779edbc0f02  Ask-Brave-Chat-Exporter/TECHNICAL.md
+a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499  Ask-Brave-Chat-Exporter/LICENSE
+8acd00a4e3804c5d9d16966f7db28f369cacfba71bc9a682e929e1283f680b55  Ask-Brave-Chat-Exporter/Ask-Brave-Chat-Exporter.js
+8acd00a4e3804c5d9d16966f7db28f369cacfba71bc9a682e929e1283f680b55  For User Only/Release Assets/Ask Brave Chat Exporter-1.5.9.js
